@@ -2,7 +2,7 @@
 
 Goal: This document describes the color token files and the rules for using them. It is written for both people and AI agents. Read `token-conventions.md` first for the shared format, naming and Tailwind rules.
 
-Status (2026-11-21): this version follows `claude/color-ramp-decisions.md` (Tailwind 50–950 scale, OKLCH ramps). `tokens/primitives/color.json`, the semantic files and the Figma styles **have not been regenerated yet** and still hold the old 10–190 values. Where they disagree with this document, this document is the target.
+Status (2026-11-21): **target state.** This version follows `claude/color-ramp-decisions.md` (Tailwind 50–950 scale, OKLCH ramps). `tokens/primitives/color.json`, the semantic files and the Figma styles **have not been regenerated yet** and still hold the old 10–190 values. Where they disagree with this document, this document is the target.
 
 Figma Documentation: *Nick’s Design Library 2.0*, frame **Colors** (node `524:673`).
 
@@ -203,8 +203,8 @@ Chart colors. Every token is ≥3:1 on both `surface.default` and `surface.subtl
 8. **Modes.** Use the same token name in light and dark. Never hard-code a mode-specific value or branch on mode in a component.
 9. **Scrim.** `surface.scrim` is `gray.950` (`#1b1b1b`) with alpha (50% light, 70% dark). It is a literal value rather than an alias due to DTCG alias constraints. Its description names the source. If `gray.950` changes, update the scrim to match.
 10. **Hover.** `surface.interactive.hover` is an overlay, not a gray step: `gray.950` (`#1b1b1b`) at 8% in light mode, white at 6% in dark mode, composited over whatever surface is below. Like the scrim, it is a literal with alpha and a source note in its description.
-11. **Do not invent tokens.** If no token fits, say so and propose a new semantic token rather than using a nearby one.
-12. **Tailwind.** Ramp names are plain (`green`, `gray`, …) and replace Tailwind's same-named defaults. Remove the rest of the default palette (v4: `--color-*: initial;` before the custom definitions; keep `white`, `black`, `transparent`, `current`) so off-brand ramps such as `emerald` are unavailable. Check pre-styled UI libraries before adopting them.
+11. **Tailwind.** Ramp names are plain (`green`, `gray`, …) and replace Tailwind's same-named defaults. Remove the rest of the default palette (v4: `--color-*: initial;` before the custom definitions; keep `white`, `black`, `transparent`, `current`) so off-brand ramps such as `emerald` are unavailable. Check pre-styled UI libraries before adopting them.
+12. **Do not invent tokens.** If no token fits, say so and propose a new semantic token rather than using a nearby one.
 
 ### Data visualization
 
