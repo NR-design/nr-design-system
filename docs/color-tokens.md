@@ -255,7 +255,7 @@ Checked 2026-11-21 with the WCAG 2.x relative-luminance formula against the valu
 ## 8. Known gaps
 
 ## Library
-- **Figma out of date:** Figma styles and documentation still use the old 10–190 values. Regenerate them from section 3, and create Figma variables (Primitives collection; Semantic collection with Light and Dark modes).
+- **Figma out of date:** Figma styles and documentation still use the old 10–190 values. Regenerate them from section 3, and create Figma variables (`Color Primitives` collection; `Color Semantic` collection with Light and Dark modes).
 - **New Token files:** `tokens/primitives/color.json` and both semantic files need to be recreated from section 3. Semantic files will involve a complete remap and new tokens (e.g., `surface.input` and the 12 `dataviz.*` tokens). Ensure old color names (`jet` to `gray` and `xanthous` to `yellow`) are not being used in primitives, and fix the `soild` typo (`feedback.*.solid.foreground`).
 - **Figma’s native export omits `$description`.** Semantic descriptions (purpose and pairing) would be lost on a round trip through Figma’s export, so the JSON files stay the source of truth.
 - **No machine-readable pairing list, status or deprecation fields.** Pairings and rules exist only in descriptions and in this document.
