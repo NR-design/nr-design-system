@@ -79,8 +79,14 @@ Update this table when a doc is added or its status changes.
 | Semantic | `layout.page` | `--container-page` | `max-w-page` | `--container-*` |
 | Primitive | `container.7xl` | `--container-7xl` | not for components | `--container-*` |
 | Primitive | `breakpoint.md` | `--breakpoint-md` | `md:` variant | `--breakpoint-*` |
+| Semantic (unconfirmed) | `type.size.body` | `--text-body` | `text-body` | `--text-*` |
+| Semantic (unconfirmed) | `type.family.sans` | `--font-sans` | `font-sans` | `--font-*` |
+| Semantic (unconfirmed) | `radius.control` | `--radius-control` | `rounded-control` | `--radius-*` |
+| Semantic (unconfirmed) | `elevation.raised` | `--shadow-raised` | `shadow-raised` | `--shadow-*` |
+| Semantic (unconfirmed) | `motion.easing.standard` | `--ease-standard` | `ease-standard` | `--ease-*` |
+| Semantic (unconfirmed) | border, opacity | none expected | numeric utilities only (`border-2`, `opacity-50`) | none |
 
-Planned categories (radius, border, elevation, motion, opacity, typography) add their rows when their docs are written, after checking the Tailwind namespace.
+Rows marked unconfirmed are provisional: the paths are examples and the Tailwind namespaces have not been checked. Each planned category's doc confirms or corrects its row when it is written.
 
 ## 6. Modes and density
 
