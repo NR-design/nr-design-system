@@ -115,7 +115,7 @@ Every token doc uses this order. Headings: `# <Category> tokens: context and usa
 | 5. Usage rules | Numbered, starting with "Semantic tokens only". Cross-references cite doc and rule number, so do not renumber without updating citations |
 | 6. Modes | Modes present or absent, per section 6 here |
 | 7. Verification | See below |
-| 8. Known gaps | Bullets, one gap each, category-specific only. Shared gaps are in section 9 here |
+| 8. Known gaps | Category-specific gaps only. Shared gaps are in section 9 here |
 
 **Marking proposed tokens.** Proposed means names and values are unreviewed and the files are not generated.
 
