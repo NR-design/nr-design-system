@@ -44,8 +44,10 @@ entry (`@import "tailwindcss"`).
 
 Spacing, sizing and layout primitives (scale, breakpoints, container widths)
 reference Tailwind's default theme. Don't recreate them; only semantic tokens
-are authored. Token docs live in `docs/` (`color-tokens.md`,
-`spacing-tokens.md`, `sizing-tokens.md`, `layout-tokens.md`).
+are authored. Token docs live in `docs/` (`token-conventions.md`,
+`color-tokens.md`, `spacing-tokens.md`, `sizing-tokens.md`,
+`layout-tokens.md`). `token-conventions.md` holds the shared format, naming
+and Tailwind rules and the doc template.
 
 ## Import rules
 - `extended/` and `motion/` may import from `ui/`.
@@ -56,4 +58,6 @@ are authored. Token docs live in `docs/` (`color-tokens.md`,
 ## Rules
 - New files go in an existing directory above; structure changes require
   updating this file first.
+- Token docs follow `docs/token-conventions.md`. Update it first if a
+  shared convention changes.
 - Don't add dependencies without asking.
