@@ -1,6 +1,6 @@
 # Layout tokens: context and usage rules
 
-Goal: This document describes the layout tokens (breakpoints, container widths and page widths) and the rules for using them. It is written for both people and AI agents. Space between and inside elements is in `spacing-tokens.md`. Component dimensions are in `sizing-tokens.md`.
+Goal: This document describes the layout tokens (breakpoints, container widths and page widths) and the rules for using them. It is written for both people and AI agents. **Read `token-conventions.md` first.** Space between and inside elements is in `spacing-tokens.md`. Component dimensions are in `sizing-tokens.md`.
 
 Status (2026-11-24): **target state.** Tailwind CSS v4.3.5 is installed and its default theme is the primitive tier. The semantic tokens in section 4 are **proposed** and have not been generated yet: no layout token files exist. Where code or Figma disagree with this document, this document is the target.
 
@@ -16,11 +16,10 @@ There is one semantic file. Layout has no light and dark modes (section 6).
 
 ## 2. Format and structure
 
-- **Format:** W3C Design Tokens Community Group (DTCG) 2025.10. Dimensions are objects: `{ "value": 1280, "unit": "px" }`.
-- **Naming:** the token path is the identifier, as in color and spacing. Path example: `layout.page`. Reference form: `{layout.page}`.
+Read `token-conventions.md` first. It defines the format, naming and Tailwind integration. In short: DTCG 2025.10, dimensions are `{ "value": 1280, "unit": "px" }`, `$type: dimension` is inherited from the top-level group, every semantic token has a `$description`, and the path is the identifier with no tier or mode in it. Specific to layout:
+
+- **Naming:** path example `layout.page`. Reference form `{layout.page}`.
 - **Primitive paths:** semantic tokens alias a container width as `{container.7xl}`. Breakpoints are `{breakpoint.md}`.
-- **Type:** `$type: dimension` is set once on the top-level group and inherited.
-- **Descriptions:** every semantic token has a `$description` stating its purpose and where it is used.
 - **CSS output:** each semantic token becomes a Tailwind theme variable in the `--container-*` namespace (section 5, rule 9). Path `layout.page` becomes `--container-page` and the utility `max-w-page`.
 
 ## 3. Primitive tier
@@ -77,14 +76,14 @@ Page container pattern: `mx-auto w-full max-w-page px-gutter-sm md:px-gutter-md 
 6. **Container widths are not spacing.** Never use a container width or a breakpoint value for padding, margin, gap or component size. Use the spacing and sizing tokens.
 7. **Reading width.** Body text and long-form content sits in `layout.content` or narrower. Do not let paragraphs run the full page width.
 8. **Grids.** Column tracks and spans (`grid-cols-*`, `col-span-*`, `row-span-*`) are chosen per layout with Tailwind utilities. Tile spacing uses `space.gap.*` (see `spacing-tokens.md`, rule 7).
-9. **Tailwind.** Do not redefine `--breakpoint-*` or the default `--container-*` values. Add each semantic token to the theme as `--container-<name>` (for example `--container-page: 80rem`). Two consequences:
+9. **Tailwind.** Do not redefine `--breakpoint-*` or the default `--container-*` values. Add each semantic token to the theme as `--container-<name>` (for example `--container-page: 80rem`). See `token-conventions.md`, section 7. Two consequences:
    - The `--container-*` namespace also generates `w-*` and container query variants, so `w-page` and `@page:` also compile. Use each token only for its stated purpose.
    - Default container widths (`max-w-7xl`) still compile, so rule 5 is enforced by convention and review, not by the build.
-10. **Do not invent tokens.** If no token fits, say so and propose a new semantic token rather than using a nearby one or a primitive.
+10. **Do not invent tokens.** See `token-conventions.md`, section 2.
 
 ## 6. Modes and density
 
-- Layout has one semantic file. Light and dark use identical values, so there is no mode switch and no mode in token paths.
+- Layout has one semantic file and no modes (see `token-conventions.md`, section 6). Light and dark use identical values.
 - There is no density mode and no responsive token values. Responsive behavior comes only from rules 1 to 4.
 
 ## 7. Verification
@@ -97,8 +96,8 @@ Checked 2026-11-24 against the installed Tailwind v4.3.5.
 
 ## 8. Known gaps
 
-- **No generated files.** `tokens/primitives/layout.json` and `tokens/semantic/layout.json` do not exist, and no `tokens/dist` output or `src/styles` theme mapping is generated. The build tool for tokens is not chosen.
+- **No generated files.** `tokens/primitives/layout.json` and `tokens/semantic/layout.json` do not exist, and no `tokens/dist` output or `src/styles` theme mapping is generated. See `token-conventions.md`, section 9.
 - **Semantic values are proposed.** Names, steps and the count (3 tokens) have not been reviewed against real pages.
 - **No dialog, drawer or sidebar widths.** Overlay and side panel widths have no token yet. Add them when those components are built.
 - **No lint enforcement.** Nothing yet blocks direct container widths (`max-w-7xl`), arbitrary values or arbitrary breakpoints.
-- **No Figma variables or layout grids.** Figma needs a Layout collection and matching layout grids created from sections 3 and 4.
+- **No Figma variables or layout grids.** Figma needs `Layout Primitives` and `Layout Semantic` collections and matching layout grids created from sections 3 and 4.

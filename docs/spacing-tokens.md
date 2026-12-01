@@ -1,6 +1,6 @@
 # Spacing tokens: context and usage rules
 
-Goal: This document describes the spacing token files and the rules for using them. It is written for both people and AI agents. It is the spacing counterpart to `color-tokens.md` and follows the same tier model (primitive → semantic). Component dimensions are in `sizing-tokens.md`. Breakpoints and page widths are in `layout-tokens.md`.
+Goal: This document describes the spacing token files and the rules for using them. It is written for both people and AI agents. **Read `token-conventions.md` first.** It is the spacing counterpart to `color-tokens.md` and follows the same tier model (primitive → semantic). Component dimensions are in `sizing-tokens.md`. Breakpoints and page widths are in `layout-tokens.md`.
 
 Status (2026-11-24): **target state.** Tailwind CSS v4.3.5 is installed and its default theme is the primitive tier. The semantic tokens in section 4 are **proposed** and have not been generated yet: `tokens/primitives/spacing.json` is empty and no semantic spacing file exists. Where code or Figma disagree with this document, this document is the target.
 
@@ -16,13 +16,11 @@ There is one semantic file. Spacing has no light and dark modes (section 6).
 
 ## 2. Format and structure
 
-- **Format:** W3C Design Tokens Community Group (DTCG) 2025.10. Dimensions are objects: `{ "value": 16, "unit": "px" }`.
-- **Naming:** the token path is the identifier, as in color. Path example: `space.inset.md`. Reference form: `{space.inset.md}`.
-- **Primitive paths:** semantic tokens alias a Tailwind step as `{spacing.4}`. DTCG names cannot contain `.`, so half steps use a hyphen: `spacing.0-5` is Tailwind `0.5`. `spacing.px` is `1px`.
-- **No tier in paths.** The tier is carried by the file name and folder.
-- **Type:** `$type: dimension` is set once on the top-level group and inherited.
-- **Descriptions:** every semantic token has a `$description` stating its purpose and where it is used.
-- **CSS output:** each semantic token becomes a Tailwind theme variable in the `--spacing-*` namespace (section 5, rule 12). Path `space.inset.md` becomes `--spacing-inset-md` and the utility `p-inset-md`. The value is `calc(var(--spacing) * 4)`.
+Read `token-conventions.md` first. It defines the format, naming and Tailwind integration. In short: DTCG 2025.10, dimensions are `{ "value": 16, "unit": "px" }`, `$type: dimension` is inherited from the top-level group, every semantic token has a `$description`, and the path is the identifier with no tier or mode in it. Specific to spacing:
+
+- **Naming:** path example `space.inset.md`. Reference form `{space.inset.md}`.
+- **Primitive paths:** semantic tokens alias a Tailwind step as `{spacing.4}`. Half steps use a hyphen: `spacing.0-5` is Tailwind `0.5`. `spacing.px` is `1px`.
+- **CSS output:** each semantic token becomes a Tailwind theme variable in the `--spacing-*` namespace (section 5, rule 10). Path `space.inset.md` becomes `--spacing-inset-md` and the utility `p-inset-md`. The value is `calc(var(--spacing) * 4)`.
 
 ## 3. Primitive tier
 
@@ -135,16 +133,15 @@ Use `space.gap.*` when items are laid out on both axes (CSS grid, wrapping card 
 7. **Grids and bento layouts.** Space tiles with `space.gap.*`, pad tile contents with `space.inset.*`, and space content inside a tile with `space.stack.*`. Suggestion: keep the gap between tiles equal to or smaller than the tile padding so the tiles read as separate cards. Which tiles span columns or rows (`col-span-*`, `row-span-*`) and the column tracks (`grid-cols-*`) are layout decisions made with Tailwind utilities and are not tokens.
 8. **Responsive.** Mobile-first, using the breakpoints in `layout-tokens.md`. Only `gutter` and `section` may step up at breakpoints, and only to the next token in the same group: `px-gutter-sm md:px-gutter-md lg:px-gutter-lg`. `inset`, `stack`, `inline` and `gap` do not change at breakpoints.
 9. **Radius is separate.** Corner radius is covered by the radius tokens, not by spacing.
-10. **Tailwind.** Do not redefine `--spacing` or the default scale. Add each semantic token to the theme as `--spacing-<group>-<size>` (for example `--spacing-inset-md: calc(var(--spacing) * 4)`). Two consequences:
+10. **Tailwind.** Do not redefine `--spacing` or the default scale. Add each semantic token to the theme as `--spacing-<group>-<size>` (for example `--spacing-inset-md: calc(var(--spacing) * 4)`). See `token-conventions.md`, section 7. Two consequences:
     - The `--spacing-*` namespace feeds every sizing and spacing utility, so `w-inset-md` and `m-gap-md` also compile. Use each token only for its stated purpose.
     - Numeric utilities (`p-4`) still compile, so rule 1 is enforced by convention and review, not by the build.
-11. **Do not invent tokens.** If no token fits, say so and propose a new semantic token rather than using a nearby one or a primitive.
+11. **Do not invent tokens.** See `token-conventions.md`, section 2.
 
 ## 6. Modes and density
 
-- Spacing has one semantic file. Light and dark use identical values, so there is no mode switch and no mode in token paths.
+- Spacing has one semantic file and no modes (see `token-conventions.md`, section 6). Light and dark use identical values.
 - There is no density mode (compact, comfortable) and no responsive token values. Responsive behavior comes only from rule 8.
-- If a density mode is added later, it should follow color's model: identical paths, the mode carried by the file name.
 
 ## 7. Verification
 
@@ -157,10 +154,10 @@ Checked 2026-11-24 against the installed Tailwind v4.3.5.
 
 ## 8. Known gaps
 
-- **No generated files.** `tokens/primitives/spacing.json` is empty, `tokens/semantic/spacing.json` does not exist, and no `tokens/dist` output or `src/styles` theme mapping is generated. The build tool for tokens is not chosen.
+- **No generated files.** `tokens/primitives/spacing.json` is empty, `tokens/semantic/spacing.json` does not exist, and no `tokens/dist` output or `src/styles` theme mapping is generated. See `token-conventions.md`, section 9.
 - **Semantic values are proposed.** Names, steps and counts (24 tokens) have not been reviewed against real components. Expect adjustments once components use them.
 - **`gap-gap-*` reads awkwardly.** The `space.gap` group produces `gap-gap-md`. Renaming the group (for example `space.grid`) would give `gap-grid-md`.
 - **Semantic-only rule is strict.** Rule 1 may leave margin, offset or one-off layout cases without a token. Add tokens rather than relaxing the rule, as in color.
 - **No lint enforcement.** Nothing yet blocks numeric utilities (`p-4`) or arbitrary values in components.
-- **No Figma variables.** A Spacing collection (primitive and semantic) needs to be created from sections 3 and 4.
+- **No Figma variables.** `Spacing Primitives` and `Spacing Semantic` collections need to be created from sections 3 and 4.
 - **No density or responsive token values**, and no pairing list in machine-readable form.
