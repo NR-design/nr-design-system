@@ -140,7 +140,7 @@ Use `space.gap.*` when items are laid out on both axes (CSS grid, wrapping card 
 ## 6. Modes and density
 
 - Spacing has one semantic file and no modes (see `token-conventions.md`, section 6). Light and dark use identical values.
-- There is no density mode (compact, comfortable) and no responsive token values. Responsive behavior comes only from rule 8.
+- No density mode and no responsive token values (see `token-conventions.md`, section 6). Responsive behavior comes only from rule 8.
 
 ## 7. Verification
 
@@ -159,4 +159,4 @@ Checked 2026-11-24 against the installed Tailwind v4.3.5.
 - **Semantic-only rule is strict.** Rule 1 may leave margin, offset or one-off layout cases without a token. Add tokens rather than relaxing the rule, as in color.
 - **No lint enforcement.** Nothing yet blocks numeric utilities (`p-4`) or arbitrary values in components.
 - **No Figma variables.** `Spacing Primitives` and `Spacing Semantic` collections need to be created from sections 3 and 4.
-- **No density or responsive token values**, and no pairing list in machine-readable form.
+- **No pairing list** in machine-readable form.

@@ -75,7 +75,7 @@ Role-based aliases. **Components and agents reference only these tokens for cont
 ## 6. Modes and density
 
 - Sizing has one semantic file and no modes (see `token-conventions.md`, section 6). Light and dark use identical values.
-- There is no density mode (compact, comfortable). `size.control.*` already offers three heights.
+- No density mode and no responsive token values (see `token-conventions.md`, section 6). `size.control.*` already offers three heights.
 
 ## 7. Verification
 

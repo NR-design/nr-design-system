@@ -83,7 +83,7 @@ Page container pattern: `mx-auto w-full max-w-page px-gutter-sm md:px-gutter-md 
 ## 6. Modes and density
 
 - Layout has one semantic file and no modes (see `token-conventions.md`, section 6). Light and dark use identical values.
-- There is no density mode and no responsive token values. Responsive behavior comes only from rules 1 to 4.
+- No density mode and no responsive token values (see `token-conventions.md`, section 6). Responsive behavior comes only from rules 1 to 4.
 
 ## 7. Verification
 
