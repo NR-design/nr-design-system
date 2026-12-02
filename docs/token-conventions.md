@@ -44,7 +44,7 @@ Update this table when a doc is added or its status changes.
 | Authored | Color, typography | Values are written in `tokens/primitives/<category>.json` |
 | Referenced from Tailwind | Spacing, sizing, layout, radius, border, elevation, motion, opacity | **Reference Tailwind's default theme; do not recreate it.** Only semantic tokens are authored |
 
-- A referenced category has no authored primitive file. If the build generates one, it is output derived from the Tailwind theme and is never hand-authored.
+- A referenced category has no primitive file. Semantic tokens alias the Tailwind default theme directly.
 - Use Tailwind's defaults exactly as shipped. Do not redefine or extend them.
 - Sizing uses the spacing scale. Layout uses Tailwind breakpoints and container widths.
 - The Tailwind version is stated in each category doc's Primitive section. Re-check those sections when Tailwind is upgraded.
@@ -143,4 +143,4 @@ Every token doc uses this order. Headings: `# <Category> tokens: context and usa
 - **No lint.** Nothing blocks primitives, numeric utilities or arbitrary values in components.
 - **No Figma sync.** Figma variables are created by hand and not synced with the JSON files.
 - **`$description` is lost on Figma export.** Figma's native export omits it, so the JSON files stay the source of truth.
-- **Empty primitive placeholders.** `color.json`, `radius.json`, `spacing.json` and `typography.json` in `tokens/primitives/` exist but hold `{}`. `radius.json` and `spacing.json` are for referenced categories, which section 3 says have no authored primitive file.
+- **Empty primitive placeholders.** `color.json`, `radius.json`, `spacing.json` and `typography.json` in `tokens/primitives/` exist but hold `{}`. `radius.json` and `spacing.json` are for referenced categories, which section 3 says have no primitive file.

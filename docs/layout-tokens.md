@@ -9,7 +9,6 @@ Status (2026-11-24): **target state.** Tailwind CSS v4.3.5 is installed and its 
 | File | Tier | Contents |
 | --- | --- | --- |
 | Tailwind default theme (`tailwindcss/theme.css`) | Primitive | Breakpoints (`--breakpoint-*`) and container widths (`--container-*`). **Referenced, not recreated.** |
-| `tokens/primitives/layout.json` | Primitive | Does not exist yet. If generated, it is derived from the Tailwind theme at build time and never hand-authored |
 | `tokens/semantic/layout.json` | Semantic | 3 role-based tokens (section 4). All are aliases to primitive container widths |
 
 There is one semantic file. Layout has no light and dark modes (section 6).
@@ -96,7 +95,7 @@ Checked 2026-11-24 against the installed Tailwind v4.3.5.
 
 ## 8. Known gaps
 
-- **No generated files.** `tokens/primitives/layout.json` and `tokens/semantic/layout.json` do not exist, and no `tokens/dist` output or `src/styles` theme mapping is generated. See `token-conventions.md`, section 9.
+- **No generated files.** `tokens/semantic/layout.json` does not exist, and no `tokens/dist` output or `src/styles` theme mapping is generated. See `token-conventions.md`, section 9.
 - **Semantic values are proposed.** Names, steps and the count (3 tokens) have not been reviewed against real pages.
 - **No dialog, drawer or sidebar widths.** Overlay and side panel widths have no token yet. Add them when those components are built.
 - **No lint enforcement.** Nothing yet blocks direct container widths (`max-w-7xl`), arbitrary values or arbitrary breakpoints.

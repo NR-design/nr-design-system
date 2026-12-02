@@ -2,14 +2,13 @@
 
 Goal: This document describes the spacing token files and the rules for using them. It is written for both people and AI agents. **Read `token-conventions.md` first.** It is the spacing counterpart to `color-tokens.md` and follows the same tier model (primitive → semantic). Component dimensions are in `sizing-tokens.md`. Breakpoints and page widths are in `layout-tokens.md`.
 
-Status (2026-11-24): **target state.** Tailwind CSS v4.3.5 is installed and its default theme is the primitive tier. The semantic tokens in section 4 are **proposed** and have not been generated yet: `tokens/primitives/spacing.json` is empty and no semantic spacing file exists. Where code or Figma disagree with this document, this document is the target.
+Status (2026-11-24): **target state.** Tailwind CSS v4.3.5 is installed and its default theme is the primitive tier. The semantic tokens in section 4 are **proposed** and have not been generated yet: no semantic spacing file exists. Where code or Figma disagree with this document, this document is the target.
 
 ## 1. Files
 
 | File | Tier | Contents |
 | --- | --- | --- |
 | Tailwind default theme (`tailwindcss/theme.css`) | Primitive | The `--spacing` base unit and the scale it generates. **Referenced, not recreated.** |
-| `tokens/primitives/spacing.json` | Primitive | Empty today. If generated, it is derived from the Tailwind theme at build time and never hand-authored |
 | `tokens/semantic/spacing.json` | Semantic | 24 role-based tokens (section 4). All are aliases to primitive steps |
 
 There is one semantic file. Spacing has no light and dark modes (section 6).
@@ -154,7 +153,7 @@ Checked 2026-11-24 against the installed Tailwind v4.3.5.
 
 ## 8. Known gaps
 
-- **No generated files.** `tokens/primitives/spacing.json` is empty, `tokens/semantic/spacing.json` does not exist, and no `tokens/dist` output or `src/styles` theme mapping is generated. See `token-conventions.md`, section 9.
+- **No generated files.** `tokens/semantic/spacing.json` does not exist, and no `tokens/dist` output or `src/styles` theme mapping is generated. See `token-conventions.md`, section 9.
 - **Semantic values are proposed.** Names, steps and counts (24 tokens) have not been reviewed against real components. Expect adjustments once components use them.
 - **`gap-gap-*` reads awkwardly.** The `space.gap` group produces `gap-gap-md`. Renaming the group (for example `space.grid`) would give `gap-grid-md`.
 - **Semantic-only rule is strict.** Rule 1 may leave margin, offset or one-off layout cases without a token. Add tokens rather than relaxing the rule, as in color.

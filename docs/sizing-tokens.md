@@ -9,7 +9,6 @@ Status (2026-11-24): **target state.** Tailwind CSS v4.3.5 is installed and its 
 | File | Tier | Contents |
 | --- | --- | --- |
 | Tailwind default theme (`tailwindcss/theme.css`) | Primitive | The `--spacing` base unit and the scale it generates. Shared with spacing. **Referenced, not recreated.** |
-| `tokens/primitives/sizing.json` | Primitive | Does not exist yet. If generated, it is derived from the Tailwind theme at build time and never hand-authored |
 | `tokens/semantic/sizing.json` | Semantic | 8 role-based tokens (section 4). All are aliases to primitive scale steps |
 
 There is one semantic file. Sizing has no light and dark modes (section 6).
@@ -88,7 +87,7 @@ Checked 2026-11-24 against the installed Tailwind v4.3.5.
 
 ## 8. Known gaps
 
-- **No generated files.** `tokens/primitives/sizing.json` and `tokens/semantic/sizing.json` do not exist, and no `tokens/dist` output or `src/styles` theme mapping is generated. See `token-conventions.md`, section 9.
+- **No generated files.** `tokens/semantic/sizing.json` does not exist, and no `tokens/dist` output or `src/styles` theme mapping is generated. See `token-conventions.md`, section 9.
 - **Semantic values are proposed.** Names, steps and the count (8 tokens) have not been reviewed against real components.
 - **Partial coverage.** Only controls, icons and target sizes are tokenized. Avatars, badges, thumbnails, checkboxes, switches and similar components have no token yet.
 - **No line-height or text pairing.** The relationship between control heights and the typography tokens is not defined.
