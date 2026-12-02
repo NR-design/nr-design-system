@@ -9,7 +9,7 @@ driven by W3C DTCG design tokens.
 ```
 .
 ├── tokens/
-│   ├── primitives/        # Raw DTCG values (color, spacing, sizing, layout, typography, radius)
+│   ├── primitives/        # Authored raw DTCG values (color, typography). Other categories reference Tailwind
 │   ├── semantic/          # Purpose-named aliases that reference primitives
 │   └── dist/              # GENERATED CSS vars + TS constants — never hand-edit
 ├── src/
