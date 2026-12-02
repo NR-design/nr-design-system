@@ -1,8 +1,8 @@
 # Color tokens: context and usage rules
 
-Goal: This document describes the color token files and the rules for using them. It is written for both people and AI agents.
+Goal: This document describes the color token files and the rules for using them. It is written for both people and AI agents. Read `token-conventions.md` first for the shared format, naming and Tailwind rules.
 
-Status (2026-11-21): this version follows `claude/color-ramp-decisions.md` (Tailwind 50–950 scale, OKLCH ramps). `color.primitive.tokens.json`, the semantic files and the Figma styles **have not been regenerated yet** and still hold the old 10–190 values. Where they disagree with this document, this document is the target.
+Status (2026-11-21): **target state.** This version follows `claude/color-ramp-decisions.md` (Tailwind 50–950 scale, OKLCH ramps). `tokens/primitives/color.json`, the semantic files and the Figma styles **have not been regenerated yet** and still hold the old 10–190 values. Where they disagree with this document, this document is the target.
 
 Figma Documentation: *Nick’s Design Library 2.0*, frame **Colors** (node `524:673`).
 
@@ -10,17 +10,17 @@ Figma Documentation: *Nick’s Design Library 2.0*, frame **Colors** (node `524:
 
 | File | Tier | Contents |
 | --- | --- | --- |
-| `color.primitive.tokens.json` | Primitive | 73 tokens: Green, Yellow, Gray, Blue, Red and Purple ramps (11 steps each), one `base` alias per ramp, and white |
-| `color.semantic.light.tokens.json` | Semantic | 70 role-based tokens for light mode. All are aliases to primitives except `surface.scrim` and `surface.interactive.hover` |
-| `color.semantic.dark.tokens.json` | Semantic | 70 role-based tokens for dark mode. Same exceptions as light |
+| `tokens/primitives/color.json` | Primitive | 73 tokens: Green, Yellow, Gray, Blue, Red and Purple ramps (11 steps each), one `base` alias per ramp, and white |
+| `tokens/semantic/color.light.json` | Semantic | 70 role-based tokens for light mode. All are aliases to primitives except `surface.scrim` and `surface.interactive.hover` |
+| `tokens/semantic/color.dark.json` | Semantic | 70 role-based tokens for dark mode. Same exceptions as light |
 
-Load `color.primitive.tokens.json` together with one semantic file. A semantic file on its own has unresolved aliases.
+Load `tokens/primitives/color.json` together with one semantic file. A semantic file on its own has unresolved aliases.
 
 ## 2. Format and structure
 
 - **Format:** W3C Design Tokens Community Group (DTCG) 2025.10. Colors are objects: `{ "colorSpace": "srgb", "components": [r, g, b], "hex": "#rrggbb" }`, with optional `alpha`.
 - **Naming:** the token path is the identifier. There is no separate name field. Path example: `color.action.primary.default`. Reference form: `{color.action.primary.default}`.
-- **No tier or mode in paths.** Tier and mode are carried by the file name (`{category}.{tier}[.{mode}].tokens.json`). Light and dark files expose identical paths, so code references one name and the theme decides the value.
+- **No tier or mode in paths.** Tier is carried by the folder and mode by the file name (`tokens/semantic/color.{mode}.json`). Light and dark files expose identical paths, so code references one name and the theme decides the value.
 - **Type:** `$type: color` is set once on the top-level `color` group and inherited.
 - **Descriptions:** every semantic token has a `$description` stating its purpose and its required pairing.
 - **`$extensions`:** primitives carry Figma metadata under the `com.figma` key, in the shape Figma’s own export uses (`variableId`, `scopes`). `variableId` and `scopes` are added once the Figma variables exist. The Figma variable name is not stored: it is the token path (for example `Green/600` is `color.green.600`). Tools that don’t recognize the key should ignore it.
@@ -203,8 +203,8 @@ Chart colors. Every token is ≥3:1 on both `surface.default` and `surface.subtl
 8. **Modes.** Use the same token name in light and dark. Never hard-code a mode-specific value or branch on mode in a component.
 9. **Scrim.** `surface.scrim` is `gray.950` (`#1b1b1b`) with alpha (50% light, 70% dark). It is a literal value rather than an alias due to DTCG alias constraints. Its description names the source. If `gray.950` changes, update the scrim to match.
 10. **Hover.** `surface.interactive.hover` is an overlay, not a gray step: `gray.950` (`#1b1b1b`) at 8% in light mode, white at 6% in dark mode, composited over whatever surface is below. Like the scrim, it is a literal with alpha and a source note in its description.
-11. **Do not invent tokens.** If no token fits, say so and propose a new semantic token rather than using a nearby one.
-12. **Tailwind.** Ramp names are plain (`green`, `gray`, …) and replace Tailwind's same-named defaults. Remove the rest of the default palette (v4: `--color-*: initial;` before the custom definitions; keep `white`, `black`, `transparent`, `current`) so off-brand ramps such as `emerald` are unavailable. Check pre-styled UI libraries before adopting them.
+11. **Tailwind.** Ramp names are plain (`green`, `gray`, …) and replace Tailwind's same-named defaults. Remove the rest of the default palette (v4: `--color-*: initial;` before the custom definitions; keep `white`, `black`, `transparent`, `current`) so off-brand ramps such as `emerald` are unavailable. Check pre-styled UI libraries before adopting them.
+12. **Do not invent tokens.** If no token fits, say so and propose a new semantic token rather than using a nearby one.
 
 ### Data visualization
 
@@ -255,8 +255,8 @@ Checked 2026-11-21 with the WCAG 2.x relative-luminance formula against the valu
 ## 8. Known gaps
 
 ## Library
-- **Figma out of date:** Figma styles and documentation still use the old 10–190 values. Regenerate them from section 3, and create Figma variables (Primitives collection; Semantic collection with Light and Dark modes).
-- **New Token files:** `color.primitive.tokens.json` and both semantic files need to be recreated from section 3. Semantic files will involve a complete remap and new tokens (e.g., `surface.input` and the 12 `dataviz.*` tokens). Ensure old color names (`jet` to `gray` and `xanthous` to `yellow`) are not being used in primitives, and fix the `soild` typo (`feedback.*.solid.foreground`).
+- **Figma out of date:** Figma styles and documentation still use the old 10–190 values. Regenerate them from section 3, and create Figma variables (`Color Primitives` collection; `Color Semantic` collection with Light and Dark modes).
+- **New Token files:** `tokens/primitives/color.json` and both semantic files need to be recreated from section 3. Semantic files will involve a complete remap and new tokens (e.g., `surface.input` and the 12 `dataviz.*` tokens). Ensure old color names (`jet` to `gray` and `xanthous` to `yellow`) are not being used in primitives, and fix the `soild` typo (`feedback.*.solid.foreground`).
 - **Figma’s native export omits `$description`.** Semantic descriptions (purpose and pairing) would be lost on a round trip through Figma’s export, so the JSON files stay the source of truth.
 - **No machine-readable pairing list, status or deprecation fields.** Pairings and rules exist only in descriptions and in this document.
 - **Build tool not chosen.** No CSS, Tailwind theme, Swift or Kotlin outputs are generated yet.

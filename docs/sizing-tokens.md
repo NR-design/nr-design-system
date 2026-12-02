@@ -1,26 +1,24 @@
 # Sizing tokens: context and usage rules
 
-Goal: This document describes the sizing tokens (component dimensions and interactive target sizes) and the rules for using them. It is written for both people and AI agents. Space between and inside elements is in `spacing-tokens.md`. Breakpoints and page widths are in `layout-tokens.md`.
+Goal: This document describes the sizing tokens (component dimensions and interactive target sizes) and the rules for using them. It is written for both people and AI agents. **Read `token-conventions.md` first.** Space between and inside elements is in `spacing-tokens.md`. Breakpoints and page widths are in `layout-tokens.md`.
 
-Status (2026-11-24): **target state.** Tailwind CSS v4.3.5 is installed and its default spacing scale is the primitive tier. The semantic tokens in section 4 are **proposed** and have not been generated yet: no sizing token files exist. Where code or Figma disagree with this document, this document is the target.
+Status (2026-11-24): **target state.** Tailwind CSS v4.3.5 is installed. Sizing primitives are the same as spacing primitives: Tailwind's default scale. The semantic tokens in section 4 are **proposed** and have not been generated yet: no sizing token files exist. Where code or Figma disagree with this document, this document is the target.
 
 ## 1. Files
 
 | File | Tier | Contents |
 | --- | --- | --- |
-| Tailwind default theme (`tailwindcss/theme.css`) | Primitive | The `--spacing` base unit and the scale it generates. Shared with spacing. **Referenced, not recreated.** |
-| `tokens/primitives/sizing.json` | Primitive | Does not exist yet. If generated, it is derived from the Tailwind theme at build time and never hand-authored |
+| Tailwind default theme (`tailwindcss/theme.css`) | Primitive | Same as spacing primitives: the `--spacing` base unit and the scale it generates. **Referenced, not recreated.** |
 | `tokens/semantic/sizing.json` | Semantic | 8 role-based tokens (section 4). All are aliases to primitive scale steps |
 
 There is one semantic file. Sizing has no light and dark modes (section 6).
 
 ## 2. Format and structure
 
-- **Format:** W3C Design Tokens Community Group (DTCG) 2025.10. Dimensions are objects: `{ "value": 40, "unit": "px" }`.
-- **Naming:** the token path is the identifier, as in color and spacing. Path example: `size.control.md`. Reference form: `{size.control.md}`.
-- **Primitive paths:** semantic tokens alias a scale step as `{spacing.10}`. DTCG names cannot contain `.`, so half steps use a hyphen: `spacing.0-5` is Tailwind `0.5`.
-- **Type:** `$type: dimension` is set once on the top-level group and inherited.
-- **Descriptions:** every semantic token has a `$description` stating its purpose and where it is used.
+Read `token-conventions.md` first. It defines the format, naming and Tailwind integration. In short: DTCG 2025.10, dimensions are `{ "value": 40, "unit": "px" }`, `$type: dimension` is inherited from the top-level group, every semantic token has a `$description`, and the path is the identifier with no tier or mode in it. Specific to sizing:
+
+- **Naming:** path example `size.control.md`. Reference form `{size.control.md}`.
+- **Primitive paths:** semantic tokens alias a spacing scale step as `{spacing.10}`. Half steps use a hyphen: `spacing.0-5` is Tailwind `0.5`.
 - **CSS output:** each semantic token becomes a Tailwind theme variable in the `--spacing-*` namespace (section 5, rule 8). Path `size.control.md` becomes `--spacing-control-md` and the utility `h-control-md`. The value is `calc(var(--spacing) * 10)`.
 
 ## 3. Primitive tier
@@ -69,15 +67,16 @@ Role-based aliases. **Components and agents reference only these tokens for cont
 5. **Target size.** Every interactive element is at least `size.target.min` (24 × 24px). Touch-first interfaces use `size.target.touch` (44px). Space between adjacent targets does not replace target size.
 6. **Sizing tokens are not spacing.** Do not use `size.*` tokens for padding, margin or gap.
 7. **Other dimensions.** Where no token fits (images, avatars, charts, illustrations), size with Tailwind fractions and keywords (rule in section 3) or propose a new token. Do not use arbitrary pixel values.
-8. **Tailwind.** Do not redefine `--spacing` or the default scale. Add each semantic token to the theme as `--spacing-<group>-<size>` (for example `--spacing-control-md: calc(var(--spacing) * 10)`). Two consequences:
+8. **Tailwind.** Do not redefine `--spacing` or the default scale. Add each semantic token to the theme as `--spacing-<group>-<size>` (for example `--spacing-control-md: calc(var(--spacing) * 10)`). See `token-conventions.md`, section 7. Two consequences:
    - The `--spacing-*` namespace feeds every sizing and spacing utility, so `p-control-md` and `gap-icon-sm` also compile. Use each token only for its stated purpose.
    - Numeric utilities (`h-10`) still compile, so rule 1 is enforced by convention and review, not by the build.
-9. **Do not invent tokens.** If no token fits, say so and propose a new semantic token rather than using a nearby one or a primitive.
+9. **Do not invent tokens.** See `token-conventions.md`, section 2.
 
 ## 6. Modes and density
 
-- Sizing has one semantic file. Light and dark use identical values, so there is no mode switch and no mode in token paths.
-- There is no density mode (compact, comfortable). `size.control.*` already offers three heights. If a density mode is added later, it should follow color's model: identical paths, the mode carried by the file name.
+- Sizing has one semantic file and no modes (see `token-conventions.md`, section 6). Light and dark use identical values.
+- No density mode (see `token-conventions.md`, section 6). `size.control.*` already offers three heights.
+- No responsive token values. Sizing tokens do not change at breakpoints (see `layout-tokens.md`, rule 3).
 
 ## 7. Verification
 
@@ -89,9 +88,9 @@ Checked 2026-11-24 against the installed Tailwind v4.3.5.
 
 ## 8. Known gaps
 
-- **No generated files.** `tokens/primitives/sizing.json` and `tokens/semantic/sizing.json` do not exist, and no `tokens/dist` output or `src/styles` theme mapping is generated. The build tool for tokens is not chosen.
+- **No generated files.** `tokens/semantic/sizing.json` does not exist, and no `tokens/dist` output or `src/styles` theme mapping is generated. See `token-conventions.md`, section 9.
 - **Semantic values are proposed.** Names, steps and the count (8 tokens) have not been reviewed against real components.
 - **Partial coverage.** Only controls, icons and target sizes are tokenized. Avatars, badges, thumbnails, checkboxes, switches and similar components have no token yet.
 - **No line-height or text pairing.** The relationship between control heights and the typography tokens is not defined.
 - **No lint enforcement.** Nothing yet blocks numeric utilities (`h-10`) or arbitrary values in components.
-- **No Figma variables.** A Sizing collection needs to be created from section 4.
+- **No Figma variables.** A `Sizing Semantic` collection needs to be created from section 4. It aliases the `Spacing Primitives` collection.
