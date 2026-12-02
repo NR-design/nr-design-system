@@ -143,4 +143,4 @@ Every token doc uses this order. Headings: `# <Category> tokens: context and usa
 - **No lint.** Nothing blocks primitives, numeric utilities or arbitrary values in components.
 - **No Figma sync.** Figma variables are created by hand and not synced with the JSON files.
 - **`$description` is lost on Figma export.** Figma's native export omits it, so the JSON files stay the source of truth.
-- **Empty primitive placeholders.** `color.json`, `radius.json`, `spacing.json` and `typography.json` in `tokens/primitives/` exist but hold `{}`. `radius.json` and `spacing.json` are for referenced categories, which section 3 says have no primitive file.
+- **Empty primitive placeholders.** `color.json` and `typography.json` in `tokens/primitives/` exist but hold `{}`.
