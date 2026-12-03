@@ -131,7 +131,7 @@ Use `space.gap.*` when items are laid out on both axes (CSS grid, wrapping card 
 6. **Page edges and sections.** Page container side padding uses `space.gutter.*`. Vertical padding of full-width sections uses `space.section.*`. `space.stack.*` and `space.inline.*` are not for page margins.
 7. **Grids and bento layouts.** Space tiles with `space.gap.*`, pad tile contents with `space.inset.*`, and space content inside a tile with `space.stack.*`. Suggestion: keep the gap between tiles equal to or smaller than the tile padding so the tiles read as separate cards. Which tiles span columns or rows (`col-span-*`, `row-span-*`) and the column tracks (`grid-cols-*`) are layout decisions made with Tailwind utilities and are not tokens.
 8. **Responsive.** Mobile-first, using the breakpoints in `layout-tokens.md`. Only `gutter` and `section` may step up at breakpoints, and only to the next token in the same group: `px-gutter-sm md:px-gutter-md lg:px-gutter-lg`. `inset`, `stack`, `inline` and `gap` do not change at breakpoints.
-9. **Radius is separate.** Corner radius is covered by the radius tokens, not by spacing.
+9. **Radius is separate.** Corner radius is covered by the radius tokens (`radius-tokens.md`), not by spacing.
 10. **Tailwind.** Do not redefine `--spacing` or the default scale. Add each semantic token to the theme as `--spacing-<group>-<size>` (for example `--spacing-inset-md: calc(var(--spacing) * 4)`). See `token-conventions.md`, section 7. Two consequences:
     - The `--spacing-*` namespace feeds every sizing and spacing utility, so `w-inset-md` and `m-gap-md` also compile. Use each token only for its stated purpose.
     - Numeric utilities (`p-4`) still compile, so rule 1 is enforced by convention and review, not by the build.

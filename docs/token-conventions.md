@@ -15,7 +15,7 @@ Status values: **written** = values are decided and the doc is the target (token
 | Layout | `layout-tokens.md` | proposed | Tailwind |
 | Sizing | `sizing-tokens.md` | proposed | Tailwind |
 | Spacing | `spacing-tokens.md` | proposed | Tailwind |
-| Radius | `radius-tokens.md` | planned | Tailwind |
+| Radius | `radius-tokens.md` | proposed | Tailwind |
 | Border | `border-tokens.md` | planned | Tailwind |
 | Elevation | `elevation-tokens.md` | planned | Tailwind |
 | Motion | `motion-tokens.md` | planned | Tailwind |
@@ -81,7 +81,7 @@ Update this table when a doc is added or its status changes.
 | Primitive | `breakpoint.md` | `--breakpoint-md` | `md:` variant | `--breakpoint-*` |
 | Semantic (unconfirmed) | `type.size.body` | `--text-body` | `text-body` | `--text-*` |
 | Semantic (unconfirmed) | `type.family.sans` | `--font-sans` | `font-sans` | `--font-*` |
-| Semantic (unconfirmed) | `radius.control` | `--radius-control` | `rounded-control` | `--radius-*` |
+| Semantic | `radius.control` | `--radius-control` | `rounded-control` | `--radius-*` |
 | Semantic (unconfirmed) | `elevation.raised` | `--shadow-raised` | `shadow-raised` | `--shadow-*` |
 | Semantic (unconfirmed) | `motion.easing.standard` | `--ease-standard` | `ease-standard` | `--ease-*` |
 | Semantic (unconfirmed) | border, opacity | none expected | numeric utilities only (`border-2`, `opacity-50`) | none |
