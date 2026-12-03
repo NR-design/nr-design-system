@@ -51,11 +51,11 @@ Role-based aliases. **Components and agents reference only these tokens.** Tailw
 | Token | Key | Value | Utility | Use |
 | --- | --- | --- | --- | --- |
 | `radius.item` | `sm` | 4px | `rounded-item` | Items inside a larger surface: menu and select items, list rows, tabs, checkboxes. |
-| `radius.control` | `md` | 6px | `rounded-control` | Buttons, inputs, selects, textareas and other controls sized by `size.control.*`. |
+| `radius.control` | `md` | 6px | `rounded-control` | Inputs, selects, textareas and other fields sized by `size.control.*`. Not buttons (use `radius.pill`). |
 | `radius.overlay` | `lg` | 8px | `rounded-overlay` | Floating layers: popovers, dropdown menus, tooltips, toasts. |
 | `radius.surface` | `xl` | 12px | `rounded-surface` | Cards, panels, dialogs, sheets, alerts. |
 | `radius.tile` | `2xl` | 16px | `rounded-tile` | Bento tiles, feature panels, large media containers. |
-| `radius.pill` | `full` | fully rounded | `rounded-pill` | Badges, chips, avatars, switch tracks and thumbs, progress bars, icon-only round buttons. |
+| `radius.pill` | `full` | fully rounded | `rounded-pill` | Buttons (all variants, as in Material 3), icon buttons, badges, chips, avatars, switch tracks and thumbs, progress bars. |
 
 For partial corners use the side and corner variants with the same token: `rounded-t-surface` (top of a card header image), `rounded-s-control` (start side of a joined control), `rounded-ee-overlay`.
 
@@ -65,7 +65,7 @@ For partial corners use the side and corner variants with the same token: `round
 2. **Pick by role.** Choose the token for what the element is (control, surface, overlay), not for how round it should look. If a component fits no role, propose a token.
 3. **Square corners.** `rounded-none` is allowed only to remove rounding where parts join, for example the inner edges of a button group or a full-bleed image meeting a card edge. It is a reset, not a design choice. Components that are meant to be square need no radius class.
 4. **Nested radius.** An element inside a rounded container uses the same token or a smaller one, never a larger one. For concentric corners the inner radius is the outer radius minus the padding between them. With whole tokens, step down one role: a `radius.control` inside a `radius.surface` with `space.inset.xs` padding looks concentric, because 12px − 8px = 4px is close to `radius.item`. Where padding is 12px or more, the inner element may be square-cornered or use `radius.item`.
-5. **Matching joined parts.** A control and its adjacent parts (an input with an attached button, a select trigger and its dropdown) share one radius token on their outer corners and `rounded-none` on the joined edges.
+5. **Matching joined parts.** A control and its adjacent parts (a select trigger and its dropdown, a segmented button group) share one radius token on their outer corners and `rounded-none` on the joined edges. Buttons are pill-shaped, so a button next to an input is a separate element with `space.inline.*` between them, not a joined part.
 6. **Logical corners.** Use the logical variants (`rounded-s-*`, `rounded-e-*`, `rounded-ss-*`, `rounded-se-*`, `rounded-es-*`, `rounded-ee-*`) instead of left and right (`rounded-l-*`, `rounded-r-*`) so layouts follow text direction. Top and bottom (`rounded-t-*`, `rounded-b-*`) are direction-neutral.
 7. **Clipping.** Rounding does not clip content. When a child fills a rounded container (an image in a card), put `overflow-hidden` on the container, or round the child's matching corners with the same token.
 8. **Radius is not size or space.** Do not use `size.*` or `space.*` tokens to round a corner, and do not use `radius.*` tokens for width, height, padding or gap. Radius does not scale with control height: `radius.control` is the same on `size.control.sm` and `size.control.lg`.
@@ -95,6 +95,7 @@ Checked 2026-12-03 against the installed Tailwind v4.3.5.
 - **No generated files.** `tokens/semantic/radius.json` does not exist, and no `tokens/dist` output or `src/styles` theme mapping is generated. See `token-conventions.md`, section 9.
 - **Semantic values are proposed.** Names, keys and the count (6 tokens) have not been reviewed against real components. Expect adjustments once components use them.
 - **`radius.pill` cannot be a DTCG dimension.** `full` is `calc(infinity * 1px)`, which a `{ "value", "unit" }` dimension cannot express. The token build needs a special case for this one token, or it is authored as a literal with a `$description` naming the source.
+- **Buttons and fields differ in shape.** Buttons are `radius.pill` and inputs are `radius.control` (6px), so a button and an input of equal height sit side by side with different corners. This follows Material 3 (full buttons, 4px fields). If it looks wrong in real layouts, raise `radius.control` or add a field role.
 - **Unused steps.** `xs` (2px), `3xl` (24px) and `4xl` (32px) have no semantic token. Add a role when a component needs one rather than using the primitive.
 - **No component mapping.** Which role each component takes (for example a checkbox as `item`, a toast as `overlay`) is stated only as examples in section 4.
 - **No lint enforcement.** Nothing yet blocks `rounded-md`, bare `rounded` or arbitrary values in components.
