@@ -1,6 +1,6 @@
 # Sizing tokens: context and usage rules
 
-Goal: This document describes the sizing tokens (component dimensions and interactive target sizes) and the rules for using them. It is written for both people and AI agents. **Read `token-conventions.md` first.** Space between and inside elements is in `spacing-tokens.md`. Breakpoints and page widths are in `layout-tokens.md`.
+Goal: This document describes the sizing tokens (component dimensions and interactive target sizes) and the rules for using them. It is written for both people and AI agents. **Read `token-conventions.md` first.** Space between and inside elements is in `spacing-tokens.md`. Breakpoints and page widths are in `layout-tokens.md`. Corner radius does not scale with control height (see `radius-tokens.md`).
 
 Status (2026-11-24): **target state.** Tailwind CSS v4.3.5 is installed. Sizing primitives are the same as spacing primitives: Tailwind's default scale. The semantic tokens in section 4 are **proposed** and have not been generated yet: no sizing token files exist. Where code or Figma disagree with this document, this document is the target.
 
