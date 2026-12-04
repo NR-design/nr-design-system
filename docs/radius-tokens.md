@@ -25,7 +25,7 @@ Read `token-conventions.md` first. It defines the format, naming and Tailwind in
 
 Raw values only. Components and agents must not use primitive steps directly. **Use Tailwind's default scale exactly as shipped. Do not redefine or extend it.**
 
-| Key | rem | px | Utility (primitive, not for components) |
+| Key | rem | px | Utility |
 | --- | --- | --- | --- |
 | `none` | 0 | 0 | `rounded-none` |
 | `xs` | 0.125 | 2 | `rounded-xs` |
