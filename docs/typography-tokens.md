@@ -23,6 +23,7 @@ Typography has one set of primitives and two semantic mode files (section 6).
 Read `token-conventions.md` first. It defines the format, naming and Tailwind integration. In short: DTCG 2025.10, dimensions are `{ "value": 16, "unit": "px" }`, `$type` is set once on the top-level group, every semantic token has a `$description`, and the path is the identifier with no tier or mode in it. Specific to typography:
 
 - **Naming:** path example `type.heading.2.font-size`. Reference form `{type.heading.2.font-size}`. A role is a group of five property tokens: `font-family`, `font-size`, `font-weight`, `line-height`, `letter-spacing`. This is not the DTCG `typography` composite type, for two reasons: Figma binds variables per property, and a line height here is a px dimension, not a unitless ratio.
+- **`$type`:** `dimension` is set once on the `type` group and inherited. `font-family` and `font-weight` override it with `fontFamily` and `fontWeight`.
 - **Primitive paths:** semantic tokens alias `{font-family.display}`, `{font-size.4xl}`, `{line-height.4xl}`, `{font-weight.medium}` and `{tracking.normal}`. `{line-height.4xl}` is the line height Tailwind pairs with the 4xl size (`--text-4xl--line-height`), not the `leading-*` scale.
 - **CSS output:** roles are not theme variables. Each role is one `@utility` rule named `type-<role>` (section 4). Primitive families become `--font-sans` and `--font-display` in the `--font-*` namespace.
 - **Units:** tokens store px. The web build converts to rem (1rem = 16px). Native uses the same numbers (section 4, "Native mapping").
@@ -115,46 +116,6 @@ Each role is a family, a weight and a size step per breakpoint. Tracking is `nor
 | `body/sm` | Secondary text, descriptions inside compact UI. |
 | `label` | Form labels, buttons, tabs, navigation links. |
 | `caption` | Captions, metadata, timestamps, helper and error text. |
-
-### DTCG form
-
-`tokens/semantic/typography.mobile.json` (excerpt). `typography.desktop.json` has the same paths and differs only in the size and line-height aliases of `display` and `heading`.
-
-```json
-{
-  "type": {
-    "$type": "dimension",
-    "heading": {
-      "2": {
-        "font-family": {
-          "$type": "fontFamily",
-          "$value": "{font-family.display}",
-          "$description": "Section heading (h2). Abel has one weight, so never bold."
-        },
-        "font-size": {
-          "$value": "{font-size.2xl}",
-          "$description": "Mobile: 2xl (24px). Desktop file: 4xl (36px)."
-        },
-        "font-weight": {
-          "$type": "fontWeight",
-          "$value": "{font-weight.normal}",
-          "$description": "Abel ships only in Regular."
-        },
-        "line-height": {
-          "$value": "{line-height.2xl}",
-          "$description": "Paired with font-size. Mobile: 32px. Desktop file: 40px."
-        },
-        "letter-spacing": {
-          "$value": "{tracking.normal}",
-          "$description": "No tracking."
-        }
-      }
-    }
-  }
-}
-```
-
-In `typography.desktop.json` the same two tokens read `"{font-size.4xl}"` and `"{line-height.4xl}"`. The primitive tokens they alias (`{font-size.2xl}` and so on) are Tailwind values with no file, as in `spacing-tokens.md`. Each `$description` in the real file states the role's purpose and both mode values.
 
 ### Figma styles to Tailwind steps
 
