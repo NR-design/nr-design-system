@@ -4,7 +4,7 @@ Goal: This document describes the typography token files and the rules for using
 
 Status (2026-12-07): **proposed.** Tailwind CSS v4.3.5 is the primitive tier for sizes, line heights, weights and tracking. Only the two font families are authored. The semantic tokens in section 4 are **proposed** and have not been generated: no semantic font file exists, `tokens/primitives/typography.json` is `{}`, and the Figma text styles are not bound to variables. Where code or Figma disagree with this document, this document is the target.
 
-Figma source: *Nick's Design System*, node `590:2193` (15 text styles, none bound to variables). Those styles are the input to this document only. Their names, structure and values are not kept (see section 4, "Figma styles to Tailwind steps").
+Figma source: *Nick's Design System*, node `590:2193` (15 text styles, none bound to variables). Those styles are the input to this document only. Their names, structure and values are not kept.
 
 ## 1. Files
 
@@ -116,30 +116,6 @@ Each role is a family, a weight and a size step per breakpoint. Tracking is `nor
 | `body/sm` | Secondary text, descriptions inside compact UI. |
 | `label` | Form labels, buttons, tabs, navigation links. |
 | `caption` | Captions, metadata, timestamps, helper and error text. |
-
-### Figma styles to Tailwind steps
-
-For reference only. Nearest Tailwind step to each current Figma style. The roles above are not derived from this table.
-
-| Figma style | Figma | Nearest step | Difference |
-| --- | --- | --- | --- |
-| display/lg | Abel 57/64 | `6xl` 60/60 | +3 size, -4 line |
-| display/md | Abel 45/52 | `5xl` 48/48 | +3, -4 |
-| display/sm | Abel 36/44 | `4xl` 36/40 | 0, -4 |
-| headline/lg | Abel 32/40 | `3xl` 30/36 | -2, -4 |
-| headline/md | Abel 28/36 | `3xl` 30/36 | +2, 0 |
-| headline/sm | Abel 24/32 | `2xl` 24/32 | exact |
-| title/lg | Montserrat 400 22/28 | `xl` 20/28 | -2, 0 |
-| title/md | Montserrat 500 16/24 | `base` 16/24 | exact |
-| title/sm | Montserrat 500 14/20 | `sm` 14/20 | exact |
-| label/lg, md, sm | Montserrat 500 14/20, 12/16, 11/16 | `sm`, `xs`, `xs` | exact, exact, +1 |
-| body/Large, Medium, Small | Montserrat 400 16/24, 14/20, 12/16 | `base`, `sm`, `xs` | exact |
-
-Things that change from Figma:
-
-- **Tracking 1% is dropped.** Tailwind has no 0.01em step. The nearest are `normal` (0) and `wide` (0.025em). Roles use `normal`.
-- **Body steps up.** The old body/Large (16/24) is now `body`. The new `body/lg` is `lg` 18/28, which has no Figma equivalent. Old Medium becomes `body/sm`. Old Small becomes `caption`, which is weight 500.
-- **Display and `heading/1` get tighter on desktop**, because `5xl` and `6xl` have line-height 1 against 52–64 in Figma.
 
 ### Implementation: Tailwind v4
 
@@ -281,5 +257,5 @@ Checked 2026-12-07 against Tailwind v4.3.5. The repo has no `node_modules`, so v
 - **`$description` and DTCG typography type.** Roles are property groups, not DTCG `typography` composites, so tools expecting the composite do not read them as one text style.
 - **Tracking 1% from Figma is dropped.** Tailwind has no matching step.
 - **Raw utilities still compile.** Nothing blocks `text-lg`, `font-bold` or arbitrary values in components, and no lint exists.
-- **No Figma variables.** `Typography Primitives` and `Typography Semantic` collections need to be created from sections 3 and 4, and the 15 current text styles replaced with 11 styles bound to them.
+- **No Figma variables.** `Typography Primitives` and `Typography Semantic` collections need to be created from sections 3 and 4, and 11 text styles created and bound to them.
 - **Fonts are not self-hosted.** The Google Fonts dependency adds a third-party request and a flash of fallback text. Self-hosting is a later decision.
