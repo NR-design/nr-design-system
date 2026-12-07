@@ -35,10 +35,10 @@ Raw values only. Components and agents must not use these directly. **Use Tailwi
 
 | Token | CSS variable | Value | Use |
 | --- | --- | --- | --- |
-| `font-family.sans` | `--font-sans` | `"Montserrat"`, then Tailwind's default sans fallbacks | Replaces Tailwind's default `--font-sans`. UI and body text |
+| `font-family.sans` | `--font-sans` | `"Montserrat"`, then `ui-sans-serif, system-ui, sans-serif` and the emoji fonts | Replaces Tailwind's default `--font-sans`. UI and body text |
 | `font-family.display` | `--font-display` | `"Abel"`, then `ui-sans-serif, system-ui, sans-serif` | New family. Display and headings |
 
-Both come from Google Fonts. Load Montserrat at weights 400 and 500 and Abel at 400 only, with `display=swap`. **Abel ships only in Regular (400)**, so Abel roles never use bold. The `--font-*` namespace is cleared first (section 4, Implementation), so Tailwind's `font-serif` and `font-mono` utilities are unavailable. `code` and `pre` fall back to the browser monospace stack.
+Both come from Google Fonts. Load Montserrat at weights 400 and 500 and Abel at 400 only, with `display=swap`. **Abel ships only in Regular (400)**, so Abel roles never use bold. The `--font-*` namespace is cleared first (section 4, Implementation), so Tailwind's `font-serif` and `font-mono` utilities are unavailable. `code` and `pre` fall back to preflight's monospace stack.
 
 ### Sizes with line heights (Tailwind)
 
@@ -99,7 +99,7 @@ Each role is a family, a weight and a size step per breakpoint. Tracking is `nor
 | `type.label` | `type-label` | Montserrat 500 | `sm` 14/20 | `sm` 14/20 | Form labels, buttons, tabs, navigation links. |
 | `type.caption` | `type-caption` | Montserrat 500 | `xs` 12/16 | `xs` 12/16 | Captions, metadata, timestamps, helper and error text. |
 
-**Responsive rule:** `display` and `heading/1` to `heading/4` are two Tailwind steps smaller on mobile. Every other role is identical at all sizes. Mobile is the unprefixed default and `md:` switches to the larger step.
+**Responsive rule:** `display` and `heading.1` to `heading.4` are two Tailwind steps smaller on mobile. Every other role is identical at all sizes. Mobile is the unprefixed default and `md:` switches to the larger step.
 
 `type.body.default` is the only role whose utility drops its last segment (`type-body`, not `type-body-default`).
 
@@ -183,7 +183,7 @@ Neither option stops `text-sm` from compiling inside components. That stays a co
 
 - **Units.** Token px values map 1:1: 1px = 1pt on iOS and 1px = 1sp on Android. Convert only on web (rem). Use sp and Dynamic Type or font scaling on native so text scales with user settings.
 - **Modes.** Native phone builds use the Mobile file. The Desktop file is for iPad, Mac and web. Native has no `md:` variant.
-- **Line height must be explicit.** The ratio in Tailwind is a web convenience. Native takes the px value from `line-height`. This matters most for `5xl` and `6xl`, whose ratio is 1: the line height is the same as the font size (48/48 and 60/60), and it must be set explicitly because native default line heights are larger than that. The same applies if a proposal below changes a line height.
+- **Line height must be explicit.** The ratio in Tailwind is a web convenience. Native takes the px value from `line-height`. This matters most for `5xl` and `6xl`, whose ratio is 1: the line height is the same as the font size (48/48 and 60/60), and it must be set explicitly because native default line heights are usually larger than that. The same applies if a proposal below changes a line height.
 - **Weights.** 400 maps to Regular and 500 to Medium (`FontWeight.Medium` on Android, `.medium` on iOS). Abel is Regular only: do not request bold, because native will synthesize it.
 - **Fonts.** Bundle Montserrat (400, 500) and Abel (400) with the app. There is no Google Fonts fetch on native.
 
@@ -191,24 +191,24 @@ Neither option stops `text-sm` from compiling inside components. That stays a co
 
 **These are proposals, not decisions.** None are in the tables or code above.
 
-1. **Leading on `display` and `heading/1` only: add `md:leading-tight` to `heading/1`, leave `display` alone.**
-   - Only the desktop steps `5xl` (`heading/1`) and `6xl` (`display`) have line-height 1. `heading/2` and `heading/3` never reach a size with line-height 1: `4xl` is 1.11 and `3xl` is 1.2.
-   - `leading-tight` is 1.25, so on `heading/2` and `heading/3` it would loosen the default, not fix it. Do not add it there.
-   - On `heading/1` desktop it gives 48/60, near Figma's headline ratio of 1.25. On `display` it gives 60/75, much looser than Figma's 57/64 (1.12). Tailwind has nothing between 1 and 1.25.
-   - Suggest: add it to `heading/1` (`md:leading-tight`) because headings often wrap. Leave `display` at line-height 1 (short, one or two lines) and check it visually, with Abel's descenders in particular. If `display` wraps in practice, add the same.
-   - If accepted, `typography.desktop.json` needs a `line-height` of 60px for `heading/1` and the native line height follows.
+1. **Leading on `display` and `heading.1` only: add `md:leading-tight` to `heading.1`, leave `display` alone.**
+   - Only the desktop steps `5xl` (`heading.1`) and `6xl` (`display`) have line-height 1. `heading.2` and `heading.3` never reach a size with line-height 1: `4xl` is 1.11 and `3xl` is 1.2.
+   - `leading-tight` is 1.25, so on `heading.2` and `heading.3` it would loosen the default, not fix it. Do not add it there.
+   - On `heading.1` desktop it gives 48/60. On `display` it gives 60/75, a large jump from 1. Tailwind has nothing between 1 and 1.25.
+   - Suggest: add it to `heading.1` (`md:leading-tight`) because headings often wrap. Leave `display` at line-height 1 (short, one or two lines) and check it visually, with Abel's descenders in particular. If `display` wraps in practice, add the same.
+   - If accepted, `typography.desktop.json` needs a `line-height` of 60px for `heading.1` and the native line height follows.
 2. **Caption tracking: keep `tracking-normal`.** Montserrat is already wide-set, so `tracking-wide` (0.025em, 0.3px at 12px) adds little at caption size. Reconsider only for an all-caps variant (see 3).
 3. **Possible additions and removals for a portfolio site.**
    - **Add `eyebrow` (optional).** A small uppercase section tag above a heading is common on portfolio pages. Montserrat 500, `xs`, `tracking-widest`, uppercase. This is the one place wide tracking pays off. Add it only if the designs use it.
-   - **Consider dropping `heading/4`.** Portfolio pages rarely go four heading levels deep, and on desktop it (24/32) sits close to `title` (20/28). Keep it if the components need `h4`.
-   - **Overlap to be aware of, not remove.** `title`, `heading/3` on mobile and `body/lg` are all near 18–20px and differ by family and weight. `label` and `body/sm` share `sm` and differ only by weight. These are intentional pairs, but they are the first place to merge if the set feels large.
+   - **Consider dropping `heading.4`.** Portfolio pages rarely go four heading levels deep, and on desktop it (24/32) sits close to `title` (20/28). Keep it if the components need `h4`.
+   - **Overlap to be aware of, not remove.** `title`, `heading.3` on mobile and `body.lg` are all near 18–20px and differ by family and weight. `label` and `body.sm` share `sm` and differ only by weight. These are intentional pairs, but they are the first place to merge if the set feels large.
    - **Not needed:** a mono or code role (no code on a portfolio page, and `font-mono` is available if that changes), and a separate `link` role (link style is color and underline, not size).
 
 ## 5. Usage rules
 
 1. **Semantic tokens only.** Never use a primitive step (`text-2xl`, `font-medium`, `tracking-wide`, `leading-tight`), an arbitrary value (`text-[17px]`) or a raw px or rem value in a component. Use a `type-*` utility.
 2. **One role per text element.** Do not combine two `type-*` utilities. Do not override a role's size, weight or family with other utilities. If a role does not fit, propose a new one.
-3. **Choose by purpose.** Pick the role from the Use table, not by how big the text should look. Heading levels follow document structure: `h1` to `h4` in order, one `h1` per page. Choose the tag for the outline, then use the role for that level. Never choose a tag for its size.
+3. **Choose by purpose.** Pick the role from the Use column, not by how big the text should look. Heading levels follow document structure: `h1` to `h4` in order, one `h1` per page. Choose the tag for the outline, then use the role for that level. Never choose a tag for its size.
 4. **Display and heading use Abel; everything else uses Montserrat.** Do not set a family on a component. The role carries it.
 5. **Weights are 400 and 500 only.** Abel is 400 only. Never add `font-bold`, `font-semibold` or `<strong>` styling to an Abel role. Emphasis inside text needs a new role, not a raw weight.
 6. **Responsive comes from the role.** Components do not add `md:` to a text size. The role already steps up at `md`. Only `display` and `heading` change size.
@@ -218,7 +218,7 @@ Neither option stops `text-sm` from compiling inside components. That stays a co
 
 ## 6. Modes and density
 
-- Typography has **two semantic mode files, `mobile` and `desktop`**, carried by the file name (`typography.mobile.json`, `typography.desktop.json`). Both expose identical paths and differ only in the size and line-height of `display` and `heading/1` to `heading/4`.
+- Typography has **two semantic mode files, `mobile` and `desktop`**, carried by the file name (`typography.mobile.json`, `typography.desktop.json`). Both expose identical paths and differ only in the size and line-height of `display` and `heading.1` to `heading.4`.
 - In Figma these become one `Typography Semantic` collection with **Mobile** and **Desktop** modes, and one `Typography Primitives` collection with no modes.
 - The modes describe the two sizes a role takes. On web they are not switched at runtime: the `md:` variant in each `@utility` does that, and components never branch on mode. Native and Figma read the mode files.
 - **This extends `token-conventions.md` section 6**, which says responsive values are not tokens and names light and dark as the mode example. That section now carries the typography exception.
@@ -233,7 +233,8 @@ Checked 2026-12-07 against Tailwind v4.3.5. The repo has no `node_modules`, so v
 - **Utilities compiled:** `@theme` with the two families and `@utility` rules using `@apply font-display font-normal text-4xl md:text-6xl` compile to `font-family: var(--font-display)`, `font-size: var(--text-4xl)` with `line-height: var(--tw-leading, var(--text-4xl--line-height))`, and a `@media (width >= 48rem)` block with `--text-6xl`. `@apply md:leading-tight` in the same rule emits `line-height: var(--leading-tight)` in the `md` block and wins over the paired line height.
 - **`--text-*: initial`:** with the families and roles above, compilation fails with `Cannot apply unknown utility class text-4xl`.
 - **Partial reset:** resetting `--text-7xl`, `--text-8xl`, `--text-9xl` and their line heights compiles, removes them from the output, and keeps `5xl` and `6xl`.
-- **Not verified:** the semantic and primitive JSON, any generated CSS or constants, loading of Montserrat and Abel from Google Fonts, how Abel and Montserrat render at these sizes and line heights, the line-height proposal on real text, and the native mapping on a device. The generation check: every path exists in both mode files, and each role's step in the mode files equals the step in its `@utility` (mobile unprefixed, desktop after `md:`). None of these exist yet.
+- **Not verified:** the semantic and primitive JSON, any generated CSS or constants, loading of Montserrat and Abel from Google Fonts, how Abel and Montserrat render at these sizes and line heights, the line-height proposal on real text, and the native mapping on a device. None of these exist yet.
+- **Check on generation:** every path exists in both mode files, and each role's step in the mode files equals the step in its `@utility` (mobile unprefixed, desktop after `md:`).
 
 ## 8. Known gaps
 
