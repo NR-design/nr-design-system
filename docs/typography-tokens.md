@@ -25,7 +25,7 @@ Read `token-conventions.md` first. It defines the format, naming and Tailwind in
 - **`$type`:** `dimension` is set once on the `type` group and inherited. `font-family` and `font-weight` override it with `fontFamily` and `fontWeight`.
 - **Primitive paths:** semantic tokens alias `{font-family.display}`, `{font-size.4xl}`, `{line-height.4xl}`, `{font-weight.medium}` and `{tracking.normal}`. `{line-height.4xl}` is the line height Tailwind pairs with the 4xl size (`--text-4xl--line-height`), not the `leading-*` scale.
 - **CSS output:** roles are not theme variables. Each role is one `@utility` rule named `type-<role>` that applies the family, weight and size step with `@apply`, with the larger size behind `md:`. For example, `@utility type-heading-2 { @apply font-display font-normal text-2xl md:text-4xl; }`. The families are theme variables, `--font-sans` and `--font-display` in the `--font-*` namespace, defined in `@theme` after `--font-*: initial;`.
-- **Units:** tokens store px. The web build converts to rem (1rem = 16px). Native uses the same numbers: 1px = 1pt on iOS and 1sp on Android. Steps `5xl` and up have a line-height ratio of 1, so native needs explicit line heights.
+- **Units:** tokens store px. The web build converts to rem (1rem = 16px). No Swift or Kotlin outputs are generated yet. Native values map 1:1 (px to pt on iOS, px to sp on Android), and some will need explicit native values.
 
 ## 3. Primitive tier
 
@@ -155,7 +155,7 @@ Checked 2026-12-07 against Tailwind v4.3.5. The repo has no `node_modules`, so v
 
 - **No generated files.** `tokens/semantic/typography.mobile.json`, `typography.desktop.json` and the `typography.json` primitive file do not exist, and no `tokens/dist` output is generated. The `@theme` and `@utility` rules are not in `src/styles/globals.css` yet. See `token-conventions.md`, section 9.
 - **Semantic values are proposed.** 11 roles, 55 tokens per mode file, and all names and steps are unreviewed against real components.
-- **`5xl` and `6xl` have line-height 1.** They render at line-height 1 unless the leading proposal is accepted. Native needs explicit values.
+- **`5xl` and `6xl` have line-height 1.** They render at line-height 1 unless the leading proposal is accepted.
 - **Roles are not DTCG composites.** Roles are property groups, not DTCG `typography` composites, so tools expecting the composite do not read them as one text style.
 - **Tracking 1% from Figma is dropped.** Tailwind has no matching step.
 - **No Figma variables.** `Typography Primitives` and `Typography Semantic` collections need to be created from sections 3 and 4, and 11 text styles created and bound to them.
