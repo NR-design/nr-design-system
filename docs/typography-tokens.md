@@ -1,6 +1,6 @@
-# Font tokens: context and usage rules
+# Typography tokens: context and usage rules
 
-Goal: This document describes the font (typography) token files and the rules for using them. It is written for both people and AI agents. **Read `token-conventions.md` first.** It is the typography counterpart to `color-tokens.md` and `spacing-tokens.md` and follows the same tier model (primitive → semantic). Sizes use Tailwind's default type scale. Breakpoints are in `layout-tokens.md`. Spacing around text is in `spacing-tokens.md`.
+Goal: This document describes the typography token files and the rules for using them. It is written for both people and AI agents. **Read `token-conventions.md` first.** It is the typography counterpart to `color-tokens.md` and `spacing-tokens.md` and follows the same tier model (primitive → semantic). Sizes use Tailwind's default type scale. Breakpoints are in `layout-tokens.md`. Spacing around text is in `spacing-tokens.md`.
 
 Status (2026-12-07): **proposed.** Tailwind CSS v4.3.5 is the primitive tier for sizes, line heights, weights and tracking. Only the two font families are authored. The semantic tokens in section 4 are **proposed** and have not been generated: no semantic font file exists, `tokens/primitives/typography.json` is `{}`, and the Figma text styles are not bound to variables. Where code or Figma disagree with this document, this document is the target.
 
@@ -12,8 +12,8 @@ Figma source: *Nick's Design System*, node `590:2193` (15 text styles, none boun
 | --- | --- | --- |
 | Tailwind default theme (`tailwindcss/theme.css`) | Primitive | Sizes with paired line heights, weights, tracking. **Referenced, not recreated.** |
 | `tokens/primitives/typography.json` | Primitive | Two authored tokens: `font-family.sans` and `font-family.display`. Nothing else |
-| `tokens/semantic/font.mobile.json` | Semantic | 11 roles × 5 properties = 55 tokens, mobile values |
-| `tokens/semantic/font.desktop.json` | Semantic | The same 55 paths, values from `md` (768px) up |
+| `tokens/semantic/typography.mobile.json` | Semantic | 11 roles × 5 properties = 55 tokens, mobile values |
+| `tokens/semantic/typography.desktop.json` | Semantic | The same 55 paths, values from `md` (768px) up |
 | `src/styles/globals.css` | Build | `@theme` for the two families and one `@utility` per role (section 4) |
 
 Typography has one set of primitives and two semantic mode files (section 6).
@@ -118,7 +118,7 @@ Each role is a family, a weight and a size step per breakpoint. Tracking is `nor
 
 ### DTCG form
 
-`tokens/semantic/font.mobile.json` (excerpt). `font.desktop.json` has the same paths and differs only in the size and line-height aliases of `display` and `heading`.
+`tokens/semantic/typography.mobile.json` (excerpt). `typography.desktop.json` has the same paths and differs only in the size and line-height aliases of `display` and `heading`.
 
 ```json
 {
@@ -154,7 +154,7 @@ Each role is a family, a weight and a size step per breakpoint. Tracking is `nor
 }
 ```
 
-In `font.desktop.json` the same two tokens read `"{font-size.4xl}"` and `"{line-height.4xl}"`. The primitive tokens they alias (`{font-size.2xl}` and so on) are Tailwind values with no file, as in `spacing-tokens.md`. Each `$description` in the real file states the role's purpose and both mode values.
+In `typography.desktop.json` the same two tokens read `"{font-size.4xl}"` and `"{line-height.4xl}"`. The primitive tokens they alias (`{font-size.2xl}` and so on) are Tailwind values with no file, as in `spacing-tokens.md`. Each `$description` in the real file states the role's purpose and both mode values.
 
 ### Figma styles to Tailwind steps
 
@@ -271,7 +271,7 @@ Neither option stops `text-sm` from compiling inside components. That stays a co
    - `leading-tight` is 1.25, so on `heading/2` and `heading/3` it would loosen the default, not fix it. Do not add it there.
    - On `heading/1` desktop it gives 48/60, near Figma's headline ratio of 1.25. On `display` it gives 60/75, much looser than Figma's 57/64 (1.12). Tailwind has nothing between 1 and 1.25.
    - Suggest: add it to `heading/1` (`md:leading-tight`) because headings often wrap. Leave `display` at line-height 1 (short, one or two lines) and check it visually, with Abel's descenders in particular. If `display` wraps in practice, add the same.
-   - If accepted, `font.desktop.json` needs a `line-height` of 60px for `heading/1` and the native line height follows.
+   - If accepted, `typography.desktop.json` needs a `line-height` of 60px for `heading/1` and the native line height follows.
 2. **Caption tracking: keep `tracking-normal`.** Montserrat is already wide-set, so `tracking-wide` (0.025em, 0.3px at 12px) adds little at caption size. Reconsider only for an all-caps variant (see 3).
 3. **Possible additions and removals for a portfolio site.**
    - **Add `eyebrow` (optional).** A small uppercase section tag above a heading is common on portfolio pages. Montserrat 500, `xs`, `tracking-widest`, uppercase. This is the one place wide tracking pays off. Add it only if the designs use it.
@@ -293,8 +293,8 @@ Neither option stops `text-sm` from compiling inside components. That stays a co
 
 ## 6. Modes and density
 
-- Typography has **two semantic mode files, `mobile` and `desktop`**, carried by the file name (`font.mobile.json`, `font.desktop.json`). Both expose identical paths and differ only in the size and line-height of `display` and `heading/1` to `heading/4`.
-- In Figma these become one `Font Semantic` collection with **Mobile** and **Desktop** modes, and one `Font Primitives` collection with no modes.
+- Typography has **two semantic mode files, `mobile` and `desktop`**, carried by the file name (`typography.mobile.json`, `typography.desktop.json`). Both expose identical paths and differ only in the size and line-height of `display` and `heading/1` to `heading/4`.
+- In Figma these become one `Typography Semantic` collection with **Mobile** and **Desktop** modes, and one `Typography Primitives` collection with no modes.
 - The modes describe the two sizes a role takes. On web they are not switched at runtime: the `md:` variant in each `@utility` does that, and components never branch on mode. Native and Figma read the mode files.
 - **This departs from `token-conventions.md` section 6**, which says responsive values are not tokens and lists light and dark as the example. Section 6 there must be updated before this document is accepted (section 8).
 - No density mode.
@@ -313,12 +313,12 @@ Checked 2026-12-07 against Tailwind v4.3.5. The repo has no `node_modules`, so v
 
 ## 8. Known gaps
 
-- **No generated files.** `tokens/semantic/font.mobile.json`, `font.desktop.json` and the `typography.json` primitive file do not exist, and no `tokens/dist` output is generated. The `@theme` and `@utility` rules are not in `src/styles/globals.css` yet. See `token-conventions.md`, section 9.
+- **No generated files.** `tokens/semantic/typography.mobile.json`, `typography.desktop.json` and the `typography.json` primitive file do not exist, and no `tokens/dist` output is generated. The `@theme` and `@utility` rules are not in `src/styles/globals.css` yet. See `token-conventions.md`, section 9.
 - **Semantic values are proposed.** 11 roles, 55 tokens per mode file, and all names and steps are unreviewed against real components.
-- **Conventions need updating.** `token-conventions.md` must change before this doc is accepted: the Typography row names `typography-tokens.md` (planned, Authored) where this doc is `font-tokens.md` with Tailwind-referenced primitives and two authored families; the unconfirmed `type.size.body` / `--text-body` and `type.family.sans` rows no longer apply (roles are `@utility` rules, not theme variables); and section 6 must allow a `mobile` / `desktop` mode pair. `CLAUDE.md` should list `font-tokens.md` among the token docs.
+- **Conventions need updating.** `token-conventions.md` must change before this doc is accepted: the Typography row (planned, Authored) must become this doc's status, with Tailwind-referenced primitives and two authored families; the unconfirmed `type.size.body` / `--text-body` and `type.family.sans` rows no longer apply (roles are `@utility` rules, not theme variables); and section 6 must allow a `mobile` / `desktop` mode pair. `CLAUDE.md` should list `typography-tokens.md` among the token docs.
 - **Line-height ratio lives only in the Tailwind pair.** `5xl` and `6xl` render at line-height 1 unless the leading proposal is accepted. Native needs explicit values.
 - **`$description` and DTCG typography type.** Roles are property groups, not DTCG `typography` composites, so tools expecting the composite do not read them as one text style.
 - **Tracking 1% from Figma is dropped.** Tailwind has no matching step.
 - **Raw utilities still compile.** Nothing blocks `text-lg`, `font-bold` or arbitrary values in components, and no lint exists.
-- **No Figma variables.** `Font Primitives` and `Font Semantic` collections need to be created from sections 3 and 4, and the 15 current text styles replaced with 11 styles bound to them.
+- **No Figma variables.** `Typography Primitives` and `Typography Semantic` collections need to be created from sections 3 and 4, and the 15 current text styles replaced with 11 styles bound to them.
 - **Fonts are not self-hosted.** The Google Fonts dependency adds a third-party request and a flash of fallback text. Self-hosting is a later decision.
