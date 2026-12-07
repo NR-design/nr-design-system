@@ -81,7 +81,9 @@ Update this table when a doc is added or its status changes.
 | Primitive | `breakpoint.md` | `--breakpoint-md` | `md:` variant | `--breakpoint-*` |
 | Semantic (proposed) | `type.heading.2` (role, five property tokens) | none: one `@utility` rule | `type-heading-2` | none |
 | Primitive | `font-family.sans` | `--font-sans` | `font-sans` (not for components) | `--font-*` |
-| Primitive | `font-size.4xl` | `--text-4xl` and `--text-4xl--line-height` | `text-4xl` (not for components) | `--text-*` |
+| Primitive | `font-size.4xl`, `line-height.4xl` (paired) | `--text-4xl`, `--text-4xl--line-height` | `text-4xl` (not for components) | `--text-*` |
+| Primitive | `font-weight.medium` | `--font-weight-medium` | `font-medium` (not for components) | `--font-weight-*` |
+| Primitive | `tracking.normal` | `--tracking-normal` | `tracking-normal` (not for components) | `--tracking-*` |
 | Semantic | `radius.control` | `--radius-control` | `rounded-control` | `--radius-*` |
 | Semantic (unconfirmed) | `elevation.raised` | `--shadow-raised` | `shadow-raised` | `--shadow-*` |
 | Semantic (unconfirmed) | `motion.easing.standard` | `--ease-standard` | `ease-standard` | `--ease-*` |
@@ -102,7 +104,7 @@ Rows marked unconfirmed are provisional: the paths are examples and the Tailwind
 ## 7. Tailwind integration
 
 - **Theme variables.** Each semantic token becomes a theme variable in its namespace (section 5). The doc states the value form, for example `calc(var(--spacing) * 4)`.
-- **Reset only what you author.** For authored primitives, clear the default namespace first so off-brand values are unavailable (v4: `--color-*: initial;` before the custom definitions; keep `white`, `black`, `transparent`, `current`). Referenced namespaces are not reset (section 3).
+- **Reset only what you author.** For authored primitives, clear the default namespace first so off-brand values are unavailable (v4: `--color-*: initial;` before the custom definitions; keep `white`, `black`, `transparent`, `current`; fonts: `--font-*: initial;` before the two families). Referenced namespaces are not reset (section 3).
 - **Namespace side effects.** A namespace feeds every utility that reads it. `--spacing-*` also feeds `w-*`, `h-*`, `size-*`, `m-*`, `gap-*` and `inset-*`, so `w-inset-md` compiles. `--container-*` also feeds `w-*` and container query variants. Use each token only for its stated purpose.
 - **Defaults still compile.** Numeric utilities (`p-4`, `h-10`) and default container widths (`max-w-7xl`) still work in referenced namespaces. The semantic-only rule is enforced by convention and review, not by the build, until a lint exists.
 - Pre-styled UI libraries must be checked against these rules before adoption.
