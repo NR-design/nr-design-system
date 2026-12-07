@@ -9,7 +9,7 @@ driven by W3C DTCG design tokens.
 ```
 .
 ├── tokens/
-│   ├── primitives/        # Authored raw DTCG values (color, typography). Other categories reference Tailwind
+│   ├── primitives/        # Authored raw DTCG values (color; typography font families only). Other categories reference Tailwind
 │   ├── semantic/          # Purpose-named aliases that reference primitives
 │   └── dist/              # GENERATED CSS vars + TS constants — never hand-edit
 ├── src/
@@ -42,12 +42,12 @@ entry (`@import "tailwindcss"`).
 
 `src/styles/` maps the generated CSS vars into the Tailwind theme.
 
-Spacing, sizing, layout and radius primitives (scale, breakpoints, container
-widths, corner radii)
-reference Tailwind's default theme. Don't recreate them; only semantic tokens
+Spacing, sizing, layout, radius and typography primitives (scale, breakpoints,
+container widths, corner radii, font sizes, weights, tracking)
+reference Tailwind's default theme; only the two font families are authored. Don't recreate them; only semantic tokens
 are authored. Token docs live in `docs/` (`token-conventions.md`,
 `color-tokens.md`, `spacing-tokens.md`, `sizing-tokens.md`,
-`layout-tokens.md`, `radius-tokens.md`). `token-conventions.md` holds the shared format, naming
+`layout-tokens.md`, `radius-tokens.md`, `typography-tokens.md`). `token-conventions.md` holds the shared format, naming
 and Tailwind rules and the doc template.
 
 ## Import rules

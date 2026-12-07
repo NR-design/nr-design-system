@@ -296,7 +296,7 @@ Neither option stops `text-sm` from compiling inside components. That stays a co
 - Typography has **two semantic mode files, `mobile` and `desktop`**, carried by the file name (`typography.mobile.json`, `typography.desktop.json`). Both expose identical paths and differ only in the size and line-height of `display` and `heading/1` to `heading/4`.
 - In Figma these become one `Typography Semantic` collection with **Mobile** and **Desktop** modes, and one `Typography Primitives` collection with no modes.
 - The modes describe the two sizes a role takes. On web they are not switched at runtime: the `md:` variant in each `@utility` does that, and components never branch on mode. Native and Figma read the mode files.
-- **This departs from `token-conventions.md` section 6**, which says responsive values are not tokens and lists light and dark as the example. Section 6 there must be updated before this document is accepted (section 8).
+- **This extends `token-conventions.md` section 6**, which says responsive values are not tokens and names light and dark as the mode example. That section now carries the typography exception.
 - No density mode.
 
 ## 7. Verification
@@ -315,7 +315,7 @@ Checked 2026-12-07 against Tailwind v4.3.5. The repo has no `node_modules`, so v
 
 - **No generated files.** `tokens/semantic/typography.mobile.json`, `typography.desktop.json` and the `typography.json` primitive file do not exist, and no `tokens/dist` output is generated. The `@theme` and `@utility` rules are not in `src/styles/globals.css` yet. See `token-conventions.md`, section 9.
 - **Semantic values are proposed.** 11 roles, 55 tokens per mode file, and all names and steps are unreviewed against real components.
-- **Conventions need updating.** `token-conventions.md` must change before this doc is accepted: the Typography row (planned, Authored) must become this doc's status, with Tailwind-referenced primitives and two authored families; the unconfirmed `type.size.body` / `--text-body` and `type.family.sans` rows no longer apply (roles are `@utility` rules, not theme variables); and section 6 must allow a `mobile` / `desktop` mode pair. `CLAUDE.md` should list `typography-tokens.md` among the token docs.
+- **Conventions are updated but unreviewed.** `token-conventions.md` (section 1 row, sections 3, 5, 6 and 9) and `CLAUDE.md` were changed to match this doc on 2026-12-07. They carry the same proposed status, so review them together.
 - **Line-height ratio lives only in the Tailwind pair.** `5xl` and `6xl` render at line-height 1 unless the leading proposal is accepted. Native needs explicit values.
 - **`$description` and DTCG typography type.** Roles are property groups, not DTCG `typography` composites, so tools expecting the composite do not read them as one text style.
 - **Tracking 1% from Figma is dropped.** Tailwind has no matching step.
