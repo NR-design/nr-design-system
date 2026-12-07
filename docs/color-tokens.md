@@ -18,11 +18,10 @@ Load `tokens/primitives/color.json` together with one semantic file. A semantic 
 
 ## 2. Format and structure
 
-- **Format:** W3C Design Tokens Community Group (DTCG) 2025.10. Colors are objects: `{ "colorSpace": "srgb", "components": [r, g, b], "hex": "#rrggbb" }`, with optional `alpha`.
-- **Naming:** the token path is the identifier. There is no separate name field. Path example: `color.action.primary.default`. Reference form: `{color.action.primary.default}`.
-- **No tier or mode in paths.** Tier is carried by the folder and mode by the file name (`tokens/semantic/color.{mode}.json`). Light and dark files expose identical paths, so code references one name and the theme decides the value.
-- **Type:** `$type: color` is set once on the top-level `color` group and inherited.
-- **Descriptions:** every semantic token has a `$description` stating its purpose and its required pairing.
+Read `token-conventions.md` first. It defines the format, naming and Tailwind integration. In short: DTCG 2025.10, colors are `{ "colorSpace": "srgb", "components": [r, g, b], "hex": "#rrggbb" }` with optional `alpha`, `$type: color` is inherited from the top-level `color` group, every semantic token has a `$description` stating its purpose and required pairing, and the path is the identifier with no tier or mode in it. Specific to color:
+
+- **Naming:** path example `color.action.primary.default`. Reference form `{color.action.primary.default}`.
+- **Modes:** mode is carried by the file name (`tokens/semantic/color.{mode}.json`). Light and dark files expose identical paths, so code references one name and the theme decides the value.
 - **`$extensions`:** primitives carry Figma metadata under the `com.figma` key, in the shape Figma’s own export uses (`variableId`, `scopes`). `variableId` and `scopes` are added once the Figma variables exist. The Figma variable name is not stored: it is the token path (for example `Green/600` is `color.green.600`). Tools that don’t recognize the key should ignore it.
 
 ## 3. Primitive tier
