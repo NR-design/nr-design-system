@@ -148,7 +148,7 @@ Checked 2026-12-07 against Tailwind v4.3.5. The repo has no `node_modules`, so v
 - **Primitive values:** the sizes, paired line heights, weights, tracking and `leading-*` values in section 3 match `theme.css` exactly. `5xl` to `9xl` have `--text-*--line-height: 1`. `--breakpoint-md` is `48rem` (768px).
 - **Font namespace reset:** `--font-*: initial` followed by `--font-sans` and `--font-display` compiles. `font-serif` and `font-mono` emit nothing. `code, kbd, samp, pre` keep preflight's monospace fallback.
 - **Utilities compiled:** `@theme` with the two families and `@utility` rules using `@apply font-display font-normal text-4xl md:text-6xl` compile to `font-family: var(--font-display)`, `font-size: var(--text-4xl)` with `line-height: var(--tw-leading, var(--text-4xl--line-height))`, and a `@media (width >= 48rem)` block with `--text-6xl`. `@apply md:leading-tight` in the same rule emits `line-height: var(--leading-tight)` in the `md` block and wins over the paired line height.
-- **`--text-*: initial`:** with the families and roles above, compilation fails with `Cannot apply unknown utility class text-4xl`.
+- **`--text-*: initial`:** with `@utility` roles using `@apply text-4xl`, compilation fails with `Cannot apply unknown utility class text-4xl`.
 - **Not verified:** the semantic and primitive JSON, any generated CSS or constants, loading of Montserrat and Abel from Google Fonts, how Abel and Montserrat render at these sizes and line heights, the line-height proposal on real text, and the native values on a device. None of these exist yet.
 
 ## 8. Known gaps
