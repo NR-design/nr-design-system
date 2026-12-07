@@ -107,7 +107,7 @@ Each role is a family, a weight and a size step per breakpoint. Tracking is `nor
 
 **These are proposals, not decisions.** None are in the tables above.
 
-1. **Leading on `display` and `heading.1` only: add `md:leading-tight` to `heading.1`, leave `display` alone.**
+1. **Leading: add `md:leading-tight` to `heading.1` only.**
    - Only the desktop steps `5xl` (`heading.1`) and `6xl` (`display`) have line-height 1. `heading.2` and `heading.3` never reach a size with line-height 1: `4xl` is 1.11 and `3xl` is 1.2.
    - `leading-tight` is 1.25, so on `heading.2` and `heading.3` it would loosen the default, not fix it. Do not add it there.
    - On `heading.1` desktop it gives 48/60. On `display` it gives 60/75, a large jump from 1. Tailwind has nothing between 1 and 1.25.
@@ -138,6 +138,7 @@ Each role is a family, a weight and a size step per breakpoint. Tracking is `nor
 - In Figma these become one `Typography Semantic` collection with **Mobile** and **Desktop** modes, and one `Typography Primitives` collection with no modes.
 - The modes describe the two sizes a role takes. On web they are not switched at runtime: the `md:` variant in each `@utility` does that, and components never branch on mode. Native and Figma read the mode files.
 - **This extends `token-conventions.md` section 6**, which says responsive values are not tokens and names light and dark as the mode example. That section now carries the typography exception.
+- **Check after every change:** both mode files expose identical paths, and each role's step in the mode files equals the step in its `@utility` (mobile unprefixed, desktop after `md:`).
 - No density mode.
 
 ## 7. Verification
@@ -149,13 +150,12 @@ Checked 2026-12-07 against Tailwind v4.3.5. The repo has no `node_modules`, so v
 - **Utilities compiled:** `@theme` with the two families and `@utility` rules using `@apply font-display font-normal text-4xl md:text-6xl` compile to `font-family: var(--font-display)`, `font-size: var(--text-4xl)` with `line-height: var(--tw-leading, var(--text-4xl--line-height))`, and a `@media (width >= 48rem)` block with `--text-6xl`. `@apply md:leading-tight` in the same rule emits `line-height: var(--leading-tight)` in the `md` block and wins over the paired line height.
 - **`--text-*: initial`:** with the families and roles above, compilation fails with `Cannot apply unknown utility class text-4xl`.
 - **Not verified:** the semantic and primitive JSON, any generated CSS or constants, loading of Montserrat and Abel from Google Fonts, how Abel and Montserrat render at these sizes and line heights, the line-height proposal on real text, and the native values on a device. None of these exist yet.
-- **Check on generation:** every path exists in both mode files, and each role's step in the mode files equals the step in its `@utility` (mobile unprefixed, desktop after `md:`).
 
 ## 8. Known gaps
 
 - **No generated files.** `tokens/semantic/typography.mobile.json`, `typography.desktop.json` and the `typography.json` primitive file do not exist, and no `tokens/dist` output is generated. The `@theme` and `@utility` rules are not in `src/styles/globals.css` yet. See `token-conventions.md`, section 9.
 - **Semantic values are proposed.** 11 roles, 55 tokens per mode file, and all names and steps are unreviewed against real components.
-- **Line-height ratio lives only in the Tailwind pair.** `5xl` and `6xl` render at line-height 1 unless the leading proposal is accepted. Native needs explicit values.
+- **`5xl` and `6xl` have line-height 1.** They render at line-height 1 unless the leading proposal is accepted. Native needs explicit values.
 - **Roles are not DTCG composites.** Roles are property groups, not DTCG `typography` composites, so tools expecting the composite do not read them as one text style.
 - **Tracking 1% from Figma is dropped.** Tailwind has no matching step.
 - **No Figma variables.** `Typography Primitives` and `Typography Semantic` collections need to be created from sections 3 and 4, and 11 text styles created and bound to them.
