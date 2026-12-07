@@ -11,7 +11,7 @@ Status values: **written** = values are decided and the doc is the target (token
 | Category | Doc | Status | Primitive source |
 | --- | --- | --- | --- |
 | Color | `color-tokens.md` | written | Authored |
-| Typography | `typography-tokens.md` | planned | Authored |
+| Typography | `typography-tokens.md` | proposed | Tailwind scale; two authored font families |
 | Layout | `layout-tokens.md` | proposed | Tailwind |
 | Sizing | `sizing-tokens.md` | proposed | Tailwind |
 | Spacing | `spacing-tokens.md` | proposed | Tailwind |
@@ -41,8 +41,8 @@ Update this table when a doc is added or its status changes.
 
 | Source | Categories | Rule |
 | --- | --- | --- |
-| Authored | Color, typography | Values are written in `tokens/primitives/<category>.json` |
-| Referenced from Tailwind | Spacing, sizing, layout, radius, border, elevation, motion, opacity | **Reference Tailwind's default theme; do not recreate it.** Only semantic tokens are authored |
+| Authored | Color; typography font families only | Values are written in `tokens/primitives/<category>.json` |
+| Referenced from Tailwind | Spacing, sizing, layout, radius, typography (sizes, line heights, weights, tracking), border, elevation, motion, opacity | **Reference Tailwind's default theme; do not recreate it.** Only semantic tokens are authored |
 
 - A referenced category has no primitive file. Semantic tokens alias the Tailwind default theme directly.
 - Use Tailwind's defaults exactly as shipped. Do not redefine or extend them.
@@ -79,8 +79,11 @@ Update this table when a doc is added or its status changes.
 | Semantic | `layout.page` | `--container-page` | `max-w-page` | `--container-*` |
 | Primitive | `container.7xl` | `--container-7xl` | not for components | `--container-*` |
 | Primitive | `breakpoint.md` | `--breakpoint-md` | `md:` variant | `--breakpoint-*` |
-| Semantic (unconfirmed) | `type.size.body` | `--text-body` | `text-body` | `--text-*` |
-| Semantic (unconfirmed) | `type.family.sans` | `--font-sans` | `font-sans` | `--font-*` |
+| Semantic (proposed) | `type.heading.2` (role, five property tokens) | none: one `@utility` rule | `type-heading-2` | none |
+| Primitive | `font-family.sans` | `--font-sans` | `font-sans` (not for components) | `--font-*` |
+| Primitive | `font-size.4xl`, `line-height.4xl` (paired) | `--text-4xl`, `--text-4xl--line-height` | `text-4xl` (not for components) | `--text-*` |
+| Primitive | `font-weight.medium` | `--font-weight-medium` | `font-medium` (not for components) | `--font-weight-*` |
+| Primitive | `tracking.normal` | `--tracking-normal` | `tracking-normal` (not for components) | `--tracking-*` |
 | Semantic | `radius.control` | `--radius-control` | `rounded-control` | `--radius-*` |
 | Semantic (unconfirmed) | `elevation.raised` | `--shadow-raised` | `shadow-raised` | `--shadow-*` |
 | Semantic (unconfirmed) | `motion.easing.standard` | `--ease-standard` | `ease-standard` | `--ease-*` |
@@ -95,13 +98,13 @@ Rows marked unconfirmed are provisional: the paths are examples and the Tailwind
 - **Primitives have no modes.** `tokens/primitives/<category>.json`.
 - **Load a primitive file together with one semantic mode file.** A semantic file alone has unresolved aliases.
 - **Density** (compact, comfortable) follows the same model if it is added: identical paths, the mode carried by the file name.
-- **Responsive values are not tokens.** Responsive behavior comes from Tailwind variants and each category's usage rules.
+- **Responsive values are not tokens, with one exception.** Responsive behavior comes from Tailwind variants and each category's usage rules. Typography also has a `mobile` and a `desktop` mode file (`typography.mobile.json`, `typography.desktop.json`) with identical paths, so Figma and native can read both sizes. On web the `md:` variant inside each role's `@utility` does the switching, and components never branch on mode (see `typography-tokens.md`, section 6).
 - Components never branch on mode.
 
 ## 7. Tailwind integration
 
 - **Theme variables.** Each semantic token becomes a theme variable in its namespace (section 5). The doc states the value form, for example `calc(var(--spacing) * 4)`.
-- **Reset only what you author.** For authored primitives, clear the default namespace first so off-brand values are unavailable (v4: `--color-*: initial;` before the custom definitions; keep `white`, `black`, `transparent`, `current`). Referenced namespaces are not reset (section 3).
+- **Reset only what you author.** For authored primitives, clear the default namespace first so off-brand values are unavailable (v4: `--color-*: initial;` before the custom definitions; keep `white`, `black`, `transparent`, `current`; fonts: `--font-*: initial;` before the two families). Referenced namespaces are not reset (section 3).
 - **Namespace side effects.** A namespace feeds every utility that reads it. `--spacing-*` also feeds `w-*`, `h-*`, `size-*`, `m-*`, `gap-*` and `inset-*`, so `w-inset-md` compiles. `--container-*` also feeds `w-*` and container query variants. Use each token only for its stated purpose.
 - **Defaults still compile.** Numeric utilities (`p-4`, `h-10`) and default container widths (`max-w-7xl`) still work in referenced namespaces. The semantic-only rule is enforced by convention and review, not by the build, until a lint exists.
 - Pre-styled UI libraries must be checked against these rules before adoption.
@@ -143,4 +146,4 @@ Every token doc uses this order. Headings: `# <Category> tokens: context and usa
 - **No lint.** Nothing blocks primitives, numeric utilities or arbitrary values in components.
 - **No Figma sync.** Figma variables are created by hand and not synced with the JSON files.
 - **`$description` is lost on Figma export.** Figma's native export omits it, so the JSON files stay the source of truth.
-- **Empty primitive placeholders.** `color.json` and `typography.json` in `tokens/primitives/` exist but hold `{}`.
+- **Empty primitive placeholders.** `color.json` and `typography.json` in `tokens/primitives/` exist but hold `{}`. `typography.json` will hold only the two font families.
