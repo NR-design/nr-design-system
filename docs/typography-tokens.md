@@ -15,7 +15,7 @@ Figma source: *Nick's Design System*, node `590:2193` (15 text styles, none boun
 | `tokens/semantic/typography.mobile.json` | Semantic | 11 roles × 5 properties = 55 tokens, mobile values |
 | `tokens/semantic/typography.desktop.json` | Semantic | The same 55 paths, values from `md` (768px) up |
 
-Typography has one set of primitives and two semantic mode files (section 6). Until a build tool exists, the `@theme` block in `src/styles/globals.css` (section 4) is the source for the family values and `typography.json` mirrors it for Figma and native.
+Typography has one set of primitives and two semantic mode files (section 6). Until a build tool exists, the `@theme` block in `src/styles/globals.css` is the source for the family values and `typography.json` mirrors it for Figma and native.
 
 ## 2. Format and structure
 
@@ -24,8 +24,8 @@ Read `token-conventions.md` first. It defines the format, naming and Tailwind in
 - **Naming:** path example `type.heading.2.font-size`. Reference form `{type.heading.2.font-size}`. A role is a group of five property tokens: `font-family`, `font-size`, `font-weight`, `line-height`, `letter-spacing`. This is not the DTCG `typography` composite type, for two reasons: Figma binds variables per property, and a line height here is a px dimension, not a unitless ratio.
 - **`$type`:** `dimension` is set once on the `type` group and inherited. `font-family` and `font-weight` override it with `fontFamily` and `fontWeight`.
 - **Primitive paths:** semantic tokens alias `{font-family.display}`, `{font-size.4xl}`, `{line-height.4xl}`, `{font-weight.medium}` and `{tracking.normal}`. `{line-height.4xl}` is the line height Tailwind pairs with the 4xl size (`--text-4xl--line-height`), not the `leading-*` scale.
-- **CSS output:** roles are not theme variables. Each role is one `@utility` rule named `type-<role>` (section 4). Primitive families become `--font-sans` and `--font-display` in the `--font-*` namespace.
-- **Units:** tokens store px. The web build converts to rem (1rem = 16px). Native uses the same numbers (section 4, "Native mapping").
+- **CSS output:** roles are not theme variables. Each role is one `@utility` rule named `type-<role>` that applies the family, weight and size step with `@apply`, with the larger size behind `md:`. For example, `@utility type-heading-2 { @apply font-display font-normal text-2xl md:text-4xl; }`. The families are theme variables, `--font-sans` and `--font-display` in the `--font-*` namespace, defined in `@theme` after `--font-*: initial;`.
+- **Units:** tokens store px. The web build converts to rem (1rem = 16px). Native uses the same numbers: 1px = 1pt on iOS and 1sp on Android. Steps `5xl` and up have a line-height ratio of 1, so native needs explicit line heights.
 
 ## 3. Primitive tier
 
@@ -38,7 +38,7 @@ Raw values only. Components and agents must not use these directly. **Use Tailwi
 | `font-family.sans` | `--font-sans` | `"Montserrat"`, then `ui-sans-serif, system-ui, sans-serif` and the emoji fonts | Replaces Tailwind's default `--font-sans`. UI and body text |
 | `font-family.display` | `--font-display` | `"Abel"`, then `ui-sans-serif, system-ui, sans-serif` | New family. Display and headings |
 
-Both come from Google Fonts. Load Montserrat at weights 400 and 500 and Abel at 400 only, with `display=swap`. **Abel ships only in Regular (400)**, so Abel roles never use bold. The `--font-*` namespace is cleared first (section 4, Implementation), so Tailwind's `font-serif` and `font-mono` utilities are unavailable. `code` and `pre` fall back to preflight's monospace stack.
+Both come from Google Fonts. Load Montserrat at weights 400 and 500 and Abel at 400 only, with `display=swap`. **Abel ships only in Regular (400)**, so Abel roles never use bold. The `--font-*` namespace is cleared first, so Tailwind's `font-serif` and `font-mono` utilities are unavailable. `code` and `pre` fall back to preflight's monospace stack.
 
 ### Sizes with line heights (Tailwind)
 
@@ -103,93 +103,9 @@ Each role is a family, a weight and a size step per breakpoint. Tracking is `nor
 
 `type.body.default` is the only role whose utility drops its last segment (`type-body`, not `type-body-default`).
 
-### Implementation: Tailwind v4
-
-Add to `src/styles/globals.css`. The `@theme` block holds the families only and is their source until a build tool exists (section 1). Sizes, weights and tracking come from the default theme.
-
-```css
-@theme {
-  --font-*: initial;
-  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-  --font-display: "Abel", ui-sans-serif, system-ui, sans-serif;
-}
-
-/* Mobile is the default. md (768px) switches to the larger step. */
-@utility type-display {
-  @apply font-display font-normal text-4xl md:text-6xl;
-}
-@utility type-heading-1 {
-  @apply font-display font-normal text-3xl md:text-5xl;
-}
-@utility type-heading-2 {
-  @apply font-display font-normal text-2xl md:text-4xl;
-}
-@utility type-heading-3 {
-  @apply font-display font-normal text-xl md:text-3xl;
-}
-@utility type-heading-4 {
-  @apply font-display font-normal text-lg md:text-2xl;
-}
-
-/* Same at every size. */
-@utility type-title {
-  @apply font-sans font-medium text-xl;
-}
-@utility type-body-lg {
-  @apply font-sans font-normal text-lg;
-}
-@utility type-body {
-  @apply font-sans font-normal text-base;
-}
-@utility type-body-sm {
-  @apply font-sans font-normal text-sm;
-}
-@utility type-label {
-  @apply font-sans font-medium text-sm;
-}
-@utility type-caption {
-  @apply font-sans font-medium text-xs;
-}
-```
-
-- `text-*` sets both font size and its paired line height, so no `leading-*` is needed. Tracking is Tailwind's default (0), so no `tracking-*` is applied.
-- A `leading-*` utility inside the same `@utility` wins over the paired line height whatever the order, because `text-*` reads `var(--tw-leading, <paired>)`.
-- Components use `type-*` utilities only. `text-2xl`, `font-medium` and the like still compile (section 5, rule 8).
-- `--font-*: initial` removes `font-serif` and `font-mono`. Preflight's `code`, `kbd`, `samp` and `pre` keep a monospace fallback. Define `--font-mono` if a specific code font is wanted.
-- The `@utility` rules and the mode files must name the same steps (section 7, Not verified).
-
-**Optional: remove unused default sizes.** Two ways, with different trade-offs.
-
-1. **`--text-*: initial;` (not recommended).** It clears every size, so `@apply text-4xl` inside the `@utility` rules fails to compile (`Cannot apply unknown utility class text-4xl`). To use it you must redeclare `xs` to `6xl` with values and line heights. That recreates the Tailwind scale in this repo, which `token-conventions.md` section 3 forbids, and any drift from Tailwind's values goes unnoticed. The gain is that `text-sm` and the other raw sizes stop compiling in components, so rule 1 is enforced by the build. That gain is lost to the maintenance cost.
-2. **Reset only the unused steps (recommended if wanted).** Remove `7xl`, `8xl` and `9xl` and their line heights one by one:
-
-   ```css
-   @theme {
-     --text-7xl: initial;
-     --text-7xl--line-height: initial;
-     --text-8xl: initial;
-     --text-8xl--line-height: initial;
-     --text-9xl: initial;
-     --text-9xl--line-height: initial;
-   }
-   ```
-
-   The steps in use keep Tailwind's values and the roles compile. The trade-off is that the CSS is only marginally smaller, and a future role needing a larger step must remove its reset line first.
-
-Neither option stops `text-sm` from compiling inside components. That stays a convention and review rule until a lint exists (section 8).
-
-### Native mapping
-
-- **Units.** Token px values map 1:1: 1px = 1pt on iOS and 1px = 1sp on Android. Convert only on web (rem). Use sp and Dynamic Type or font scaling on native so text scales with user settings.
-- **Modes.** Native phone builds use the Mobile file. The Desktop file is for iPad, Mac and web. Native has no `md:` variant.
-- **Line height must be explicit.** The ratio in Tailwind is a web convenience. Native takes the px value from `line-height`. This matters most for `5xl` and `6xl`, whose ratio is 1: the line height is the same as the font size (48/48 and 60/60), and it must be set explicitly because native default line heights are usually larger than that. The same applies if a proposal below changes a line height.
-- **Weights.** 400 maps to Regular and 500 to Medium (`FontWeight.Medium` on Android, `.medium` on iOS). Abel is Regular only: do not request bold, because native will synthesize it.
-- **Fonts.** Bundle Montserrat (400, 500) and Abel (400) with the app. There is no Google Fonts fetch on native.
-
 ### Proposals
 
-**These are proposals, not decisions.** None are in the tables or code above.
+**These are proposals, not decisions.** None are in the tables above.
 
 1. **Leading on `display` and `heading.1` only: add `md:leading-tight` to `heading.1`, leave `display` alone.**
    - Only the desktop steps `5xl` (`heading.1`) and `6xl` (`display`) have line-height 1. `heading.2` and `heading.3` never reach a size with line-height 1: `4xl` is 1.11 and `3xl` is 1.2.
@@ -213,7 +129,7 @@ Neither option stops `text-sm` from compiling inside components. That stays a co
 5. **Weights are 400 and 500 only.** Abel is 400 only. Never add `font-bold`, `font-semibold` or `<strong>` styling to an Abel role. Emphasis inside text needs a new role, not a raw weight.
 6. **Responsive comes from the role.** Components do not add `md:` to a text size. The role already steps up at `md`. Only `display` and `heading` change size.
 7. **Spacing is separate.** Space around text uses spacing tokens (`spacing-tokens.md`). Do not use `leading-*` or `tracking-*` to space blocks.
-8. **Tailwind.** Do not redefine the default size, weight or tracking scales. Clear `--font-*`, define the two families in `@theme` and each role as an `@utility` using `@apply` (section 4). See `token-conventions.md`, section 7. Raw utilities (`text-lg`) still compile, so rule 1 is enforced by convention and review, not by the build.
+8. **Tailwind.** Do not redefine the default size, weight or tracking scales. Clear `--font-*`, define the two families in `@theme` and each role as an `@utility` using `@apply` (section 2). See `token-conventions.md`, section 7. Raw utilities (`text-lg`) still compile, so rule 1 is enforced by convention and review, not by the build.
 9. **Do not invent tokens.** See `token-conventions.md`, section 2.
 
 ## 6. Modes and density
@@ -232,8 +148,7 @@ Checked 2026-12-07 against Tailwind v4.3.5. The repo has no `node_modules`, so v
 - **Font namespace reset:** `--font-*: initial` followed by `--font-sans` and `--font-display` compiles. `font-serif` and `font-mono` emit nothing. `code, kbd, samp, pre` keep preflight's monospace fallback.
 - **Utilities compiled:** `@theme` with the two families and `@utility` rules using `@apply font-display font-normal text-4xl md:text-6xl` compile to `font-family: var(--font-display)`, `font-size: var(--text-4xl)` with `line-height: var(--tw-leading, var(--text-4xl--line-height))`, and a `@media (width >= 48rem)` block with `--text-6xl`. `@apply md:leading-tight` in the same rule emits `line-height: var(--leading-tight)` in the `md` block and wins over the paired line height.
 - **`--text-*: initial`:** with the families and roles above, compilation fails with `Cannot apply unknown utility class text-4xl`.
-- **Partial reset:** resetting `--text-7xl`, `--text-8xl`, `--text-9xl` and their line heights compiles, removes them from the output, and keeps `5xl` and `6xl`.
-- **Not verified:** the semantic and primitive JSON, any generated CSS or constants, loading of Montserrat and Abel from Google Fonts, how Abel and Montserrat render at these sizes and line heights, the line-height proposal on real text, and the native mapping on a device. None of these exist yet.
+- **Not verified:** the semantic and primitive JSON, any generated CSS or constants, loading of Montserrat and Abel from Google Fonts, how Abel and Montserrat render at these sizes and line heights, the line-height proposal on real text, and the native values on a device. None of these exist yet.
 - **Check on generation:** every path exists in both mode files, and each role's step in the mode files equals the step in its `@utility` (mobile unprefixed, desktop after `md:`).
 
 ## 8. Known gaps
@@ -244,5 +159,7 @@ Checked 2026-12-07 against Tailwind v4.3.5. The repo has no `node_modules`, so v
 - **Roles are not DTCG composites.** Roles are property groups, not DTCG `typography` composites, so tools expecting the composite do not read them as one text style.
 - **Tracking 1% from Figma is dropped.** Tailwind has no matching step.
 - **No Figma variables.** `Typography Primitives` and `Typography Semantic` collections need to be created from sections 3 and 4, and 11 text styles created and bound to them.
+- **Native not defined.** No Swift or Kotlin output exists. Abel is Regular only, so native must not request bold or it will be synthesized. Fonts are bundled with the app, not fetched.
+- **`--text-*` is not cleared.** `--text-*: initial;` would break `@apply text-4xl` in the roles (verified) and force the Tailwind scale to be recreated here, which `token-conventions.md` section 3 forbids. Raw sizes such as `text-sm` therefore still compile in components, and rule 1 stays a convention and review rule.
 - **Two sources for the families.** `@theme` is the source and `typography.json` mirrors it until a build generates the theme from the tokens.
 - **Fonts are not self-hosted.** The Google Fonts dependency adds a third-party request and a flash of fallback text. Self-hosting is a later decision.
