@@ -2,7 +2,7 @@
 
 Goal: This document describes the typography token files and the rules for using them. It is written for both people and AI agents. **Read `token-conventions.md` first.** It is the typography counterpart to `color-tokens.md` and `spacing-tokens.md`. Sizes use Tailwind's default type scale. Breakpoints are in `layout-tokens.md`. Spacing around text is in `spacing-tokens.md`.
 
-Status (2026-12-07): **target state.** Tailwind CSS v4.3.5 is the primitive tier for sizes, line heights, weights and tracking. Only the two font families are authored. The semantic tokens in section 4 are **proposed** and have not been generated: no semantic font file exists, `tokens/primitives/typography.json` is `{}`, and the Figma text styles are not bound to variables. Where code or Figma disagree with this document, this document is the target.
+Status (2026-12-08): **target state.** Tailwind CSS v4.3.5 is the primitive tier for sizes, line heights, weights and tracking. Only the two font families are authored. The semantic tokens in section 4 are **proposed** and have not been generated: no semantic font file exists, `tokens/primitives/typography.json` is `{}`, and the Figma text styles are not bound to variables. Where code or Figma disagree with this document, this document is the target.
 
 ## 1. Files
 
@@ -21,7 +21,7 @@ Read `token-conventions.md` first. It defines the format, naming and Tailwind in
 
 - **Naming:** path example `type.heading.2.font-size`. Reference form `{type.heading.2.font-size}`. A role is a group of five property tokens: `font-family`, `font-size`, `font-weight`, `line-height`, `letter-spacing`. This is a choice, not a DTCG requirement, and it does not use the DTCG `typography` composite type. Figma binds variables per property, and line heights are stored as px values to match explicit native line heights. The composite would give one token per role (12 instead of 60) at the cost of that mapping.
 - **`$type`:** `dimension` is set once on the `type` group and inherited. `font-family` and `font-weight` override it with `fontFamily` and `fontWeight`.
-- **Primitive paths:** semantic tokens alias `{font-family.display}`, `{font-size.4xl}`, `{line-height.4xl}`, `{font-weight.medium}` and `{tracking.normal}`. `{line-height.4xl}` is the line height Tailwind pairs with the 4xl size (`--text-4xl--line-height`), not the `leading-*` scale.
+- **Primitive paths:** semantic tokens alias `{font-family.display}`, `{font-size.4xl}`, `{line-height.4xl}`, `{font-weight.medium}`, `{tracking.normal}` and `{tracking.widest}`. `{line-height.4xl}` is the line height Tailwind pairs with the 4xl size (`--text-4xl--line-height`), not the `leading-*` scale. The exception is `display` and `heading.1`, whose line heights are computed px values (see section 8).
 - **CSS output:** roles are not theme variables. Each role is one `@utility` rule named `type-<role>` that applies the family, weight and size step with `@apply`, with the larger size behind `md:`. For example, `@utility type-heading-2 { @apply font-display font-normal text-2xl md:text-4xl; }`. `display` and `heading.1` also add `leading-tight` at every size, and `eyebrow` adds `uppercase` and `tracking-widest`. Text transform has no token, so `uppercase` lives only in the utility. The families are theme variables, `--font-sans` and `--font-display` in the `--font-*` namespace, defined in `@theme` after `--font-*: initial;`.
 - **Units:** tokens store px. The web build converts to rem (1rem = 16px). No Swift or Kotlin outputs are generated yet. Native values map 1:1 (px to pt on iOS, px to sp on Android), and some will need explicit native values.
 
@@ -61,8 +61,8 @@ Steps `5xl` and up have line-height 1. Roles use `xs` to `6xl`. `7xl` to `9xl` a
 | `thin` / `extralight` / `light` | 100 / 200 / 300 | No |
 | `normal` | 400 | **Yes** |
 | `medium` | 500 | **Yes**, `eyebrow` only |
-| `semibold`  | 600  | **Yes** |
-| `bold` / `extrabold` / `black`                                            | 700 / 800 / 900                        | No   |
+| `semibold` | 600 | **Yes** |
+| `bold` / `extrabold` / `black` | 700 / 800 / 900 | No |
 
 ### Tracking (Tailwind)
 
@@ -72,6 +72,8 @@ Steps `5xl` and up have line-height 1. Roles use `xs` to `6xl`. `7xl` to `9xl` a
 | `normal` | 0em | **Yes**, every role except `eyebrow` (explicit, so Figma has a variable to bind) |
 | `wide` / `wider` | 0.025em / 0.05em | No |
 | `widest` | 0.1em | **Yes**, `eyebrow` only |
+
+### Leading (Tailwind)
 
 Tailwind's `leading-*` scale (tight 1.25, snug 1.375, normal 1.5, relaxed 1.625, loose 2) is not a token set. Only `tight` (1.25) is used, by `display` and `heading.1`.
 
@@ -100,7 +102,7 @@ Each role is a family, a weight and a size step per breakpoint. Tracking is `nor
 | `type.caption` | `type-caption` | Montserrat 600 | `xs` 12/16 | `xs` 12/16 | Captions, metadata, timestamps, helper and error text. |
 | `type.eyebrow` | `type-eyebrow` | Montserrat 500, uppercase, `tracking-widest` | `xs` 12/16 | `xs` 12/16 | Small section tag above a heading. |
 
-**Responsive rule:** `display` and `heading.1` to `heading.4` are two Tailwind steps smaller on mobile. Every other role is identical at all sizes. Mobile is the unprefixed default and `md:` switches to the larger step. `display` and `heading.1` may wrap, so they use `leading-tight` (1.25) at every size: 36/45 and 30/38 on mobile, 60/75 and 48/60 on desktop. `heading.2` to `heading.4` keep the paired line height, since `leading-tight` would barely change them.
+**Responsive rule:** `display` and `heading.1` to `heading.4` are two Tailwind steps smaller on mobile. Every other role is identical at all sizes. Mobile is the unprefixed default and `md:` switches to the larger step. `display` and `heading.1` may wrap, so they use `leading-tight` (1.25) at every size: 36/45 and 30/38 on mobile, 60/75 and 48/60 on desktop. `heading.2` to `heading.4` keep the paired line height, since they are short and rarely wrap, and `leading-tight` would tighten some steps and loosen others.
 
 `type.body.default` is the only role whose utility drops its last segment (`type-body`, not `type-body-default`).
 
@@ -136,13 +138,13 @@ Intentional, but the first place to merge if the set feels large:
 
 ## 7. Verification
 
-Checked 2026-12-07 against Tailwind v4.3.5. The repo has no `node_modules`, so v4.3.5 (the version in `package.json`) and `@tailwindcss/cli` 4.3.5 were installed in a scratch directory outside the repo.
+Checked 2026-12-08 against Tailwind v4.3.5. The repo has no `node_modules`, so v4.3.5 (the version in `package.json`) and `@tailwindcss/cli` 4.3.5 were installed in a scratch directory outside the repo.
 
 - **Primitive values:** the sizes, paired line heights, weights, tracking and `leading-*` values in section 3 match `theme.css` exactly. `5xl` to `9xl` have `--text-*--line-height: 1`. `--breakpoint-md` is `48rem` (768px).
 - **Font namespace reset:** `--font-*: initial` followed by `--font-sans` and `--font-display` compiles. `font-serif` and `font-mono` emit nothing. `code, kbd, samp, pre` keep preflight's monospace fallback.
 - **Utilities compiled:** `@theme` with the two families and `@utility` rules using `@apply font-display font-normal text-4xl md:text-6xl` compile to `font-family: var(--font-display)`, `font-size: var(--text-4xl)` with `line-height: var(--tw-leading, var(--text-4xl--line-height))`, and a `@media (width >= 48rem)` block with `--text-6xl`. `@apply leading-tight` in the same rule emits `--tw-leading: var(--leading-tight)` and `line-height: var(--leading-tight)`, which also applies inside the `md` block because the size rule reads `var(--tw-leading, ...)`.
 - **`--text-*: initial`:** with `@utility` roles using `@apply text-4xl`, compilation fails with `Cannot apply unknown utility class text-4xl`.
-- **Not verified:** the semantic and primitive JSON, any generated CSS or constants, loading of Montserrat and Abel from Google Fonts, how Abel and Montserrat render at these sizes and line heights, the DTCG 2025.10 `typography` composite definition (including the type of `lineHeight`), the mobile line heights on real text, and the native values on a device. None of these exist yet.
+- **Not verified:** the semantic and primitive JSON, any generated CSS or constants, loading of Montserrat and Abel from Google Fonts, how Abel and Montserrat render at these sizes and line heights, the DTCG 2025.10 `typography` composite definition (including the type of `lineHeight`), the line heights on real text, and the native values on a device. None of these exist yet.
 
 ## 8. Known gaps
 
