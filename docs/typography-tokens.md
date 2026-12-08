@@ -87,8 +87,8 @@ Each role is a family, a weight and a size step per breakpoint. Tracking is `nor
 
 | Token | Utility | Family, weight | Mobile | `md` and up (768px) | Use |
 | --- | --- | --- | --- | --- | --- |
-| `type.display` | `type-display` | Abel 400 | `4xl` 36/40 | `6xl` 60/60 | Hero statement, one per page. May wrap. |
-| `type.heading.1` | `type-heading-1` | Abel 400 | `3xl` 30/36 | `5xl` 48/48 | Page title (`h1`), one per page. May wrap. |
+| `type.display` | `type-display` | Abel 400 | `4xl` 36/45 | `6xl` 60/75 | Hero statement, one per page. May wrap. |
+| `type.heading.1` | `type-heading-1` | Abel 400 | `3xl` 30/38 | `5xl` 48/60 | Page title (`h1`), one per page. May wrap. |
 | `type.heading.2` | `type-heading-2` | Abel 400 | `2xl` 24/32 | `4xl` 36/40 | Section heading (`h2`). |
 | `type.heading.3` | `type-heading-3` | Abel 400 | `xl` 20/28 | `3xl` 30/36 | Subsection heading (`h3`). |
 | `type.heading.4` | `type-heading-4` | Abel 400 | `lg` 18/28 | `2xl` 24/32 | Minor heading (`h4`). |
