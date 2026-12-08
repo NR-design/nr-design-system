@@ -1,10 +1,8 @@
 # Typography tokens: context and usage rules
 
-Goal: This document describes the typography token files and the rules for using them. It is written for both people and AI agents. **Read `token-conventions.md` first.** It is the typography counterpart to `color-tokens.md` and `spacing-tokens.md` and follows the same tier model (primitive → semantic). Sizes use Tailwind's default type scale. Breakpoints are in `layout-tokens.md`. Spacing around text is in `spacing-tokens.md`.
+Goal: This document describes the typography token files and the rules for using them. It is written for both people and AI agents. **Read `token-conventions.md` first.** It is the typography counterpart to `color-tokens.md` and `spacing-tokens.md`. Sizes use Tailwind's default type scale. Breakpoints are in `layout-tokens.md`. Spacing around text is in `spacing-tokens.md`.
 
 Status (2026-12-07): **target state.** Tailwind CSS v4.3.5 is the primitive tier for sizes, line heights, weights and tracking. Only the two font families are authored. The semantic tokens in section 4 are **proposed** and have not been generated: no semantic font file exists, `tokens/primitives/typography.json` is `{}`, and the Figma text styles are not bound to variables. Where code or Figma disagree with this document, this document is the target.
-
-Figma source: *Nick's Design System*, node `590:2193` (15 text styles, none bound to variables). Those styles are the input to this document only. Their names, structure and values are not kept.
 
 ## 1. Files
 
@@ -38,7 +36,7 @@ Raw values only. Components and agents must not use these directly. **Use Tailwi
 | `font-family.sans` | `--font-sans` | `"Montserrat"`, then `ui-sans-serif, system-ui, sans-serif` and the emoji fonts | Replaces Tailwind's default `--font-sans`. UI and body text |
 | `font-family.display` | `--font-display` | `"Abel"`, then `ui-sans-serif, system-ui, sans-serif` | New family. Display and headings |
 
-Both come from Google Fonts. Load Montserrat at weights 400 and 500 and Abel at 400 only, with `display=swap`. **Abel ships only in Regular (400)**, so Abel roles never use bold. The `--font-*` namespace is cleared first, so Tailwind's `font-serif` and `font-mono` utilities are unavailable. `code` and `pre` fall back to preflight's monospace stack.
+Both come from Google Fonts. Load Montserrat at weights 400 and 600 and Abel at 400 only, with `display=swap`. **Abel ships only in Regular (400)**, so Abel roles never use bold. The `--font-*` namespace is cleared first, so Tailwind's `font-serif` and `font-mono` utilities are unavailable. `code` and `pre` fall back to preflight's monospace stack.
 
 ### Sizes with line heights (Tailwind)
 
@@ -62,8 +60,9 @@ Steps `5xl` and up have line-height 1. Roles use `xs` to `6xl`. `7xl` to `9xl` a
 | --- | --- | --- |
 | `thin` / `extralight` / `light` | 100 / 200 / 300 | No |
 | `normal` | 400 | **Yes** |
-| `medium` | 500 | **Yes** |
-| `semibold` / `bold` / `extrabold` / `black` | 600 / 700 / 800 / 900 | No |
+| `medium` | 500 | No |
+| `semibold`  | 600  | **Yes** |
+| `bold` / `extrabold` / `black`                                            | 700 / 800 / 900                        | No   |
 
 ### Tracking (Tailwind)
 
@@ -88,16 +87,16 @@ Each role is a family, a weight and a size step per breakpoint. Tracking is `nor
 | Token | Utility | Family, weight | Mobile | `md` and up (768px) | Use |
 | --- | --- | --- | --- | --- | --- |
 | `type.display` | `type-display` | Abel 400 | `4xl` 36/40 | `6xl` 60/60 | Hero statement, one per page. |
-| `type.heading.1` | `type-heading-1` | Abel 400 | `3xl` 30/36 | `5xl` 48/48 | Page title (`h1`). |
+| `type.heading.1` | `type-heading-1` | Abel 400 | `3xl` 30/36 | `5xl` 48/48 | Page title (`h1`), one per page. |
 | `type.heading.2` | `type-heading-2` | Abel 400 | `2xl` 24/32 | `4xl` 36/40 | Section heading (`h2`). |
 | `type.heading.3` | `type-heading-3` | Abel 400 | `xl` 20/28 | `3xl` 30/36 | Subsection heading (`h3`). |
 | `type.heading.4` | `type-heading-4` | Abel 400 | `lg` 18/28 | `2xl` 24/32 | Minor heading (`h4`). |
-| `type.title` | `type-title` | Montserrat 500 | `xl` 20/28 | `xl` 20/28 | Titles of cards, dialogs, list items and other UI containers. |
+| `type.title` | `type-title` | Montserrat 600 | `xl` 20/28 | `xl` 20/28 | Titles of cards, dialogs, list items and other UI containers. |
 | `type.body.lg` | `type-body-lg` | Montserrat 400 | `lg` 18/28 | `lg` 18/28 | Intro paragraph under a page title. |
 | `type.body.default` | `type-body` | Montserrat 400 | `base` 16/24 | `base` 16/24 | Default running text. |
 | `type.body.sm` | `type-body-sm` | Montserrat 400 | `sm` 14/20 | `sm` 14/20 | Secondary text, descriptions inside compact UI. |
-| `type.label` | `type-label` | Montserrat 500 | `sm` 14/20 | `sm` 14/20 | Form labels, buttons, tabs, navigation links. |
-| `type.caption` | `type-caption` | Montserrat 500 | `xs` 12/16 | `xs` 12/16 | Captions, metadata, timestamps, helper and error text. |
+| `type.label` | `type-label` | Montserrat 600 | `sm` 14/20 | `sm` 14/20 | Form labels, buttons, tabs, navigation links. |
+| `type.caption` | `type-caption` | Montserrat 600 | `xs` 12/16 | `xs` 12/16 | Captions, metadata, timestamps, helper and error text. |
 
 **Responsive rule:** `display` and `heading.1` to `heading.4` are two Tailwind steps smaller on mobile. Every other role is identical at all sizes. Mobile is the unprefixed default and `md:` switches to the larger step.
 
@@ -126,7 +125,7 @@ Each role is a family, a weight and a size step per breakpoint. Tracking is `nor
 2. **One role per text element.** Do not combine two `type-*` utilities. Do not override a role's size, weight or family with other utilities. If a role does not fit, propose a new one.
 3. **Choose by purpose.** Pick the role from the Use column, not by how big the text should look. Heading levels follow document structure: `h1` to `h4` in order, one `h1` per page. Choose the tag for the outline, then use the role for that level. Never choose a tag for its size.
 4. **Display and heading use Abel; everything else uses Montserrat.** Do not set a family on a component. The role carries it.
-5. **Weights are 400 and 500 only.** Abel is 400 only. Never add `font-bold`, `font-semibold` or `<strong>` styling to an Abel role. Emphasis inside text needs a new role, not a raw weight.
+5. **Weights are 400 and 600 only.** Abel is 400 only. Never add `font-bold`, `font-semibold` or `<strong>` styling to an Abel role. Emphasis inside text needs a new role, not a raw weight.
 6. **Responsive comes from the role.** Components do not add `md:` to a text size. The role already steps up at `md`. Only `display` and `heading` change size.
 7. **Spacing is separate.** Space around text uses spacing tokens (`spacing-tokens.md`). Do not use `leading-*` or `tracking-*` to space blocks.
 8. **Tailwind.** Do not redefine the default size, weight or tracking scales. Clear `--font-*`, define the two families in `@theme` and each role as an `@utility` using `@apply` (section 2). See `token-conventions.md`, section 7. Raw utilities (`text-lg`) still compile, so rule 1 is enforced by convention and review, not by the build.
@@ -157,7 +156,6 @@ Checked 2026-12-07 against Tailwind v4.3.5. The repo has no `node_modules`, so v
 - **Semantic values are proposed.** 11 roles, 55 tokens per mode file, and all names and steps are unreviewed against real components.
 - **`5xl` and `6xl` have line-height 1.** They render at line-height 1 unless the leading proposal is accepted.
 - **Roles are not DTCG composites.** Roles are property groups, not DTCG `typography` composites, so tools expecting the composite do not read them as one text style.
-- **Tracking 1% from Figma is dropped.** Tailwind has no matching step.
 - **No Figma variables.** `Typography Primitives` and `Typography Semantic` collections need to be created from sections 3 and 4, and 11 text styles created and bound to them.
 - **Native not defined.** No Swift or Kotlin output exists. Abel is Regular only, so native must not request bold or it will be synthesized. Fonts are bundled with the app, not fetched.
 - **`--text-*` is not cleared.** `--text-*: initial;` would break `@apply text-4xl` in the roles (verified) and force the Tailwind scale to be recreated here, which `token-conventions.md` section 3 forbids. Raw sizes such as `text-sm` therefore still compile in components, and rule 1 stays a convention and review rule.
