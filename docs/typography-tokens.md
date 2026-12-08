@@ -73,7 +73,7 @@ Steps `5xl` and up have line-height 1. Roles use `xs` to `6xl`. `7xl` to `9xl` a
 | `wide` / `wider` | 0.025em / 0.05em | No |
 | `widest` | 0.1em | **Yes**, `eyebrow` only |
 
-Tailwind's `leading-*` scale (tight 1.25, snug 1.375, normal 1.5, relaxed 1.625, loose 2) is not a token set. Only `tight` (1.25) is used, by `display` and `heading.1` at `md` and up.
+Tailwind's `leading-*` scale (tight 1.25, snug 1.375, normal 1.5, relaxed 1.625, loose 2) is not a token set. Only `tight` (1.25) is used, by `display` and `heading.1`.
 
 Source: `node_modules/tailwindcss/theme.css`, Tailwind v4.3.5. If Tailwind is upgraded, re-check this section.
 
