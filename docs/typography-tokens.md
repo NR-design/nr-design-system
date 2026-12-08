@@ -120,7 +120,7 @@ Intentional, but the first place to merge if the set feels large:
 3. **Choose by purpose.** Pick the role from the Use column, not by how big the text should look. Heading levels follow document structure: `h1` to `h4` in order, one `h1` per page. Choose the tag for the outline, then use the role for that level. Never choose a tag for its size.
 4. **Display and heading use Abel; everything else uses Montserrat.** Do not set a family on a component. The role carries it.
 5. **Weights are 400 and 600, plus 500 for `eyebrow` only.** Abel is 400 only. Never add `font-bold`, `font-semibold` or `<strong>` styling to an Abel role. Emphasis inside text needs a new role, not a raw weight.
-6. **Responsive comes from the role.** Components do not add `md:` to a text size. The role already steps up at `md`. Only `display` and `heading` change size, and only `display` and `heading.1` change leading.
+6. **Responsive comes from the role.** Components do not add `md:` to a text size. The role already steps up at `md`. Only `display` and `heading` change size.
 7. **Spacing is separate.** Space around text uses spacing tokens (`spacing-tokens.md`). Do not use `leading-*` or `tracking-*` to space blocks.
 8. **Tailwind.** Do not redefine the default size, weight or tracking scales. Clear `--font-*`, define the two families in `@theme` and each role as an `@utility` using `@apply` (section 2). See `token-conventions.md`, section 7. Raw utilities (`text-lg`) still compile, so rule 1 is enforced by convention and review, not by the build.
 9. **Do not invent tokens.** See `token-conventions.md`, section 2.
