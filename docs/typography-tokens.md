@@ -22,7 +22,7 @@ Read `token-conventions.md` first. It defines the format, naming and Tailwind in
 - **Naming:** path example `type.heading.2.font-size`. Reference form `{type.heading.2.font-size}`. A role is a group of five property tokens: `font-family`, `font-size`, `font-weight`, `line-height`, `letter-spacing`. This is a choice, not a DTCG requirement, and it does not use the DTCG `typography` composite type. Figma binds variables per property, and line heights are stored as px values to match explicit native line heights. The composite would give one token per role (12 instead of 60) at the cost of that mapping.
 - **`$type`:** `dimension` is set once on the `type` group and inherited. `font-family` and `font-weight` override it with `fontFamily` and `fontWeight`.
 - **Primitive paths:** semantic tokens alias `{font-family.display}`, `{font-size.4xl}`, `{line-height.4xl}`, `{font-weight.medium}` and `{tracking.normal}`. `{line-height.4xl}` is the line height Tailwind pairs with the 4xl size (`--text-4xl--line-height`), not the `leading-*` scale.
-- **CSS output:** roles are not theme variables. Each role is one `@utility` rule named `type-<role>` that applies the family, weight and size step with `@apply`, with the larger size behind `md:`. For example, `@utility type-heading-2 { @apply font-display font-normal text-2xl md:text-4xl; }`. `display` and `heading.1` also add `leading-tight` for mobile, and `eyebrow` adds `uppercase` and `tracking-widest`. Text transform has no token, so `uppercase` lives only in the utility. The families are theme variables, `--font-sans` and `--font-display` in the `--font-*` namespace, defined in `@theme` after `--font-*: initial;`.
+- **CSS output:** roles are not theme variables. Each role is one `@utility` rule named `type-<role>` that applies the family, weight and size step with `@apply`, with the larger size behind `md:`. For example, `@utility type-heading-2 { @apply font-display font-normal text-2xl md:text-4xl; }`. `display` and `heading.1` also add `leading-tight` at every size, and `eyebrow` adds `uppercase` and `tracking-widest`. Text transform has no token, so `uppercase` lives only in the utility. The families are theme variables, `--font-sans` and `--font-display` in the `--font-*` namespace, defined in `@theme` after `--font-*: initial;`.
 - **Units:** tokens store px. The web build converts to rem (1rem = 16px). No Swift or Kotlin outputs are generated yet. Native values map 1:1 (px to pt on iOS, px to sp on Android), and some will need explicit native values.
 
 ## 3. Primitive tier
@@ -83,12 +83,12 @@ Role-based compositions of Tailwind steps. **Components and agents reference onl
 
 ### Roles
 
-Each role is a family, a weight and a size step per breakpoint. Tracking is `normal` except on `eyebrow`. Line height is the step's paired default, except `display` and `heading.1` on mobile, which use `leading-tight` (1.25).
+Each role is a family, a weight and a size step per breakpoint. Tracking is `normal` except on `eyebrow`. Line height is the step's paired default, except `display` and `heading.1`, which use `leading-tight` (1.25) at every size.
 
 | Token | Utility | Family, weight | Mobile | `md` and up (768px) | Use |
 | --- | --- | --- | --- | --- | --- |
-| `type.display` | `type-display` | Abel 400 | `4xl` 36/40 | `6xl` 60/60 | Hero statement, one per page. May wrap on mobile. |
-| `type.heading.1` | `type-heading-1` | Abel 400 | `3xl` 30/36 | `5xl` 48/48 | Page title (`h1`), one per page. May wrap on mobile. |
+| `type.display` | `type-display` | Abel 400 | `4xl` 36/40 | `6xl` 60/60 | Hero statement, one per page. May wrap. |
+| `type.heading.1` | `type-heading-1` | Abel 400 | `3xl` 30/36 | `5xl` 48/48 | Page title (`h1`), one per page. May wrap. |
 | `type.heading.2` | `type-heading-2` | Abel 400 | `2xl` 24/32 | `4xl` 36/40 | Section heading (`h2`). |
 | `type.heading.3` | `type-heading-3` | Abel 400 | `xl` 20/28 | `3xl` 30/36 | Subsection heading (`h3`). |
 | `type.heading.4` | `type-heading-4` | Abel 400 | `lg` 18/28 | `2xl` 24/32 | Minor heading (`h4`). |
@@ -100,7 +100,7 @@ Each role is a family, a weight and a size step per breakpoint. Tracking is `nor
 | `type.caption` | `type-caption` | Montserrat 600 | `xs` 12/16 | `xs` 12/16 | Captions, metadata, timestamps, helper and error text. |
 | `type.eyebrow` | `type-eyebrow` | Montserrat 500, uppercase, `tracking-widest` | `xs` 12/16 | `xs` 12/16 | Small section tag above a heading. |
 
-**Responsive rule:** `display` and `heading.1` to `heading.4` are two Tailwind steps smaller on mobile. Every other role is identical at all sizes. Mobile is the unprefixed default and `md:` switches to the larger step. `display` and `heading.1` may wrap on mobile, so they use `leading-tight` (1.25) there: 36/45 and 30/38. On desktop they are single-line and keep the paired line height of 1. `heading.2` to `heading.4` keep the paired line height on both sizes, since `leading-tight` would barely change them.
+**Responsive rule:** `display` and `heading.1` to `heading.4` are two Tailwind steps smaller on mobile. Every other role is identical at all sizes. Mobile is the unprefixed default and `md:` switches to the larger step. `display` and `heading.1` may wrap, so they use `leading-tight` (1.25) at every size: 36/45 and 30/38 on mobile, 60/75 and 48/60 on desktop. `heading.2` to `heading.4` keep the paired line height, since `leading-tight` would barely change them.
 
 `type.body.default` is the only role whose utility drops its last segment (`type-body`, not `type-body-default`).
 
@@ -131,7 +131,7 @@ Intentional, but the first place to merge if the set feels large:
 - In Figma these become one `Typography Semantic` collection with **Mobile** and **Desktop** modes, and one `Typography Primitives` collection with no modes.
 - The modes describe the two sizes a role takes. On web they are not switched at runtime: the `md:` variant in each `@utility` does that, and components never branch on mode. Native and Figma read the mode files.
 - **This extends `token-conventions.md` section 6**, which says responsive values are not tokens and names light and dark as the mode example. That section now carries the typography exception.
-- **Check after every change:** both mode files expose identical paths, and each role's step in the mode files equals the step in its `@utility` (mobile unprefixed, desktop after `md:`), and the mobile line heights of `display` (45px) and `heading.1` (38px) match `leading-tight`.
+- **Check after every change:** both mode files expose identical paths, and each role's step in the mode files equals the step in its `@utility` (mobile unprefixed, desktop after `md:`), and the line heights of `display` (45px mobile, 75px desktop) and `heading.1` (38px mobile, 60px desktop) match `leading-tight`.
 - No density mode.
 
 ## 7. Verification
@@ -140,7 +140,7 @@ Checked 2026-12-07 against Tailwind v4.3.5. The repo has no `node_modules`, so v
 
 - **Primitive values:** the sizes, paired line heights, weights, tracking and `leading-*` values in section 3 match `theme.css` exactly. `5xl` to `9xl` have `--text-*--line-height: 1`. `--breakpoint-md` is `48rem` (768px).
 - **Font namespace reset:** `--font-*: initial` followed by `--font-sans` and `--font-display` compiles. `font-serif` and `font-mono` emit nothing. `code, kbd, samp, pre` keep preflight's monospace fallback.
-- **Utilities compiled:** `@theme` with the two families and `@utility` rules using `@apply font-display font-normal text-4xl md:text-6xl` compile to `font-family: var(--font-display)`, `font-size: var(--text-4xl)` with `line-height: var(--tw-leading, var(--text-4xl--line-height))`, and a `@media (width >= 48rem)` block with `--text-6xl`. Unprefixed `leading-tight` sets `--tw-leading: var(--leading-tight)` on the element, and the `md:text-6xl` rule reads `var(--tw-leading, ...)`, so without a reset desktop keeps 1.25. Adding `md:leading-none` in the same rule emits `--tw-leading: 1; line-height: 1` in a later `md` block, which gives line-height 1 on desktop.
+- **Utilities compiled:** `@theme` with the two families and `@utility` rules using `@apply font-display font-normal text-4xl md:text-6xl` compile to `font-family: var(--font-display)`, `font-size: var(--text-4xl)` with `line-height: var(--tw-leading, var(--text-4xl--line-height))`, and a `@media (width >= 48rem)` block with `--text-6xl`. `@apply leading-tight` in the same rule emits `--tw-leading: var(--leading-tight)` and `line-height: var(--leading-tight)`, which also applies inside the `md` block because the size rule reads `var(--tw-leading, ...)`.
 - **`--text-*: initial`:** with `@utility` roles using `@apply text-4xl`, compilation fails with `Cannot apply unknown utility class text-4xl`.
 - **Not verified:** the semantic and primitive JSON, any generated CSS or constants, loading of Montserrat and Abel from Google Fonts, how Abel and Montserrat render at these sizes and line heights, the DTCG 2025.10 `typography` composite definition (including the type of `lineHeight`), the mobile line heights on real text, and the native values on a device. None of these exist yet.
 
@@ -148,7 +148,7 @@ Checked 2026-12-07 against Tailwind v4.3.5. The repo has no `node_modules`, so v
 
 - **No generated files.** `tokens/semantic/typography.mobile.json`, `typography.desktop.json` and the `typography.json` primitive file do not exist, and no `tokens/dist` output is generated. The `@theme` and `@utility` rules are not in `src/styles/globals.css` yet. See `token-conventions.md`, section 9.
 - **Semantic values are proposed.** 12 roles, 60 tokens per mode file, and all names and steps are unreviewed against real components.
-- **`leading-tight` is a ratio, the tokens are px.** The mobile line heights of `display` (45px) and `heading.1` (38px, rounded from 37.5) are authored as computed values, not aliases. Check them against `leading-tight` after any size change. `display` should be checked visually with Abel's descenders.
+- **`leading-tight` is a ratio, the tokens are px.** The line heights of `display` (45px mobile, 75px desktop) and `heading.1` (38px mobile, 60px desktop; 37.5 rounded up) are authored as computed values, not aliases. Check them against `leading-tight` after any size change. `display` should be checked visually with Abel's descenders.
 - **Roles are not DTCG composites.** Roles are property groups, not DTCG `typography` composites, so tools expecting the composite do not read them as one text style.
 - **No Figma variables.** `Typography Primitives` and `Typography Semantic` collections need to be created from sections 3 and 4, and 12 text styles created and bound to them.
 - **Native not defined.** No Swift or Kotlin output exists. Abel is Regular only, so native must not request bold or it will be synthesized. Fonts are bundled with the app, not fetched.
