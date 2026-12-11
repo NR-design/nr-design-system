@@ -17,11 +17,11 @@ There is one semantic file. Border has no light and dark modes (section 6).
 
 Read `token-conventions.md` first. It defines the format, naming and Tailwind integration. In short: DTCG 2025.10, dimensions are `{ "value": 2, "unit": "px" }`, `$type: dimension` is inherited from the top-level group, every semantic token has a `$description`, and the path is the identifier with no tier or mode in it. Specific to border:
 
-- **Root groups:** two, `border-width` and `focus`. The root group sets the Tailwind namespace (`token-conventions.md`, section 5), so widths and the focus ring cannot share one root.
+- **Root groups:** two, `border-width` and `focus`. The root group sets the CSS variable namespace (`token-conventions.md`, section 5), so widths and the focus ring cannot share one root.
 - **Naming:** path examples `border-width.thin` and `focus.ring.offset`. Reference form `{border-width.thin}`. `focus.ring` is a role, a group of two property tokens (`width`, `offset`), the same choice as the typography roles (`typography-tokens.md`, section 2). Its color is not a property: the utility reads `color.border.focus`, because color is mode-specific and border has no modes.
 - **Primitive paths:** semantic tokens alias a Tailwind key as `{border-width.1}`, `{outline-width.2}` or `{outline-offset.2}`. The keys are Tailwind's own numbers, none contains a dot, so the hyphen rule does not apply. The primitive paths are names for the values in section 3. No primitive file exists.
 - **CSS output:**
-  - `border-width.thin` becomes `--border-width-thin: 1px` and the utility `border-thin`.
+  - `border-width.thin` becomes `--border-thickness-thin: 1px`. The utilities (`border-thin`, `border-b-thin`) are `@utility` rules that read it (section 4). The variable is `--border-thickness-*` and not `--border-width-*` on purpose: Tailwind 4.3.5 builds `border-*` utilities from `--border-width-*` although its docs do not list that namespace, and this system does not rely on that.
   - `focus.ring.width` and `focus.ring.offset` become `--focus-ring-width` and `--focus-ring-offset`. These sit in no Tailwind namespace and make no utility of their own. The role is one `@utility focus-ring` rule (`focus.ring` with the dot as a hyphen) that reads them, the same pattern as the typography `type-<role>` utilities.
 
 ## 3. Primitive tier
@@ -41,6 +41,7 @@ Tailwind v4 defines no theme variables for border width, outline width, outline 
 - **Bare `border` and `outline` are 1px.**
 - **Sides.** The width scale also drives `border-t-*`, `border-r-*`, `border-b-*`, `border-l-*`, the logical sides `border-s-*` and `border-e-*`, and the axes `border-x-*` and `border-y-*`.
 - **Style keywords.** Border: `border-solid`, `border-dashed`, `border-dotted`, `border-double`, `border-hidden`, `border-none`. Outline: `outline-solid`, `outline-dashed`, `outline-dotted`, `outline-double`, `outline-none`, plus `outline-hidden` (hides the outline except in forced-colors mode, where it draws a 2px transparent one). The default style is `solid`.
+- **`--border-width-*` is undocumented.** Tailwind 4.3.5 turns variables in that namespace into `border-*` utilities, but its theme documentation does not list it. Do not define it (rule 11).
 - **Default color is `currentcolor`.** Preflight resets every border to `0 solid`. A width class alone draws a border in the text color. `outline` also defaults to `currentcolor`. Rule 2 requires an explicit color token.
 - **Rings.** `ring-*`, `inset-ring-*` and `ring-offset-*` also exist. They are box-shadow based and this system does not use them (rule 6).
 
@@ -54,8 +55,22 @@ Role-based aliases. **Components and agents reference only these tokens.** Tailw
 
 | Token | Key | Value | Utility | Use |
 | --- | --- | --- | --- | --- |
-| `border-width.thin` | `1` | 1px | `border-thin`, `border-x-thin`, `border-s-thin`, `border-b-thin`, `divide-y-thin` | Every standard border: input, checkbox and radio outlines, card and popover edges, dividers, table rules, banners. |
-| `border-width.thick` | `2` | 2px | `border-thick`, `border-b-thick`, `border-s-thick` | Emphasis that is part of the component design: the active tab indicator, a selected segment, a callout rule. Reserve the width in every state (rule 4). |
+| `border-width.thin` | `1` | 1px | `border-thin`, `border-x-thin`, `border-y-thin`, `border-t-thin`, `border-b-thin`, `border-s-thin`, `border-e-thin` | Every standard border: input, checkbox and radio outlines, card and popover edges, dividers, table rules, banners. |
+| `border-width.thick` | `2` | 2px | `border-thick`, `border-x-thick`, `border-y-thick`, `border-t-thick`, `border-b-thick`, `border-s-thick`, `border-e-thick` | Emphasis that is part of the component design: the active tab indicator, a selected segment, a callout rule. Reserve the width in every state (rule 4). |
+
+Each side is one functional `@utility` rule that reads the token variables by name (`--value(--border-thickness-*)`), so `border-thin`, `border-b-thick` and so on come from these seven rules:
+
+```css
+@utility border-*   { border-width: --value(--border-thickness-*); }
+@utility border-x-* { border-inline-width: --value(--border-thickness-*); }
+@utility border-y-* { border-block-width: --value(--border-thickness-*); }
+@utility border-t-* { border-top-width: --value(--border-thickness-*); }
+@utility border-b-* { border-bottom-width: --value(--border-thickness-*); }
+@utility border-s-* { border-inline-start-width: --value(--border-thickness-*); }
+@utility border-e-* { border-inline-end-width: --value(--border-thickness-*); }
+```
+
+There is no `border-l-*` or `border-r-*` rule, so `border-l-thin` does not compile, which enforces the logical-sides rule (rule 10). There is no `divide-*` rule (rule 8). The utilities set only the width. The solid style comes from preflight (`border: 0 solid`).
 
 ### Focus ring
 
@@ -86,10 +101,10 @@ Use it as `focus-visible:focus-ring`.
 5. **Focus.** Every focusable component uses `focus-visible:focus-ring`. Use `:focus-visible`, never `:focus`, so the ring shows for keyboard users and not on pointer clicks. The ring is an outline with `focus.ring.offset`, so the gap is transparent and needs no knowledge of the surface color.
 6. **No rings, and never remove focus without a replacement.** Do not use `ring-*`, `inset-ring-*` or `ring-offset-*` for focus or edges: ring offset needs a color that matches the surface behind it, which changes with mode and surface. Use `border-*` for edges and `focus-ring` for focus. `outline-none` and `outline-hidden` may only be used together with `focus-ring` on the same element and state. The outline also survives forced-colors mode, where box-shadow rings do not.
 7. **Style.** Solid is the default and needs no class. `border-dashed` is allowed only for drag-and-drop zones and empty-state placeholders. Do not use `dotted`, `double` or `hidden` on components. `border-0` and `border-none` are resets (removing a border where parts join), not design choices.
-8. **Dividers.** Use `border-b-thin` on each item, or `divide-y-thin` on the parent, with `border.default`. Chart gridlines are 1px (the value of `border-width.thin`) but use `dataviz.gridline`, not `border.default` (`color-tokens.md`, rule 19).
+8. **Dividers.** Use `border-b-thin` on each item, with `border.default`, and `last:border-b-0` to drop the last rule. There is no `divide-y-thin` utility. Chart gridlines are 1px (the value of `border-width.thin`) but use `dataviz.gridline`, not `border.default` (`color-tokens.md`, rule 19).
 9. **Box model.** Tailwind sets `box-sizing: border-box`, so a border sits inside the component's height. A `size.control.md` field with a `thin` border has a content box 2px smaller. Do not add height to compensate.
 10. **Sides and corners.** Use the logical sides `border-s-*` and `border-e-*` instead of `border-l-*` and `border-r-*` so layouts follow text direction. `border-t-*`, `border-b-*`, `border-x-*` and `border-y-*` are direction-neutral. A border follows the element's radius: use a `radius.*` token with it and follow the nested-radius rules in `radius-tokens.md` (rules 4 and 5). A border does not clip content (`radius-tokens.md`, rule 7).
-11. **Tailwind.** Add each width as `--border-width-<role>` (for example `--border-width-thin: 1px`). Do not redefine or clear the width scale. `--border-width-*` feeds `border-*`, the side and axis variants, and `divide-x-*` and `divide-y-*`. It does not feed `outline-*` or `ring-*`, so there are no cross-category side effects. Numeric utilities (`border-2`) and any other integer still compile, so rule 1 is enforced by convention and review, not by the build. A semantic name must not equal a bare integer key.
+11. **Tailwind.** Define each width as `--border-thickness-<role>` in `@theme` (for example `--border-thickness-thin: 1px`) and keep the seven `@utility` rules in section 4. Do not define `--border-width-*`: Tailwind would also build utilities from it, which duplicates the rules. Do not redefine the built-in width scale. The `@utility` rules read only the `--border-thickness-*` variables, so the outline and ring utilities are unaffected. Numeric utilities (`border-2`) and any other integer still compile, so rule 1 is enforced by convention and review, not by the build. A semantic name must not equal a bare integer key.
 12. **Library components.** shadcn/ui and similar libraries emit `border`, `border-input`, `ring-[3px]`, `ring-ring/50`, `outline-ring/50` and `ring-offset-*`. Replace these with the tokens above on adoption. See `token-conventions.md`, section 7.
 13. **Do not invent tokens.** See `token-conventions.md`, section 2.
 
@@ -105,9 +120,9 @@ Checked 2026-12-11 against the installed Tailwind v4.3.5.
 - **Primitive values:** `border-0`, `border`, `border-2`, `border-4`, `border-8` compiled to 0, 1, 2, 4 and 8px. `outline-0` to `outline-8`, `outline-offset-0` to `outline-offset-8` and `ring-0` to `ring-8` compiled to the same values. `ring` compiled to 1px with `var(--tw-ring-color, currentcolor)`. `border-3` also compiled to 3px.
 - **Style keywords:** `border-solid`, `-dashed`, `-dotted`, `-double`, `-hidden`, `-none` and `outline-solid`, `-dashed`, `-dotted`, `-double`, `-none`, `-hidden` all compiled. `outline-hidden` adds the forced-colors fallback.
 - **Defaults:** preflight sets `border: 0 solid` on every element and defines no border color, so the color is `currentcolor`.
-- **Semantic variables:** theme variables `--border-width-thin: 1px` and `--border-width-thick: 2px` produced `border-thin`, `border-thick`, `border-x-thin`, `border-s-thin`, `border-b-thick`, `divide-y-thin` and `divide-x-thick`. Each resolves through `var(--border-width-<role>)`. A color utility (`border-border-default`) compiled beside them without conflict.
+- **Semantic variables:** theme variables `--border-thickness-thin: 1px` and `--border-thickness-thick: 2px` with the seven `@utility` rules produced `border-thin`, `border-thick`, `border-x-thin`, `border-y-thick`, `border-t-thin`, `border-b-thick`, `border-s-thin` and `border-e-thick`, each as `<side>-width: var(--border-thickness-<role>)` once, with no duplicate rules. `border-l-thin`, `border-b-foo` and `border-foo` did not compile. `border`, `border-2`, `border-b-2`, `border-0`, `border-dashed`, `border-transparent`, `border-border-default` and `hover:border-thick` still compiled as before. Defining `--border-width-thin` instead produced `border-thin` from Tailwind itself, which is why that namespace is not used.
 - **Focus ring:** `@utility focus-ring` reading `--focus-ring-width`, `--focus-ring-offset` and `--color-border-focus` compiled under the `focus-visible:` variant to the four outline declarations in section 4.
-- **Tailwind-upgrade check (required).** The `--border-width-*` namespace compiles in v4.3.5, but it is not documented by Tailwind, so an upgrade could remove it without notice. After every Tailwind upgrade, compile theme variables `--border-width-thin: 1px` and `--border-width-thick: 2px` with the candidates `border-thin`, `border-x-thin`, `border-s-thin`, `border-b-thick` and `divide-y-thin`. Each must emit a rule that reads `var(--border-width-<role>)`. If any is missing or emits a literal value, replace the namespace with one `@utility` rule per width and per side used, and update sections 2 and 5 (rule 11).
+- **Tailwind-upgrade check.** `@utility` and `--value()` are documented Tailwind v4 features, so the width rules do not depend on an undocumented namespace. After a Tailwind upgrade, recompile the seven rules in section 4 with `border-thin`, `border-b-thick`, `border-s-thin`, `border-2` and `border-dashed`. Each must still emit one rule, and `border-l-thin` must not compile.
 - **Not verified:** the semantic token JSON, the generated CSS, the real `color.border.*` theme variables (the color theme is not generated yet, so a stand-in value was used), the focus ring in a browser, in forced-colors mode and inside `overflow-hidden` containers, and any component use. None of these exist yet.
 
 ## 8. Known gaps
@@ -115,7 +130,7 @@ Checked 2026-12-11 against the installed Tailwind v4.3.5.
 - **No generated files.** `tokens/semantic/border.json` does not exist, and no `tokens/dist` output or `src/styles` theme mapping is generated. See `token-conventions.md`, section 9.
 - **Semantic values are proposed.** Names and the count (4 tokens) have not been reviewed against real components.
 - **Utility names double up.** `border-border-default` is correct but reads badly. It follows from the color path `color.border.default` and the rule that the root group is the namespace. Renaming the color group is a change to `color-tokens.md`.
-- **Undocumented Tailwind namespace.** `--border-width-*` is used so every side and axis variant (`border-x-*`, `border-s-*`, `divide-y-*`) comes free. The fallback is a custom `@utility` per width. See the upgrade check in section 7.
+- **Seven rules to maintain.** One `@utility` per side. A new side or a `divide-*` utility needs its own rule.
 - **Unused steps.** Widths `4` and `8` have no semantic token. Add a role when a component needs one.
 - **Focus ring is clipped by `overflow-hidden`.** A ring with a 2px offset is cut off inside a scroll or clip container (menu lists, tables, carousels). An inset variant would draw on the component fill, so its contrast would have to be measured against that fill and is not decided.
 - **Focus ring contrast is not re-measured.** `color-tokens.md` section 7 verifies `border.focus` against `surface.default`, `surface.subtle` and `surface.muted`. It does not cover `surface.raised` or `surface.brand-subtle`.
