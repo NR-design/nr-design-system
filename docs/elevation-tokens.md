@@ -66,7 +66,7 @@ Source: `node_modules/tailwindcss/theme.css`, Tailwind v4.3.5. If Tailwind is up
 
 ## 4. Semantic tier
 
-Role-based aliases. **Components and agents reference only these tokens.** Tailwind has no semantic shadow layer, so this tier is authored for this system. **All names and values below are proposed** and can be adjusted before the files are generated. Elevation is grouped by what is being lifted, not by size, so there is no `elevation.md`. Roles follow `radius-tokens.md`. Each table row shows the primitive key the token resolves to, the utility, the surface and edge it is paired with, and what it is for.
+Role-based aliases. **Components and agents reference only these tokens.** Tailwind has no semantic shadow layer, so this tier is authored for this system. **All names and values below are proposed** and can be adjusted before the files are generated. Elevation is grouped by what is being lifted, not by size, so there is no `elevation.md`. Role names follow `radius-tokens.md` where the roles match (`control`, `overlay`). Its `surface` role is split into `raised` and `modal` here, because cards and dialogs need different shadows. Each table row shows the primitive key the token resolves to, the utility, the surface and edge it is paired with, and what it is for.
 
 | Token | Key | Utility | Pair with | Use |
 | --- | --- | --- | --- | --- |
@@ -82,7 +82,7 @@ Flat is the default and has no token. Buttons are separated by fill, not by shad
 
 1. **Semantic tokens only.** Never use a primitive step (`shadow-md`), bare `shadow`, `shadow-inner`, a drop or inset shadow (`drop-shadow-*`, `inset-shadow-*`), an arbitrary value (`shadow-[0_2px_8px_black]`) or a raw shadow in a component.
 2. **Pick by role.** Choose the token for what the element is (card, menu, dialog), not for how strong the shadow should look. Do not pick a higher token for emphasis. If a component fits no role, propose a token.
-3. **Always pair with an edge and the right surface.** `raised`, `overlay` and `modal` use `surface.raised` and a `border-thin border-border-default` edge, in both modes and without branching on mode (`color-tokens.md`, rule 8). `color-tokens.md` states the edge for light mode only. Components cannot branch on mode, so this document requires it in both, and that line should be updated to match. Shadow alone does not separate a surface from the page (section 7).
+3. **Always pair with an edge and the right surface.** `raised`, `overlay` and `modal` use `surface.raised` and a `border-thin border-border-default` edge, in both modes, because components cannot branch on mode (`color-tokens.md`, rule 8; its `surface.raised` row says the same). Shadow alone does not separate a surface from the page (section 7).
 4. **Shadow is decoration.** Never rely on it to identify a control or a boundary. Inputs and other controls use `border.strong` (`color-tokens.md`, rule 5).
 5. **Flat is the default.** `shadow-none` is only a reset, for example to remove the shadow of a flat card variant or a disabled raised element. It is not a design choice and has no token.
 6. **Hover lift is for interactive cards and tiles only.** A clickable card or tile uses `shadow-raised` and `hover:shadow-raised-hover`. Nothing else lifts on hover: other states use fill tokens (`surface.interactive.*`). The lift is paired with the `surface.interactive.hover` fill and never replaces it, because hover does not exist on touch and Tailwind applies `hover:` only where the device supports it. Press and keyboard focus do not change elevation (focus uses `focus-ring`). `raised-hover` is a state of `raised`, so a card keeps its role. Do not use `elevation.overlay` for it.
@@ -134,4 +134,4 @@ Checked 2026-12-11 against the installed Tailwind v4.3.5.
 - **No z-index tokens.** Stacking order is not a token category. See `token-conventions.md`.
 - **No component mapping.** Which role each component takes is stated only as examples in section 4.
 - **No lint enforcement.** Nothing yet blocks `shadow-md`, bare `shadow` or arbitrary values in components.
-- **No Figma variables.** Figma variables cannot hold shadows. Elevation needs Effect styles named by path (`elevation/raised`) built from section 3. `token-conventions.md`, section 4 describes variable collections only and needs a note for this.
+- **No Figma variables.** Figma variables cannot hold shadows. Elevation needs Effect styles named by path (`elevation/raised`) built from section 3. This is stated in `token-conventions.md`, section 4.
