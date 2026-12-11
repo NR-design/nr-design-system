@@ -67,7 +67,7 @@ Update this table when a doc is added or its status changes.
 - **No tier or mode in paths.** Tier is carried by the folder, mode by the file name (section 6).
 - **Lowercase segments.** Multi-word names use a hyphen (`brand-subtle`).
 - **The hyphen rule.** DTCG names cannot contain `.`. A Tailwind key with a dot uses a hyphen in the path: `spacing.0-5` is Tailwind `0.5`. `spacing.px` stays `px`.
-- **Path to CSS variable.** The CSS variable is the Tailwind theme namespace plus the rest of the path, joined with `-`. The root group sets the namespace as the table shows; it is not derived. Avoid paths that flatten to the same variable (`a.b-c` and `a-b.c`). Because the root group sets the namespace, one category can have several root groups (border has `border-width` and `focus`), and a root group may map to a variable namespace outside Tailwind's own (border widths use `--border-thickness-*`).
+- **Path to CSS variable.** The CSS variable is the Tailwind theme namespace plus the rest of the path, joined with `-`. The root group sets the namespace as the table shows; it is not derived. Avoid paths that flatten to the same variable (`a.b-c` and `a-b.c`). Because the root group sets the namespace, one category can have several root groups (border has `border-width` and `focus`), and a root group may map to a variable namespace outside Tailwind's own (border widths use `--border-*`).
 
 | Tier | Token path | CSS variable | Utility example | Theme namespace |
 | --- | --- | --- | --- | --- |
@@ -87,7 +87,7 @@ Update this table when a doc is added or its status changes.
 | Semantic | `radius.control` | `--radius-control` | `rounded-control` | `--radius-*` |
 | Semantic (proposed) | `elevation.raised` | `--shadow-raised` | `shadow-raised` | `--shadow-*` |
 | Semantic (unconfirmed) | `motion.easing.standard` | `--ease-standard` | `ease-standard` | `--ease-*` |
-| Semantic (proposed) | `border-width.thin` | `--border-thickness-thin` (outside Tailwind's namespaces) | `border-thin`, from `@utility border-*` rules | none |
+| Semantic (proposed) | `border-width.thin` | `--border-thin` (outside Tailwind's namespaces) | `border-thin`, from `@utility border-*` rules | none |
 | Semantic (proposed) | `focus.ring` (role, `width` and `offset`) | `--focus-ring-width`, `--focus-ring-offset` | `focus-ring`, one `@utility` rule | none |
 | Semantic (unconfirmed) | opacity | none expected | numeric utilities only (`opacity-50`) | none |
 
