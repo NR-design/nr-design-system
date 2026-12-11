@@ -20,7 +20,7 @@ Read `token-conventions.md` first. It defines the format, naming and Tailwind in
 - **Naming:** path example `elevation.raised`. Reference form `{elevation.raised}`.
 - **Primitive paths:** semantic tokens alias a Tailwind box-shadow step as `{shadow.sm}`. Keys are Tailwind's own (`2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`). Inset and drop shadows would be `{inset-shadow.xs}` and `{drop-shadow.md}`. No key contains a dot.
 - **Value shape:** a DTCG shadow is `{ color, offsetX, offsetY, blur, spread }`, or an array of these for two layers. Tailwind's values are one or two layers of black at 5% to 25% alpha, so each fits that shape. The alias means the value is never written out in the semantic file.
-- **CSS output:** each semantic token becomes a Tailwind theme variable in the `--shadow-*` namespace (section 5, rule 11). Path `elevation.raised` becomes `--shadow-raised` and the utility `shadow-raised`. The value references the primitive variable: `var(--shadow-sm)`.
+- **CSS output:** each semantic token becomes a Tailwind theme variable in the `--shadow-*` namespace (section 5, rule 10). Path `elevation.raised` becomes `--shadow-raised` and the utility `shadow-raised`. The value references the primitive variable: `var(--shadow-sm)`.
 
 ## 3. Primitive tier
 
@@ -72,29 +72,28 @@ Role-based aliases. **Components and agents reference only these tokens.** Tailw
 | --- | --- | --- | --- | --- |
 | `elevation.control` | `xs` | `shadow-control` | The control's own fill | Small parts that sit on a control track: switch and slider thumbs, the selected segment of a segmented control. |
 | `elevation.raised` | `sm` | `shadow-raised` | `surface.raised`, `border-thin border-border-default` | Cards, panels and alerts that sit above the page. |
-| `elevation.overlay` | `md` | `shadow-overlay` | `surface.raised`, `border-thin border-border-default` | Floating layers: popovers, dropdown and select menus, hover cards, toasts. Tooltips use `surface.inverse` and need no edge. |
+| `elevation.overlay` | `md` | `shadow-overlay` | `surface.raised`, `border-thin border-border-default` | Floating layers: popovers, dropdown and select menus, hover cards, toasts. |
 | `elevation.modal` | `xl` | `shadow-modal` | `surface.raised`, `border-thin border-border-default`, `surface.scrim` behind | Dialogs, sheets, drawers and the command palette. |
 
-Flat is the default and has no token. Buttons are separated by fill, not by shadow (as in Material 3), and take no elevation. The steps `2xs`, `lg` and `2xl` have no semantic token (section 8).
+Flat is the default and has no token. Buttons are separated by fill, not by shadow (as in Material 3), and take no elevation. Tooltips are flat too: `surface.inverse` separates them, so they need no shadow or edge. The steps `2xs`, `lg` and `2xl` have no semantic token (section 8).
 
 ## 5. Usage rules
 
 1. **Semantic tokens only.** Never use a primitive step (`shadow-md`), bare `shadow`, `shadow-inner`, a drop or inset shadow (`drop-shadow-*`, `inset-shadow-*`), an arbitrary value (`shadow-[0_2px_8px_black]`) or a raw shadow in a component.
 2. **Pick by role.** Choose the token for what the element is (card, menu, dialog), not for how strong the shadow should look. Do not pick a higher token for emphasis. If a component fits no role, propose a token.
-3. **Always pair with an edge and the right surface.** `raised`, `overlay` and `modal` use `surface.raised` and a `border-thin border-border-default` edge, in both modes and without branching on mode (`color-tokens.md`, section 4 and rule 8). Shadow alone does not separate a surface from the page (section 7).
+3. **Always pair with an edge and the right surface.** `raised`, `overlay` and `modal` use `surface.raised` and a `border-thin border-border-default` edge, in both modes and without branching on mode (`color-tokens.md`, rule 8). `color-tokens.md` states the edge for light mode only. Components cannot branch on mode, so this document requires it in both, and that line should be updated to match. Shadow alone does not separate a surface from the page (section 7).
 4. **Shadow is decoration.** Never rely on it to identify a control or a boundary. Inputs and other controls use `border.strong` (`color-tokens.md`, rule 5).
 5. **Flat is the default.** `shadow-none` is only a reset, for example to remove the shadow of a flat card variant or a disabled raised element. It is not a design choice and has no token.
-6. **State does not change elevation.** Hover, press and selection use fill tokens (`surface.interactive.*`), not a larger shadow. Elevation changes only when an element changes role, such as a card that becomes a dragged overlay.
+6. **State does not change elevation (proposed).** No other doc requires this, and it can be dropped. Hover, press and selection use fill tokens (`surface.interactive.*`), not a larger shadow. Elevation changes only when an element changes role, such as a card that becomes a dragged overlay.
 7. **One role, one level.** A floating layer keeps its own token wherever it opens. A select menu inside a dialog is `elevation.overlay`, not `modal`. Stacking order is set by `z-index`, which is not covered here (section 8).
 8. **No colored shadows.** Do not use `shadow-<color>` utilities. They have no effect on semantic tokens, because the token value is read through `var()` and Tailwind only recolors a literal value. Tokens are black with alpha.
-9. **Shadows are clipped by `overflow-hidden`.** Put the shadow on the outer element and `overflow-hidden` on an inner one. Rounding rules are in `radius-tokens.md`, rule 7. A box-shadow follows the element's `radius.*` token.
-10. **Non-rectangular shapes.** A box-shadow cannot follow a popover arrow. No token exists for the filter-based `drop-shadow-*` (section 8). Do not use `drop-shadow-*` directly.
-11. **Tailwind.** Add each semantic token to the theme as `--shadow-<role>` (for example `--shadow-raised: var(--shadow-sm)`). Do not redefine the default scale, do not clear the namespace with `--shadow-*: initial`, and do not define `--shadow` or `--shadow-inner`. Two consequences:
+9. **Clipping and shape.** A box-shadow is clipped by `overflow-hidden` on an ancestor: put the shadow on the outer element and `overflow-hidden` on an inner one (`radius-tokens.md`, rule 7). A box-shadow follows the element's `radius.*` token but cannot follow a popover arrow. No token exists for the filter-based `drop-shadow-*` (section 8), so do not use it directly.
+10. **Tailwind.** Add each semantic token to the theme as `--shadow-<role>` (for example `--shadow-raised: var(--shadow-sm)`). Do not redefine the default scale, do not clear the namespace with `--shadow-*: initial`, and do not define `--shadow` or `--shadow-inner`. Two consequences:
     - The `--shadow-*` namespace feeds only the `shadow-*` size utilities. `inset-shadow-*` and `drop-shadow-*` have their own namespaces, so there are no cross-category side effects.
     - Numeric-scale utilities (`shadow-md`) still compile, so rule 1 is enforced by convention and review, not by the build.
-12. **No collisions.** A semantic name must not equal a Tailwind key (`2xs` to `2xl`, `inner`, `none`). `elevation.md` as a semantic token would override `--shadow-md` and silently change every `shadow-md`.
-13. **Library components.** shadcn/ui and similar libraries emit `shadow-xs`, `shadow-sm`, `shadow-md` and `shadow-lg` on buttons, inputs, cards, popovers and toasts. Replace these with the semantic tokens on adoption. Buttons and inputs lose their shadow. See `token-conventions.md`, section 7.
-14. **Do not invent tokens.** See `token-conventions.md`, section 2.
+11. **No collisions.** A semantic name must not equal a Tailwind key (`2xs` to `2xl`, `inner`, `none`). `elevation.md` as a semantic token would override `--shadow-md` and silently change every `shadow-md`.
+12. **Library components.** shadcn/ui and similar libraries emit `shadow-xs`, `shadow-sm`, `shadow-md` and `shadow-lg` on buttons, inputs, cards, popovers and toasts. Replace these with the semantic tokens on adoption. Buttons and inputs lose their shadow. See `token-conventions.md`, section 7.
+13. **Do not invent tokens.** See `token-conventions.md`, section 2.
 
 ## 6. Modes and density
 
@@ -126,8 +125,7 @@ Checked 2026-12-11 against the installed Tailwind v4.3.5.
 
 - **No generated files.** `tokens/semantic/elevation.json` does not exist, and no `tokens/dist` output or `src/styles` theme mapping is generated. See `token-conventions.md`, section 9.
 - **Semantic values are proposed.** Names, keys and the count (4 tokens) have not been reviewed against real components. Expect adjustments once components use them.
-- **Dark mode depth is weak.** Shadows barely show on dark surfaces (section 7). A dark popover on a dark card has the same fill (`surface.raised` and `surface.muted` are both `gray.800`, `color-tokens.md`, section 8), so only a faint 1.4:1 edge separates them. Decide whether to add a dark elevation file (section 6) or a separate dark raised surface step.
-- **Light surfaces are close together.** `surface.raised` is 1.07:1 against the page, so a card depends on its edge and a soft `sm` shadow. See `color-tokens.md`, section 8.
+- **Dark edges are faint.** Shadows barely show on dark surfaces (section 7). A dark popover on a dark card has the same fill (`surface.raised` and `surface.muted` are both `gray.800`, `color-tokens.md`, section 8), so only the `border.default` edge separates them: 1.4:1 on `gray.800` and 1.3:1 on `gray.950`. It is decorative, but it carries the separation. Decide whether to add a dark elevation file (section 6) or a separate dark raised surface step.
 - **No tokens for inset or drop shadows.** `inset-shadow-*` (wells, pressed fields) and `drop-shadow-*` (popover arrows, shapes that are not rectangles) have no role yet. Add one when a component needs it.
 - **Unused steps.** `2xs`, `lg` and `2xl` have no semantic token. A toast may need `lg` if `overlay` looks too weak. Add a role rather than using the primitive.
 - **Toasts share `overlay`.** They also share `radius.overlay`. They sit above popovers in practice, and that is handled by `z-index`.

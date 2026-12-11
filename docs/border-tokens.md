@@ -8,7 +8,7 @@ Status (2026-12-11): **target state.** Tailwind CSS v4.3.5 is installed and its 
 
 | File | Tier | Contents |
 | --- | --- | --- |
-| Tailwind built-in values (`border-*`, `outline-*`, `ring-*` utilities) | Primitive | Width scale `0, 1, 2, 4, 8`, outline offset scale, and the style keywords. Tailwind has no theme variables for these. **Referenced, not recreated.** |
+| Tailwind built-in values (`border-*`, `outline-*` utilities) | Primitive | Width scale `0, 1, 2, 4, 8`, outline offset scale, and the style keywords. Tailwind has no theme variables for these. **Referenced, not recreated.** |
 | `tokens/semantic/border.json` | Semantic | 4 role-based tokens (section 4). All are aliases to primitive scale keys |
 
 There is one semantic file. Border has no light and dark modes (section 6).
@@ -28,21 +28,21 @@ Read `token-conventions.md` first. It defines the format, naming and Tailwind in
 
 Raw values only. Components and agents must not use primitive steps directly. **Use Tailwind's built-in values exactly as shipped. Do not redefine or extend them.**
 
-Tailwind v4 defines no theme variables for border width, outline width, outline offset or ring width. The values are built into the utilities. The documented scale is `0, 1, 2, 4, 8` (px). Any other integer also compiles (`border-3` is `3px`), so the scale is enforced by convention only (rule 13).
+Tailwind v4 defines no theme variables for border width, outline width, outline offset or ring width. The values are built into the utilities. The documented scale is `0, 1, 2, 4, 8` (px). Any other integer also compiles (`border-3` is `3px`), so the scale is enforced by convention only (rule 11).
 
-| Key | px | Border | Divide | Outline | Outline offset | Ring |
-| --- | --- | --- | --- | --- | --- | --- |
-| `0` | 0 | `border-0` | `divide-x-0`, `divide-y-0` | `outline-0` | `outline-offset-0` | `ring-0` |
-| `1` | 1 | `border` or `border-1` | `divide-x`, `divide-y` | `outline` or `outline-1` | `outline-offset-1` | `ring` or `ring-1` |
-| `2` | 2 | `border-2` | `divide-x-2`, `divide-y-2` | `outline-2` | `outline-offset-2` | `ring-2` |
-| `4` | 4 | `border-4` | `divide-x-4`, `divide-y-4` | `outline-4` | `outline-offset-4` | `ring-4` |
-| `8` | 8 | `border-8` | `divide-x-8`, `divide-y-8` | `outline-8` | `outline-offset-8` | `ring-8` |
+| Key | px | Border | Divide | Outline | Outline offset |
+| --- | --- | --- | --- | --- | --- |
+| `0` | 0 | `border-0` | `divide-x-0`, `divide-y-0` | `outline-0` | `outline-offset-0` |
+| `1` | 1 | `border` or `border-1` | `divide-x`, `divide-y` | `outline` or `outline-1` | `outline-offset-1` |
+| `2` | 2 | `border-2` | `divide-x-2`, `divide-y-2` | `outline-2` | `outline-offset-2` |
+| `4` | 4 | `border-4` | `divide-x-4`, `divide-y-4` | `outline-4` | `outline-offset-4` |
+| `8` | 8 | `border-8` | `divide-x-8`, `divide-y-8` | `outline-8` | `outline-offset-8` |
 
-- **Bare `border`, `outline` and `ring` are 1px.** In Tailwind v4 bare `ring` is 1px (it was 3px in v3).
+- **Bare `border` and `outline` are 1px.**
 - **Sides.** The width scale also drives `border-t-*`, `border-r-*`, `border-b-*`, `border-l-*`, the logical sides `border-s-*` and `border-e-*`, and the axes `border-x-*` and `border-y-*`.
 - **Style keywords.** Border: `border-solid`, `border-dashed`, `border-dotted`, `border-double`, `border-hidden`, `border-none`. Outline: `outline-solid`, `outline-dashed`, `outline-dotted`, `outline-double`, `outline-none`, plus `outline-hidden` (hides the outline except in forced-colors mode, where it draws a 2px transparent one). The default style is `solid`.
-- **Default color is `currentcolor`.** Preflight resets every border to `0 solid`. A width class alone draws a border in the text color. `ring` and `outline` also default to `currentcolor`. Rule 2 requires an explicit color token.
-- **Ring and offset.** `ring-*`, `inset-ring-*` and `ring-offset-*` are box-shadow based. They are listed because they exist, and this system does not use them (rule 7).
+- **Default color is `currentcolor`.** Preflight resets every border to `0 solid`. A width class alone draws a border in the text color. `outline` also defaults to `currentcolor`. Rule 2 requires an explicit color token.
+- **Rings.** `ring-*`, `inset-ring-*` and `ring-offset-*` also exist. They are box-shadow based and this system does not use them (rule 6).
 
 Source: Tailwind v4.3.5 utilities and `node_modules/tailwindcss/preflight.css`. If Tailwind is upgraded, re-check this section.
 
@@ -55,7 +55,7 @@ Role-based aliases. **Components and agents reference only these tokens.** Tailw
 | Token | Key | Value | Utility | Use |
 | --- | --- | --- | --- | --- |
 | `border-width.thin` | `1` | 1px | `border-thin`, `border-x-thin`, `border-s-thin`, `border-b-thin`, `divide-y-thin` | Every standard border: input, checkbox and radio outlines, card and popover edges, dividers, table rules, banners. |
-| `border-width.thick` | `2` | 2px | `border-thick`, `border-b-thick`, `border-s-thick` | Emphasis that is present in every state: the active tab indicator, a selected segment, a quote or callout rule. |
+| `border-width.thick` | `2` | 2px | `border-thick`, `border-b-thick`, `border-s-thick` | Emphasis that is part of the component design: the active tab indicator, a selected segment, a callout rule. Reserve the width in every state (rule 4). |
 
 ### Focus ring
 
@@ -80,20 +80,18 @@ Use it as `focus-visible:focus-ring`.
 ## 5. Usage rules
 
 1. **Semantic tokens only.** Never use a primitive key (`border-2`, `outline-4`), bare `border`, `outline` or `ring`, an arbitrary value (`border-[3px]`) or a raw px value in a component.
-2. **Always pair width and color.** A width class draws in `currentcolor` until a color is set. Every border takes a `color.border.*` or `feedback.*.border` token (`color-tokens.md`, rules 5 and 6). `border.default` is for dividers and decoration. Control outlines use `border.strong`, which meets 3:1.
-3. **Pick width by role.** `border-width.thin` is the default. `border-width.thick` is only for emphasis that is part of the component design in every state. If a component fits neither, propose a token.
-4. **Change color between states, not width.** A width change moves the layout by the difference. A selected card keeps `border-thin` and switches to `border.brand`, together with its `surface.interactive.selected` fill and a check or other non-color cue (`color-tokens.md`, rule 4).
+2. **Always pair width and color.** A width class draws in `currentcolor` until a color is set. Every component border takes a `color.border.*` or `feedback.*.border` token (`color-tokens.md`, rules 5 and 6). `border.default` is for dividers and decoration. Control outlines use `border.strong`, which meets 3:1.
+3. **Pick width by role.** `border-width.thin` is the default. `border-width.thick` is only for emphasis that is part of the component design. If a component fits neither, propose a token.
+4. **Reserve width in every state.** A width change moves the layout by the difference. Where a state adds a border, the other states keep the same width in `border-transparent` (an inactive tab has `border-b-thick border-transparent`). Where a state only needs a different look, change the color: a selected card keeps `border-thin` and switches to `border.brand`, together with its `surface.interactive.selected` fill and a check or other non-color cue (`color-tokens.md`, rule 4).
 5. **Focus.** Every focusable component uses `focus-visible:focus-ring`. Use `:focus-visible`, never `:focus`, so the ring shows for keyboard users and not on pointer clicks. The ring is an outline with `focus.ring.offset`, so the gap is transparent and needs no knowledge of the surface color.
-6. **Never remove focus without a replacement.** `outline-none` and `outline-hidden` may only be used together with `focus-ring` on the same element and state. The outline also survives forced-colors mode, where box-shadow rings do not.
-7. **No ring utilities.** Do not use `ring-*`, `inset-ring-*` or `ring-offset-*` for focus or edges. Ring offset needs a color that matches the surface behind it, which changes with mode and surface. Use `border-*` for edges and `focus-ring` for focus.
-8. **Style.** Solid is the default and needs no class. `border-dashed` is allowed only for drag-and-drop zones and empty-state placeholders. Do not use `dotted`, `double` or `hidden` on components. `border-0` and `border-none` are resets (removing a border where parts join), not design choices.
-9. **Logical sides.** Use `border-s-*` and `border-e-*` instead of `border-l-*` and `border-r-*` so layouts follow text direction. `border-t-*`, `border-b-*`, `border-x-*` and `border-y-*` are direction-neutral.
-10. **Dividers.** Use `border-b-thin` on each item, or `divide-y-thin` on the parent, with `border.default`. Chart gridlines are 1px (the value of `border-width.thin`) but use `dataviz.gridline`, not `border.default` (`color-tokens.md`, rule 19).
-11. **Box model.** Tailwind sets `box-sizing: border-box`, so a border sits inside the component's height. A `size.control.md` field with a `thin` border has a content box 2px smaller. Do not add height to compensate.
-12. **Corners.** A border follows the element's radius. Use a `radius.*` token with it and follow the nested-radius rules in `radius-tokens.md` (rules 4 and 5). A border does not clip content (`radius-tokens.md`, rule 7).
-13. **Tailwind.** Add each width as `--border-width-<role>` (for example `--border-width-thin: 1px`). Do not redefine or clear the width scale. `--border-width-*` feeds `border-*`, the side and axis variants, and `divide-x-*` and `divide-y-*`. It does not feed `outline-*` or `ring-*`, so there are no cross-category side effects. Numeric utilities (`border-2`) and any other integer still compile, so rule 1 is enforced by convention and review, not by the build. A semantic name must not equal a bare integer key.
-14. **Library components.** shadcn/ui and similar libraries emit `border`, `border-input`, `ring-[3px]`, `ring-ring/50`, `outline-ring/50` and `ring-offset-*`. Replace these with the tokens above on adoption. See `token-conventions.md`, section 7.
-15. **Do not invent tokens.** See `token-conventions.md`, section 2.
+6. **No rings, and never remove focus without a replacement.** Do not use `ring-*`, `inset-ring-*` or `ring-offset-*` for focus or edges: ring offset needs a color that matches the surface behind it, which changes with mode and surface. Use `border-*` for edges and `focus-ring` for focus. `outline-none` and `outline-hidden` may only be used together with `focus-ring` on the same element and state. The outline also survives forced-colors mode, where box-shadow rings do not.
+7. **Style.** Solid is the default and needs no class. `border-dashed` is allowed only for drag-and-drop zones and empty-state placeholders. Do not use `dotted`, `double` or `hidden` on components. `border-0` and `border-none` are resets (removing a border where parts join), not design choices.
+8. **Dividers.** Use `border-b-thin` on each item, or `divide-y-thin` on the parent, with `border.default`. Chart gridlines are 1px (the value of `border-width.thin`) but use `dataviz.gridline`, not `border.default` (`color-tokens.md`, rule 19).
+9. **Box model.** Tailwind sets `box-sizing: border-box`, so a border sits inside the component's height. A `size.control.md` field with a `thin` border has a content box 2px smaller. Do not add height to compensate.
+10. **Sides and corners.** Use the logical sides `border-s-*` and `border-e-*` instead of `border-l-*` and `border-r-*` so layouts follow text direction. `border-t-*`, `border-b-*`, `border-x-*` and `border-y-*` are direction-neutral. A border follows the element's radius: use a `radius.*` token with it and follow the nested-radius rules in `radius-tokens.md` (rules 4 and 5). A border does not clip content (`radius-tokens.md`, rule 7).
+11. **Tailwind.** Add each width as `--border-width-<role>` (for example `--border-width-thin: 1px`). Do not redefine or clear the width scale. `--border-width-*` feeds `border-*`, the side and axis variants, and `divide-x-*` and `divide-y-*`. It does not feed `outline-*` or `ring-*`, so there are no cross-category side effects. Numeric utilities (`border-2`) and any other integer still compile, so rule 1 is enforced by convention and review, not by the build. A semantic name must not equal a bare integer key.
+12. **Library components.** shadcn/ui and similar libraries emit `border`, `border-input`, `ring-[3px]`, `ring-ring/50`, `outline-ring/50` and `ring-offset-*`. Replace these with the tokens above on adoption. See `token-conventions.md`, section 7.
+13. **Do not invent tokens.** See `token-conventions.md`, section 2.
 
 ## 6. Modes and density
 
@@ -119,7 +117,7 @@ Checked 2026-12-11 against the installed Tailwind v4.3.5.
 - **Unused steps.** Widths `4` and `8` have no semantic token. Add a role when a component needs one.
 - **Focus ring is clipped by `overflow-hidden`.** A ring with a 2px offset is cut off inside a scroll or clip container (menu lists, tables, carousels). An inset variant would draw on the component fill, so its contrast would have to be measured against that fill and is not decided.
 - **Focus ring contrast is not re-measured.** `color-tokens.md` section 7 verifies `border.focus` against `surface.default`, `surface.subtle` and `surface.muted`. It does not cover `surface.raised` or `surface.brand-subtle`.
-- **Dark edges are faint.** `border.default` is `green.900` in dark mode. It is 1.4:1 on `gray.800` (`surface.raised`) and 1.3:1 on `gray.950`. It is decorative, but it is the only separator between a dark popover and a dark card (see `elevation-tokens.md`).
-- **Style is not tokenized.** Dashed borders are allowed by rule 8 only, with no token and no component list.
+- **Dark edges are faint.** `border.default` is a decorative edge but the main separator on dark raised surfaces. See `elevation-tokens.md`, section 8.
+- **Style is not tokenized.** Dashed borders are allowed by rule 7 only, with no token and no component list.
 - **No lint enforcement.** Nothing yet blocks `border`, `border-2`, `ring-*` or arbitrary values in components.
 - **No Figma variables.** A `Border Primitives` collection (the widths `0, 1, 2, 4, 8` and the offsets) and a `Border Semantic` collection need to be created from sections 3 and 4.
