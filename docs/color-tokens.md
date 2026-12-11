@@ -71,7 +71,7 @@ Role-based aliases. **Components and agents reference only these tokens.** Each 
 | Token | Light | Dark | Use | Contrast (light / dark) |
 | --- | --- | --- | --- | --- |
 | `surface.default` | `gray.50` (#f7f7f7) | `gray.950` (#1b1b1b) | Page and app background. | n/a |
-| `surface.raised` | `white` (#ffffff) | `gray.800` (#454545) | Cards, popovers and panels that sit above the page. Pair with a `border.default` edge in light mode. | text.primary 17.2 / 8.3; text.secondary 6.6 / 5.7; border.strong 4.7 / 4.2 |
+| `surface.raised` | `white` (#ffffff) | `gray.800` (#454545) | Cards, popovers and panels that sit above the page. Pair with a `border.default` edge in both modes, and with the shadow in `elevation-tokens.md`. | text.primary 17.2 / 8.3; text.secondary 6.6 / 5.7; border.strong 4.7 / 4.2 |
 | `surface.subtle` | `gray.100` (#eeeeee) | `gray.900` (#303030) | Quiet panels, cards and table stripes on the default surface. | n/a |
 | `surface.muted` | `gray.200` (#dedede) | `gray.800` (#454545) | Pressed or selected neutral areas, chips, dividers with fill. | n/a |
 | `surface.input` | `white` (#ffffff) | `gray.950` (#1b1b1b) | Fill of text inputs, textareas and selects. Use on any surface, including `surface.muted` and `surface.raised`. Always draw a `border.strong` outline; the fill alone does not separate the field from its container. | text.primary 17.2 / 14.8; text.secondary 6.6 / 10.2; text.placeholder 6.6 / 7.5; border.strong 4.7 / 7.5 |
@@ -197,7 +197,7 @@ Chart colors. Every token is ≥3:1 on both `surface.default` and `surface.subtl
 3. **Contrast targets.** Text needs 4.5:1. Icons and control borders need 3:1. Disabled content is exempt, but must not carry readable information.
 4. **Never rely on color alone.** Pair status colors with an icon and a text label. Links need an underline or other non-color cue.
 5. **Borders.** `border.default` is for dividers and decoration only. Use `border.strong` for input, checkbox and other control outlines. Text inputs use `surface.input` as their fill, with a `border.strong` outline, on any surface.
-6. **Focus.** Use `border.focus` for the keyboard focus ring, drawn with a 2px gap between ring and component so it is measured against the surface.
+6. **Focus.** Use `border.focus` for the keyboard focus ring, drawn with a 2px gap between ring and component so it is measured against the surface. Width, offset and the `focus-ring` utility are in `border-tokens.md`.
 7. **Primary vs secondary actions.** Action colors use only tints and shades of Green. Primary (`action.primary.*`) is the main action on a screen. Secondary (`action.secondary.*`) is for supporting actions and is visually lighter than primary. Do not use Yellow, Purple or any feedback color (success, warning, error, info) for buttons.
 8. **Modes.** Use the same token name in light and dark. Never hard-code a mode-specific value or branch on mode in a component.
 9. **Scrim.** `surface.scrim` is `gray.950` (`#1b1b1b`) with alpha (50% light, 70% dark). It is a literal value rather than an alias due to DTCG alias constraints. Its description names the source. If `gray.950` changes, update the scrim to match.
@@ -263,7 +263,7 @@ Checked 2026-11-21 with the WCAG 2.x relative-luminance formula against the valu
 
 ## Colors & Mappings
 - **Light surfaces are close together.** With `surface.default` at Gray 50, `surface.subtle` (Gray 100) is only 1.08:1 against the page and `surface.raised` (white) is 1.07:1. Cards and panels need a `border.default` edge to separate reliably.
-- **`surface.raised` and `surface.muted` are identical in dark mode** (Gray 800). A raised card can't be told apart from a muted area, such as a selected chip. Decide whether that's acceptable, or add a separate dark raised step (for example an elevation overlay).
+- **`surface.raised` and `surface.muted` are identical in dark mode** (Gray 800). A raised card can't be told apart from a muted area, such as a selected chip. Decide whether that's acceptable, or add a separate dark raised step. See `elevation-tokens.md`, sections 6 and 8.
 - **Purple has no semantic tokens yet** and no ramp panel in the Figma Colors frame.
 - **Open ramp tuning:** Yellow dark steps turn brown (optional slight hue shift toward orange); tint chroma on 50 and 100 (optional reduction).
 - **Light hover overlay fails on `surface.muted`.** The composite (`#cecece`) gives `text.secondary` 4.2:1 and `icon.subtle` 2.97:1 (see the section 7 hover table). It passes on `surface.default`, `surface.subtle` and `surface.raised`.

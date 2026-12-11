@@ -1,6 +1,6 @@
 # Radius tokens: context and usage rules
 
-Goal: This document describes the radius tokens (corner rounding) and the rules for using them. It is written for both people and AI agents. **Read `token-conventions.md` first.** Radius sits beside the other referenced categories: space between and inside elements is in `spacing-tokens.md`, component dimensions are in `sizing-tokens.md`, and breakpoints and page widths are in `layout-tokens.md`. Border width and style are not covered here (`border-tokens.md`, planned).
+Goal: This document describes the radius tokens (corner rounding) and the rules for using them. It is written for both people and AI agents. **Read `token-conventions.md` first.** Radius sits beside the other referenced categories: space between and inside elements is in `spacing-tokens.md`, component dimensions are in `sizing-tokens.md`, and breakpoints and page widths are in `layout-tokens.md`. Border width, style and the focus ring are in `border-tokens.md`. Shadows are in `elevation-tokens.md`.
 
 Status (2026-12-03): **target state.** Tailwind CSS v4.3.5 is installed and its default theme is the primitive tier. The semantic tokens in section 4 are **proposed** and have not been generated yet: no radius token files exist. Where code or Figma disagree with this document, this document is the target.
 

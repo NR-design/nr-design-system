@@ -1,6 +1,6 @@
 # Sizing tokens: context and usage rules
 
-Goal: This document describes the sizing tokens (component dimensions and interactive target sizes) and the rules for using them. It is written for both people and AI agents. **Read `token-conventions.md` first.** Space between and inside elements is in `spacing-tokens.md`. Breakpoints and page widths are in `layout-tokens.md`. Corner radius does not scale with control height (see `radius-tokens.md`).
+Goal: This document describes the sizing tokens (component dimensions and interactive target sizes) and the rules for using them. It is written for both people and AI agents. **Read `token-conventions.md` first.** Space between and inside elements is in `spacing-tokens.md`. Breakpoints and page widths are in `layout-tokens.md`. Corner radius does not scale with control height (see `radius-tokens.md`). Borders sit inside control heights (rule 9; `border-tokens.md`).
 
 Status (2026-11-24): **target state.** Tailwind CSS v4.3.5 is installed. Sizing primitives are the same as spacing primitives: Tailwind's default scale. The semantic tokens in section 4 are **proposed** and have not been generated yet: no sizing token files exist. Where code or Figma disagree with this document, this document is the target.
 
@@ -70,7 +70,8 @@ Role-based aliases. **Components and agents reference only these tokens for cont
 8. **Tailwind.** Do not redefine `--spacing` or the default scale. Add each semantic token to the theme as `--spacing-<group>-<size>` (for example `--spacing-control-md: calc(var(--spacing) * 10)`). See `token-conventions.md`, section 7. Two consequences:
    - The `--spacing-*` namespace feeds every sizing and spacing utility, so `p-control-md` and `gap-icon-sm` also compile. Use each token only for its stated purpose.
    - Numeric utilities (`h-10`) still compile, so rule 1 is enforced by convention and review, not by the build.
-9. **Do not invent tokens.** See `token-conventions.md`, section 2.
+9. **Borders are inside the height.** Tailwind sets `box-sizing: border-box`, so a `border-thin` on a `size.control.*` element is part of its height and does not add to it. Do not add height or padding to compensate (`border-tokens.md`, rule 9).
+10. **Do not invent tokens.** See `token-conventions.md`, section 2.
 
 ## 6. Modes and density
 

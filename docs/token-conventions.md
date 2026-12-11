@@ -2,7 +2,7 @@
 
 Goal: This document holds the rules every token doc shares: tiers, primitive sources, format, naming, modes, Tailwind integration and the doc template. It is written for both people and AI agents. Read it before any `*-tokens.md`. Category docs repeat only the rules they rely on and add what is specific to their category. Where a category doc and this document disagree, fix the category doc.
 
-Status (2026-12-01): **written.** Conventions only; no token values live here.
+Status (2026-12-11): **written.** Conventions only; no token values live here.
 
 ## 1. Token docs
 
@@ -16,8 +16,8 @@ Status values: **written** = values are decided and the doc is the target (token
 | Sizing | `sizing-tokens.md` | proposed | Tailwind |
 | Spacing | `spacing-tokens.md` | proposed | Tailwind |
 | Radius | `radius-tokens.md` | proposed | Tailwind |
-| Border | `border-tokens.md` | planned | Tailwind |
-| Elevation | `elevation-tokens.md` | planned | Tailwind |
+| Border | `border-tokens.md` | proposed | Tailwind |
+| Elevation | `elevation-tokens.md` | proposed | Tailwind |
 | Motion | `motion-tokens.md` | planned | Tailwind |
 | Opacity | `opacity-tokens.md` | planned | Tailwind |
 
@@ -58,7 +58,7 @@ Update this table when a doc is added or its status changes.
 - **`$description`:** required on every semantic token. State its purpose and where it is used. For color, also state the required pairing. Optional on primitives.
 - **`$extensions`:** Figma metadata sits under the `com.figma` key, in the shape Figma's own export uses (`variableId`, `scopes`). They are added once the Figma variables exist. Tools that don't recognize the key ignore it.
 - **Figma variable names are not stored.** They are derived: the path below the root group, with `/` as separator (`color.surface.default` is `surface/default`). Color primitive family names are title-cased in Figma (`Green/600`, `Gray/Base`), as already used in the library.
-- **Figma collections:** one per category and tier, named `<Category> Primitives` and `<Category> Semantic` (for example `Color Semantic`). Modes are set only on a semantic collection whose category has modes.
+- **Figma collections:** one per category and tier, named `<Category> Primitives` and `<Category> Semantic` (for example `Color Semantic`). Modes are set only on a semantic collection whose category has modes. **Shadows are the exception:** Figma variables cannot hold them, so elevation is a set of Effect styles named by path (`elevation/raised`), not a variable collection.
 
 ## 5. Naming
 
@@ -67,7 +67,7 @@ Update this table when a doc is added or its status changes.
 - **No tier or mode in paths.** Tier is carried by the folder, mode by the file name (section 6).
 - **Lowercase segments.** Multi-word names use a hyphen (`brand-subtle`).
 - **The hyphen rule.** DTCG names cannot contain `.`. A Tailwind key with a dot uses a hyphen in the path: `spacing.0-5` is Tailwind `0.5`. `spacing.px` stays `px`.
-- **Path to CSS variable.** The CSS variable is the Tailwind theme namespace plus the rest of the path, joined with `-`. The root group sets the namespace as the table shows; it is not derived. Avoid paths that flatten to the same variable (`a.b-c` and `a-b.c`).
+- **Path to CSS variable.** The CSS variable is the Tailwind theme namespace plus the rest of the path, joined with `-`. The root group sets the namespace as the table shows; it is not derived. Avoid paths that flatten to the same variable (`a.b-c` and `a-b.c`). Because the root group sets the namespace, one category can have several root groups (border has `border-width` and `focus`), and a root group may map to a variable namespace outside Tailwind's own (border widths use `--border-thickness-*`).
 
 | Tier | Token path | CSS variable | Utility example | Theme namespace |
 | --- | --- | --- | --- | --- |
@@ -85,9 +85,11 @@ Update this table when a doc is added or its status changes.
 | Primitive | `font-weight.medium` | `--font-weight-medium` | `font-medium` (not for components) | `--font-weight-*` |
 | Primitive | `tracking.normal` | `--tracking-normal` | `tracking-normal` (not for components) | `--tracking-*` |
 | Semantic | `radius.control` | `--radius-control` | `rounded-control` | `--radius-*` |
-| Semantic (unconfirmed) | `elevation.raised` | `--shadow-raised` | `shadow-raised` | `--shadow-*` |
+| Semantic (proposed) | `elevation.raised` | `--shadow-raised` | `shadow-raised` | `--shadow-*` |
 | Semantic (unconfirmed) | `motion.easing.standard` | `--ease-standard` | `ease-standard` | `--ease-*` |
-| Semantic (unconfirmed) | border, opacity | none expected | numeric utilities only (`border-2`, `opacity-50`) | none |
+| Semantic (proposed) | `border-width.thin` | `--border-thickness-thin` (outside Tailwind's namespaces) | `border-thin`, from `@utility border-*` rules | none |
+| Semantic (proposed) | `focus.ring` (role, `width` and `offset`) | `--focus-ring-width`, `--focus-ring-offset` | `focus-ring`, one `@utility` rule | none |
+| Semantic (unconfirmed) | opacity | none expected | numeric utilities only (`opacity-50`) | none |
 
 Rows marked unconfirmed are provisional: the paths are examples and the Tailwind namespaces have not been checked. Each planned category's doc confirms or corrects its row when it is written.
 
@@ -107,6 +109,7 @@ Rows marked unconfirmed are provisional: the paths are examples and the Tailwind
 - **Reset only what you author.** For authored primitives, clear the default namespace first so off-brand values are unavailable (v4: `--color-*: initial;` before the custom definitions; keep `white`, `black`, `transparent`, `current`; fonts: `--font-*: initial;` before the two families). Referenced namespaces are not reset (section 3).
 - **Namespace side effects.** A namespace feeds every utility that reads it. `--spacing-*` also feeds `w-*`, `h-*`, `size-*`, `m-*`, `gap-*` and `inset-*`, so `w-inset-md` compiles. `--container-*` also feeds `w-*` and container query variants. Use each token only for its stated purpose.
 - **Defaults still compile.** Numeric utilities (`p-4`, `h-10`) and default container widths (`max-w-7xl`) still work in referenced namespaces. The semantic-only rule is enforced by convention and review, not by the build, until a lint exists.
+- **No documented namespace.** Where Tailwind has no documented theme namespace for a category (border width, the focus ring), semantic tokens are `@utility` rules that read variables outside Tailwind's namespaces. Do not rely on undocumented namespaces such as `--border-width-*`, which Tailwind 4.3.5 reads but does not document.
 - Pre-styled UI libraries must be checked against these rules before adoption.
 
 ## 8. Doc template
