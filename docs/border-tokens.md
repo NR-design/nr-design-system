@@ -18,11 +18,11 @@ There is one semantic file. Border has no light and dark modes (section 6).
 Read `token-conventions.md` first. It defines the format, naming and Tailwind integration. In short: DTCG 2025.10, dimensions are `{ "value": 2, "unit": "px" }`, `$type: dimension` is inherited from the top-level group, every semantic token has a `$description`, and the path is the identifier with no tier or mode in it. Specific to border:
 
 - **Root groups:** two, `border-width` and `focus`. The root group sets the Tailwind namespace (`token-conventions.md`, section 5), so widths and the focus ring cannot share one root.
-- **Naming:** path examples `border-width.thin` and `focus.offset`. Reference form `{border-width.thin}`.
+- **Naming:** path examples `border-width.thin` and `focus.ring.offset`. Reference form `{border-width.thin}`. `focus.ring` is a role, a group of two property tokens (`width`, `offset`), the same choice as the typography roles (`typography-tokens.md`, section 2). Its color is not a property: the utility reads `color.border.focus`, because color is mode-specific and border has no modes.
 - **Primitive paths:** semantic tokens alias a Tailwind key as `{border-width.1}`, `{outline-width.2}` or `{outline-offset.2}`. The keys are Tailwind's own numbers, none contains a dot, so the hyphen rule does not apply. The primitive paths are names for the values in section 3. No primitive file exists.
 - **CSS output:**
   - `border-width.thin` becomes `--border-width-thin: 1px` and the utility `border-thin`.
-  - `focus.width` and `focus.offset` become `--focus-width` and `--focus-offset`. These sit in no Tailwind namespace and make no utility of their own. One `@utility focus-ring` rule reads them, the same pattern as the typography roles (`typography-tokens.md`).
+  - `focus.ring.width` and `focus.ring.offset` become `--focus-ring-width` and `--focus-ring-offset`. These sit in no Tailwind namespace and make no utility of their own. The role is one `@utility focus-ring` rule (`focus.ring` with the dot as a hyphen) that reads them, the same pattern as the typography `type-<role>` utilities.
 
 ## 3. Primitive tier
 
@@ -61,36 +61,21 @@ Role-based aliases. **Components and agents reference only these tokens.** Tailw
 
 | Token | Key | Value | Utility | Use |
 | --- | --- | --- | --- | --- |
-| `focus.width` | `outline-width.2` | 2px | via `focus-ring` | Thickness of the keyboard focus ring. |
-| `focus.offset` | `outline-offset.2` | 2px | via `focus-ring` | Transparent gap between the component and the ring. Required by `color.border.focus`, so the ring is measured against the surface, not the component fill. |
+| `focus.ring.width` | `outline-width.2` | 2px | via `focus-ring` | Thickness of the keyboard focus ring. |
+| `focus.ring.offset` | `outline-offset.2` | 2px | via `focus-ring` | Transparent gap between the component and the ring. Required by `color.border.focus`, so the ring is measured against the surface, not the component fill. |
 
-The ring is one composite utility. Color comes from `color.border.focus`:
+The `focus.ring` role is applied by one utility, `focus-ring`. Color comes from `color.border.focus`:
 
 ```css
 @utility focus-ring {
   outline-style: solid;
-  outline-width: var(--focus-width);
+  outline-width: var(--focus-ring-width);
   outline-color: var(--color-border-focus);
-  outline-offset: var(--focus-offset);
+  outline-offset: var(--focus-ring-offset);
 }
 ```
 
 Use it as `focus-visible:focus-ring`.
-
-### Common combinations
-
-Width and color are separate utilities and always go together (rule 2). Color utilities follow `color-tokens.md`: `color.border.strong` is `border-border-strong`.
-
-| Element | Classes |
-| --- | --- |
-| Input, textarea, select, checkbox, radio outline | `border-thin border-border-strong` |
-| Card, panel, popover, menu, dialog edge | `border-thin border-border-default` |
-| Divider, table row rule | `border-b-thin border-border-default` or `divide-y-thin divide-border-default` |
-| Disabled control | `border-thin border-border-disabled` |
-| Selected or brand-emphasized edge | `border-thin border-border-brand` |
-| Feedback banner | `border-thin border-feedback-<status>-border` |
-| Active tab indicator | `border-b-thick border-border-brand` |
-| Keyboard focus | `focus-visible:focus-ring` |
 
 ## 5. Usage rules
 
@@ -98,7 +83,7 @@ Width and color are separate utilities and always go together (rule 2). Color ut
 2. **Always pair width and color.** A width class draws in `currentcolor` until a color is set. Every border takes a `color.border.*` or `feedback.*.border` token (`color-tokens.md`, rules 5 and 6). `border.default` is for dividers and decoration. Control outlines use `border.strong`, which meets 3:1.
 3. **Pick width by role.** `border-width.thin` is the default. `border-width.thick` is only for emphasis that is part of the component design in every state. If a component fits neither, propose a token.
 4. **Change color between states, not width.** A width change moves the layout by the difference. A selected card keeps `border-thin` and switches to `border.brand`, together with its `surface.interactive.selected` fill and a check or other non-color cue (`color-tokens.md`, rule 4).
-5. **Focus.** Every focusable component uses `focus-visible:focus-ring`. Use `:focus-visible`, never `:focus`, so the ring shows for keyboard users and not on pointer clicks. The ring is an outline with `focus.offset`, so the gap is transparent and needs no knowledge of the surface color.
+5. **Focus.** Every focusable component uses `focus-visible:focus-ring`. Use `:focus-visible`, never `:focus`, so the ring shows for keyboard users and not on pointer clicks. The ring is an outline with `focus.ring.offset`, so the gap is transparent and needs no knowledge of the surface color.
 6. **Never remove focus without a replacement.** `outline-none` and `outline-hidden` may only be used together with `focus-ring` on the same element and state. The outline also survives forced-colors mode, where box-shadow rings do not.
 7. **No ring utilities.** Do not use `ring-*`, `inset-ring-*` or `ring-offset-*` for focus or edges. Ring offset needs a color that matches the surface behind it, which changes with mode and surface. Use `border-*` for edges and `focus-ring` for focus.
 8. **Style.** Solid is the default and needs no class. `border-dashed` is allowed only for drag-and-drop zones and empty-state placeholders. Do not use `dotted`, `double` or `hidden` on components. `border-0` and `border-none` are resets (removing a border where parts join), not design choices.
@@ -123,7 +108,7 @@ Checked 2026-12-11 against the installed Tailwind v4.3.5.
 - **Style keywords:** `border-solid`, `-dashed`, `-dotted`, `-double`, `-hidden`, `-none` and `outline-solid`, `-dashed`, `-dotted`, `-double`, `-none`, `-hidden` all compiled. `outline-hidden` adds the forced-colors fallback.
 - **Defaults:** preflight sets `border: 0 solid` on every element and defines no border color, so the color is `currentcolor`.
 - **Semantic variables:** theme variables `--border-width-thin: 1px` and `--border-width-thick: 2px` produced `border-thin`, `border-thick`, `border-x-thin`, `border-s-thin`, `border-b-thick`, `divide-y-thin` and `divide-x-thick`. Each resolves through `var(--border-width-<role>)`. A color utility (`border-border-default`) compiled beside them without conflict.
-- **Focus ring:** `@utility focus-ring` reading `--focus-width`, `--focus-offset` and `--color-border-focus` compiled under the `focus-visible:` variant to the four outline declarations in section 4.
+- **Focus ring:** `@utility focus-ring` reading `--focus-ring-width`, `--focus-ring-offset` and `--color-border-focus` compiled under the `focus-visible:` variant to the four outline declarations in section 4.
 - **Not verified:** the semantic token JSON, the generated CSS, the real `color.border.*` theme variables (the color theme is not generated yet, so a stand-in value was used), the focus ring in a browser, in forced-colors mode and inside `overflow-hidden` containers, and any component use. None of these exist yet.
 
 ## 8. Known gaps
