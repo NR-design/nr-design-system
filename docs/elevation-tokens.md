@@ -9,7 +9,7 @@ Status (2026-12-11): **target state.** Tailwind CSS v4.3.5 is installed and its 
 | File | Tier | Contents |
 | --- | --- | --- |
 | Tailwind default theme (`tailwindcss/theme.css`) | Primitive | The box-shadow scale (`--shadow-2xs` to `--shadow-2xl`), the inset shadow scale (`--inset-shadow-2xs` to `--inset-shadow-sm`) and the drop shadow scale (`--drop-shadow-xs` to `--drop-shadow-2xl`). **Referenced, not recreated.** |
-| `tokens/semantic/elevation.json` | Semantic | 4 role-based tokens (section 4). All are aliases to box-shadow scale steps |
+| `tokens/semantic/elevation.json` | Semantic | 5 role-based tokens (section 4). All are aliases to box-shadow scale steps |
 
 There is one semantic file. Elevation has no light and dark modes (section 6).
 
@@ -72,6 +72,7 @@ Role-based aliases. **Components and agents reference only these tokens.** Tailw
 | --- | --- | --- | --- | --- |
 | `elevation.control` | `xs` | `shadow-control` | The control's own fill | Small parts that sit on a control track: switch and slider thumbs, the selected segment of a segmented control. |
 | `elevation.raised` | `sm` | `shadow-raised` | `surface.raised`, `border-thin border-border-default` | Cards, panels and alerts that sit above the page. |
+| `elevation.raised-hover` | `md` | `shadow-raised-hover` | `surface.interactive.hover` fill, same edge as `raised` | Hover state of interactive cards and tiles only, applied as `hover:shadow-raised-hover` on an element that has `shadow-raised`. |
 | `elevation.overlay` | `md` | `shadow-overlay` | `surface.raised`, `border-thin border-border-default` | Floating layers: popovers, dropdown and select menus, hover cards, toasts. |
 | `elevation.modal` | `xl` | `shadow-modal` | `surface.raised`, `border-thin border-border-default`, `surface.scrim` behind | Dialogs, sheets, drawers and the command palette. |
 
@@ -84,7 +85,7 @@ Flat is the default and has no token. Buttons are separated by fill, not by shad
 3. **Always pair with an edge and the right surface.** `raised`, `overlay` and `modal` use `surface.raised` and a `border-thin border-border-default` edge, in both modes and without branching on mode (`color-tokens.md`, rule 8). `color-tokens.md` states the edge for light mode only. Components cannot branch on mode, so this document requires it in both, and that line should be updated to match. Shadow alone does not separate a surface from the page (section 7).
 4. **Shadow is decoration.** Never rely on it to identify a control or a boundary. Inputs and other controls use `border.strong` (`color-tokens.md`, rule 5).
 5. **Flat is the default.** `shadow-none` is only a reset, for example to remove the shadow of a flat card variant or a disabled raised element. It is not a design choice and has no token.
-6. **State does not change elevation (proposed).** No other doc requires this, and it can be dropped. Hover, press and selection use fill tokens (`surface.interactive.*`), not a larger shadow. Elevation changes only when an element changes role, such as a card that becomes a dragged overlay.
+6. **Hover lift is for interactive cards and tiles only.** A clickable card or tile uses `shadow-raised` and `hover:shadow-raised-hover`. Nothing else lifts on hover: other states use fill tokens (`surface.interactive.*`). The lift is paired with the `surface.interactive.hover` fill and never replaces it, because hover does not exist on touch and Tailwind applies `hover:` only where the device supports it. Press and keyboard focus do not change elevation (focus uses `focus-ring`). `raised-hover` is a state of `raised`, so a card keeps its role. Do not use `elevation.overlay` for it.
 7. **One role, one level.** A floating layer keeps its own token wherever it opens. A select menu inside a dialog is `elevation.overlay`, not `modal`. Stacking order is set by `z-index`, which is not covered here (section 8).
 8. **No colored shadows.** Do not use `shadow-<color>` utilities. They have no effect on semantic tokens, because the token value is read through `var()` and Tailwind only recolors a literal value. Tokens are black with alpha.
 9. **Clipping and shape.** A box-shadow is clipped by `overflow-hidden` on an ancestor: put the shadow on the outer element and `overflow-hidden` on an inner one (`radius-tokens.md`, rule 7). A box-shadow follows the element's `radius.*` token but cannot follow a popover arrow. No token exists for the filter-based `drop-shadow-*` (section 8), so do not use it directly.
@@ -107,7 +108,7 @@ Flat is the default and has no token. Buttons are separated by fill, not by shad
 Checked 2026-12-11 against the installed Tailwind v4.3.5.
 
 - **Primitive values:** the box, inset and drop shadow values in section 3 match `node_modules/tailwindcss/theme.css` line for line. `shadow-none` compiled to `0 0 #0000`. The deprecated `--shadow` and `--shadow-inner` appear only in the theme's `Deprecated` block.
-- **Semantic variables:** theme variables `--shadow-control: var(--shadow-xs)`, `--shadow-raised: var(--shadow-sm)`, `--shadow-overlay: var(--shadow-md)` and `--shadow-modal: var(--shadow-xl)` produced `shadow-control`, `shadow-raised`, `shadow-overlay` and `shadow-modal`. Each sets `--tw-shadow: var(--shadow-<key>)` and composes with the ring and inset layers in one `box-shadow`. `shadow-raised/20` and `shadow-black/20` compiled but only set `--tw-shadow-color` and `--tw-shadow-alpha`, which the token value never reads (rule 8).
+- **Semantic variables:** theme variables `--shadow-control: var(--shadow-xs)`, `--shadow-raised: var(--shadow-sm)`, `--shadow-overlay: var(--shadow-md)` and `--shadow-modal: var(--shadow-xl)` produced `shadow-control`, `shadow-raised`, `shadow-overlay` and `shadow-modal`, and `--shadow-raised-hover: var(--shadow-md)` produced `hover:shadow-raised-hover`, which compiles inside `@media (hover: hover)`. Each sets `--tw-shadow: var(--shadow-<key>)` and composes with the ring and inset layers in one `box-shadow`. `shadow-raised/20` and `shadow-black/20` compiled but only set `--tw-shadow-color` and `--tw-shadow-alpha`, which the token value never reads (rule 8).
 - **Shadow visibility (WCAG contrast formula).** The shadow is approximated as black at its two layers' combined alpha, which is an upper bound (the real blur is fainter at the edge). Contrast is the page color against the page color darkened by that shadow:
 
 | Step | Combined alpha | Light (`surface.default` `#f7f7f7`) | Dark (`surface.default` `#1b1b1b`) |
@@ -124,10 +125,11 @@ Checked 2026-12-11 against the installed Tailwind v4.3.5.
 ## 8. Known gaps
 
 - **No generated files.** `tokens/semantic/elevation.json` does not exist, and no `tokens/dist` output or `src/styles` theme mapping is generated. See `token-conventions.md`, section 9.
-- **Semantic values are proposed.** Names, keys and the count (4 tokens) have not been reviewed against real components. Expect adjustments once components use them.
+- **Semantic values are proposed.** Names, keys and the count (5 tokens) have not been reviewed against real components. Expect adjustments once components use them.
 - **Dark edges are faint.** Shadows barely show on dark surfaces (section 7). A dark popover on a dark card has the same fill (`surface.raised` and `surface.muted` are both `gray.800`, `color-tokens.md`, section 8), so only the `border.default` edge separates them: 1.4:1 on `gray.800` and 1.3:1 on `gray.950`. It is decorative, but it carries the separation. Decide whether to add a dark elevation file (section 6) or a separate dark raised surface step.
 - **No tokens for inset or drop shadows.** `inset-shadow-*` (wells, pressed fields) and `drop-shadow-*` (popover arrows, shapes that are not rectangles) have no role yet. Add one when a component needs it.
 - **Unused steps.** `2xs`, `lg` and `2xl` have no semantic token. A toast may need `lg` if `overlay` looks too weak. Add a role rather than using the primitive.
+- **Hover transition is undefined.** Lift needs an animated `box-shadow` change, but motion tokens are planned and do not exist. Until they do, no transition is specified.
 - **Toasts share `overlay`.** They also share `radius.overlay`. They sit above popovers in practice, and that is handled by `z-index`.
 - **No z-index tokens.** Stacking order is not a token category. See `token-conventions.md`.
 - **No component mapping.** Which role each component takes is stated only as examples in section 4.
