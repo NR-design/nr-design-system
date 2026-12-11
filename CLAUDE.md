@@ -42,12 +42,13 @@ entry (`@import "tailwindcss"`).
 
 `src/styles/` maps the generated CSS vars into the Tailwind theme.
 
-Spacing, sizing, layout, radius and typography primitives (scale, breakpoints,
-container widths, corner radii, font sizes, weights, tracking)
+Spacing, sizing, layout, radius, typography, border and elevation primitives (scale, breakpoints,
+container widths, corner radii, font sizes, weights, tracking, border and outline widths, shadows)
 reference Tailwind's default theme; only the two font families are authored. Don't recreate them; only semantic tokens
 are authored. Token docs live in `docs/` (`token-conventions.md`,
 `color-tokens.md`, `spacing-tokens.md`, `sizing-tokens.md`,
-`layout-tokens.md`, `radius-tokens.md`, `typography-tokens.md`). `token-conventions.md` holds the shared format, naming
+`layout-tokens.md`, `radius-tokens.md`, `border-tokens.md`, `elevation-tokens.md`,
+`typography-tokens.md`). `token-conventions.md` holds the shared format, naming
 and Tailwind rules and the doc template.
 
 ## Import rules
