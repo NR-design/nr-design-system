@@ -22,7 +22,7 @@ Read `token-conventions.md` first. It defines the format, naming and Tailwind in
 - **Primitive paths:** semantic tokens alias a Tailwind key as `{border-width.1}`, `{outline-width.2}` or `{outline-offset.2}`. The keys are Tailwind's own numbers, none contains a dot, so the hyphen rule does not apply. The primitive paths are names for the values in section 3. No primitive file exists.
 - **CSS output:**
   - `border-width.thin` becomes `--border-thin: 1px`. The utilities (`border-thin`, `border-b-thin`) are nine functional `@utility` rules, one per side, each named `border-<side>-*`, reading `--value(--border-*)` and setting only that side's width: `border-*` sets `border-width`, `x` and `y` set `border-inline-width` and `border-block-width`, `t`, `b`, `l` and `r` set the physical side, and `s` and `e` set `border-inline-start-width` and `border-inline-end-width`. For example, `@utility border-b-* { border-bottom-width: --value(--border-*); }`. Preflight supplies the solid style. The path keeps `width` (as in `focus.ring.width`), but the variable is `--border-<role>` and not `--border-width-<role>` on purpose: Tailwind 4.3.5 builds `border-*` utilities from `--border-width-*` although its docs do not list that namespace, and this system does not rely on that.
-  - `focus.ring.width` and `focus.ring.offset` become `--focus-ring-width` and `--focus-ring-offset`. These sit in no Tailwind namespace and make no utility of their own. The role is one `@utility focus-ring` rule (`focus.ring` with the dot as a hyphen) that reads them, the same pattern as the typography `type-<role>` utilities.
+  - `focus.ring.width` and `focus.ring.offset` become `--focus-ring-width` and `--focus-ring-offset`. These sit in no Tailwind namespace and make no utility of their own. The role is one `@utility focus-ring` rule (`focus.ring` with the dot as a hyphen) that reads them, the same pattern as the typography `type-<role>` utilities. It sets `outline-style: solid`, `outline-width: var(--focus-ring-width)`, `outline-color: var(--color-border-focus)` and `outline-offset: var(--focus-ring-offset)`.
 
 ## 3. Primitive tier
 
@@ -65,18 +65,7 @@ Role-based aliases. **Components and agents reference only these tokens.** Tailw
 | `focus.ring.width` | `outline-width.2` | 2px | via `focus-ring` | Width of the keyboard focus ring. |
 | `focus.ring.offset` | `outline-offset.2` | 2px | via `focus-ring` | Transparent gap between the component and the ring. Required by `color.border.focus`, so the ring is measured against the surface, not the component fill. |
 
-The `focus.ring` role is applied by one utility, `focus-ring`. Color comes from `color.border.focus`:
-
-```css
-@utility focus-ring {
-  outline-style: solid;
-  outline-width: var(--focus-ring-width);
-  outline-color: var(--color-border-focus);
-  outline-offset: var(--focus-ring-offset);
-}
-```
-
-Use it as `focus-visible:focus-ring`.
+The `focus.ring` role is applied by one utility, `focus-ring`, used as `focus-visible:focus-ring`. Its color comes from `color.border.focus`. The `@utility` rule is described in section 2.
 
 ## 5. Usage rules
 
