@@ -62,10 +62,8 @@ Role-based aliases. **Components and agents reference only these tokens.** Tailw
 
 | Token | Key | Value | Utility | Use |
 | --- | --- | --- | --- | --- |
-| `focus.ring.width` | `outline-width.2` | 2px | via `focus-ring` | Width of the keyboard focus ring. |
-| `focus.ring.offset` | `outline-offset.2` | 2px | via `focus-ring` | Transparent gap between the component and the ring. Required by `color.border.focus`, so the ring is measured against the surface, not the component fill. |
-
-The `focus.ring` role is applied by one utility, `focus-ring`, used as `focus-visible:focus-ring`. Its color comes from `color.border.focus`. The `@utility` rule is described in section 2.
+| `focus.ring.width` | `outline-width.2` | 2px | `focus-visible:focus-ring` (the one utility for the role, colored by `color.border.focus`) | Width of the keyboard focus ring. |
+| `focus.ring.offset` | `outline-offset.2` | 2px | `focus-visible:focus-ring` (the one utility for the role, colored by `color.border.focus`) | Transparent gap between the component and the ring. Required by `color.border.focus`, so the ring is measured against the surface, not the component fill. |
 
 ## 5. Usage rules
 
