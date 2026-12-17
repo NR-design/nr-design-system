@@ -21,7 +21,7 @@ Read `token-conventions.md` first. It defines the format, naming and Tailwind in
 - **Naming:** path examples `border-width.thin` and `focus.ring.offset`. Reference form `{border-width.thin}`. `focus.ring` is a role, a group of two property tokens (`width`, `offset`), the same choice as the typography roles (`typography-tokens.md`, section 2). Its color is not a property: the utility reads `color.border.focus`, because color is mode-specific and border has no modes.
 - **Primitive paths:** semantic tokens alias a Tailwind key as `{border-width.1}`, `{outline-width.2}` or `{outline-offset.2}`. The keys are Tailwind's own numbers, none contains a dot, so the hyphen rule does not apply. The primitive paths are names for the values in section 3. No primitive file exists.
 - **CSS output:**
-  - `border-width.thin` becomes `--border-thin: 1px`. The utilities (`border-thin`, `border-b-thin`) are `@utility` rules that read it (section 4). The path keeps `width` (as in `focus.ring.width`), but the variable is `--border-<role>` and not `--border-width-<role>` on purpose: Tailwind 4.3.5 builds `border-*` utilities from `--border-width-*` although its docs do not list that namespace, and this system does not rely on that.
+  - `border-width.thin` becomes `--border-thin: 1px`. The utilities (`border-thin`, `border-b-thin`) are nine functional `@utility` rules, one per side, each named `border-<side>-*`, reading `--value(--border-*)` and setting only that side's width: `border-*` sets `border-width`, `x` and `y` set `border-inline-width` and `border-block-width`, `t`, `b`, `l` and `r` set the physical side, and `s` and `e` set `border-inline-start-width` and `border-inline-end-width`. For example, `@utility border-b-* { border-bottom-width: --value(--border-*); }`. Preflight supplies the solid style. The path keeps `width` (as in `focus.ring.width`), but the variable is `--border-<role>` and not `--border-width-<role>` on purpose: Tailwind 4.3.5 builds `border-*` utilities from `--border-width-*` although its docs do not list that namespace, and this system does not rely on that.
   - `focus.ring.width` and `focus.ring.offset` become `--focus-ring-width` and `--focus-ring-offset`. These sit in no Tailwind namespace and make no utility of their own. The role is one `@utility focus-ring` rule (`focus.ring` with the dot as a hyphen) that reads them, the same pattern as the typography `type-<role>` utilities.
 
 ## 3. Primitive tier
@@ -58,22 +58,6 @@ Role-based aliases. **Components and agents reference only these tokens.** Tailw
 | `border-width.thin` | `1` | 1px | `border-thin`, `border-x-thin`, `border-y-thin`, `border-t-thin`, `border-b-thin`, `border-l-thin`, `border-r-thin`, `border-s-thin`, `border-e-thin` | Every standard border: input, checkbox and radio outlines, card and popover edges, dividers, table rules, banners. |
 | `border-width.thick` | `2` | 2px | `border-thick`, `border-x-thick`, `border-y-thick`, `border-t-thick`, `border-b-thick`, `border-l-thick`, `border-r-thick`, `border-s-thick`, `border-e-thick` | Emphasis that is part of the component design: the active tab indicator, a selected segment, a callout rule. Reserve the width in every state (rule 4). |
 
-Each side is one functional `@utility` rule that reads the token variables by name (`--value(--border-*)`), so `border-thin`, `border-b-thick` and so on come from these nine rules:
-
-```css
-@utility border-*   { border-width: --value(--border-*); }
-@utility border-x-* { border-inline-width: --value(--border-*); }
-@utility border-y-* { border-block-width: --value(--border-*); }
-@utility border-t-* { border-top-width: --value(--border-*); }
-@utility border-b-* { border-bottom-width: --value(--border-*); }
-@utility border-l-* { border-left-width: --value(--border-*); }
-@utility border-r-* { border-right-width: --value(--border-*); }
-@utility border-s-* { border-inline-start-width: --value(--border-*); }
-@utility border-e-* { border-inline-end-width: --value(--border-*); }
-```
-
-The physical sides `border-l-*` and `border-r-*` exist, but rule 10 prefers the logical `border-s-*` and `border-e-*`. There is no `divide-*` rule (rule 8). The utilities set only the width. The solid style comes from preflight (`border: 0 solid`).
-
 ### Focus ring
 
 | Token | Key | Value | Utility | Use |
@@ -106,7 +90,7 @@ Use it as `focus-visible:focus-ring`.
 8. **Dividers.** Use `border-b-thin` on each item, with `border.default`, and `last:border-b-0` to drop the last rule. There is no `divide-y-thin` utility. Chart gridlines are 1px (the value of `border-width.thin`) but use `dataviz.gridline`, not `border.default` (`color-tokens.md`, rule 19).
 9. **Box model.** Tailwind sets `box-sizing: border-box`, so a border sits inside the component's height. A `size.control.md` field with a `thin` border has a content box 2px smaller. Do not add height to compensate.
 10. **Sides and corners.** Prefer the logical sides `border-s-*` and `border-e-*` to `border-l-*` and `border-r-*` so layouts follow text direction. Use `border-l-*` or `border-r-*` only where the side is physical and must not flip in right-to-left text, such as a border against a fixed screen edge. `border-t-*`, `border-b-*`, `border-x-*` and `border-y-*` are direction-neutral. A border follows the element's radius: use a `radius.*` token with it and follow the nested-radius rules in `radius-tokens.md` (rules 4 and 5). A border does not clip content (`radius-tokens.md`, rule 7).
-11. **Tailwind.** Define each width as `--border-<role>` in `@theme` (for example `--border-thin: 1px`) and keep the nine `@utility` rules in section 4. Do not define `--border-width-*`: Tailwind would also build utilities from it, which duplicates the rules. Do not redefine the built-in width scale. The `@utility` rules read only the `--border-*` variables, so the outline and ring utilities are unaffected. Numeric utilities (`border-2`) and any other integer still compile, so rule 1 is enforced by convention and review, not by the build. A semantic name must not equal a bare integer key.
+11. **Tailwind.** Define each width as `--border-<role>` in `@theme` (for example `--border-thin: 1px`) and keep the nine `@utility` rules in section 2. Do not define `--border-width-*`: Tailwind would also build utilities from it, which duplicates the rules. Do not redefine the built-in width scale. The `@utility` rules read only the `--border-*` variables, so the outline and ring utilities are unaffected. Numeric utilities (`border-2`) and any other integer still compile, so rule 1 is enforced by convention and review, not by the build. A semantic name must not equal a bare integer key.
 12. **Library components.** shadcn/ui and similar libraries emit `border`, `border-input`, `ring-[3px]`, `ring-ring/50`, `outline-ring/50` and `ring-offset-*`. Replace these with the tokens above on adoption. See `token-conventions.md`, section 7.
 13. **Do not invent tokens.** See `token-conventions.md`, section 2.
 
@@ -124,7 +108,7 @@ Checked 2026-12-11 against the installed Tailwind v4.3.5.
 - **Defaults:** preflight sets `border: 0 solid` on every element and defines no border color, so the color is `currentcolor`.
 - **Semantic variables:** theme variables `--border-thin: 1px` and `--border-thick: 2px` with the nine `@utility` rules produced `border-thin`, `border-thick`, `border-x-thin`, `border-y-thick`, `border-t-thin`, `border-b-thick`, `border-l-thin`, `border-r-thick`, `border-s-thin` and `border-e-thick`, each as `<side>-width: var(--border-<role>)` once, with no duplicate rules. `border-b-foo` and `border-foo` did not compile. `border`, `border-2`, `border-b-2`, `border-0`, `border-dashed`, `border-transparent`, `border-border-default` and `hover:border-thick` still compiled as before. Defining `--border-width-thin` instead produced `border-thin` from Tailwind itself, which is why that namespace is not used. `--border-thin` alone produced no utility, so `--border-*` is safe.
 - **Focus ring:** `@utility focus-ring` reading `--focus-ring-width`, `--focus-ring-offset` and `--color-border-focus` compiled under the `focus-visible:` variant to the four outline declarations in section 4.
-- **Tailwind-upgrade check.** `@utility` and `--value()` are documented Tailwind v4 features, so the width rules do not depend on an undocumented namespace. After a Tailwind upgrade, recompile the nine rules in section 4 with `border-thin`, `border-b-thick`, `border-l-thin`, `border-s-thin`, `border-2` and `border-dashed`. Each must still emit one rule, and `border-foo` must not compile.
+- **Tailwind-upgrade check.** `@utility` and `--value()` are documented Tailwind v4 features, so the width rules do not depend on an undocumented namespace. After a Tailwind upgrade, recompile the nine rules in section 2 with `border-thin`, `border-b-thick`, `border-l-thin`, `border-s-thin`, `border-2` and `border-dashed`. Each must still emit one rule, and `border-foo` must not compile.
 - **Not verified:** the semantic token JSON, the generated CSS, the real `color.border.*` theme variables (the color theme is not generated yet, so a stand-in value was used), the focus ring in a browser, in forced-colors mode and inside `overflow-hidden` containers, and any component use. None of these exist yet.
 
 ## 8. Known gaps
