@@ -2,7 +2,7 @@
 
 Goal: This document describes the color token files and the rules for using them. It is written for both people and AI agents. Read `token-conventions.md` first for the shared format, naming and Tailwind rules.
 
-Status (2026-11-21): **target state.** This version follows `claude/color-ramp-decisions.md` (Tailwind 50–950 scale, OKLCH ramps). `tokens/primitives/color.json`, the semantic files and the Figma styles **have not been regenerated yet** and still hold the old 10–190 values. Where they disagree with this document, this document is the target.
+Status (2026-12-18): **target state.** This version follows `claude/color-ramp-decisions.md` (Tailwind 50–950 scale, OKLCH ramps). `tokens/primitives/color.json` and both semantic files were generated from sections 3 and 4 on 2026-12-18. The Figma styles **have not been regenerated yet** and still hold the old 10–190 values. Where code or Figma disagree with this document, this document is the target.
 
 Figma Documentation: *Nick’s Design Library 2.0*, frame **Colors** (node `524:673`).
 
@@ -135,7 +135,7 @@ Role-based aliases. **Components and agents reference only these tokens.** Each 
 | --- | --- | --- | --- | --- |
 | `feedback.info.background` | `blue.100` (#e6f0f9) | `blue.950` (#001c35) | Info banner fill. | n/a |
 | `feedback.info.foreground` | `blue.950` (#001c35) | `blue.400` (#90afcd) | Info text and icons on feedback.info.background. | 14.9 / 7.6 on feedback.info.background |
-| `feedback.info.border` | `blue.700` (#275d8c) | `blue.400` (#90afcd) | Info banner border. | 6.5 / 7.6 on surface.default; 5.8 on surface.subtle; 4.2 on surface.muted and surface.raised (dark) |
+| `feedback.info.border` | `blue.700` (#275d8c) | `blue.400` (#90afcd) | Info banner border. | 6.5 / 7.5 on surface.default; 5.8 on surface.subtle; 4.2 on surface.muted and surface.raised (dark) |
 | `feedback.success.background` | `green.100` (#e6f2ef) | `green.950` (#00201c) | Success banner fill. | n/a |
 | `feedback.success.foreground` | `green.800` (#1a4f47) | `green.300` (#b1cfc9) | Success text and icons on feedback.success.background. | 8.1 / 10.3 on feedback.success.background |
 | `feedback.success.border` | `green.600` (#3f7f75) | `green.500` (#689b92) | Success banner border. | 4.4 / 5.5 on surface.default |
@@ -249,13 +249,13 @@ Checked 2026-11-21 with the WCAG 2.x relative-luminance formula against the valu
 | Dark | `surface.muted` / `surface.raised` (#454545) | #505050 | 7.0 | 4.77 | 3.5 |
 | Dark | `surface.brand-subtle` (#00201c) | #0f2d2a | 12.7 | 8.7 | 6.4 |
 
+- **Token files (2026-12-18):** every semantic token in `color.light.json` and `color.dark.json` resolves to the hex shown in section 4; the two files have identical path sets (70 each); `color.json` holds 73 primitives matching section 3; `components` match `hex`. No old names (`jet`, `xanthous`, `soild`) remain.
 - **Disabled (exempt, for reference):** `border.disabled` 1.3 light on default / 1.8 dark on default, 1.4 dark on subtle; `action.disabled.foreground` on `action.disabled.background` 2.0 light / 2.0 dark.
 
 ## 8. Known gaps
 
 ## Library
 - **Figma out of date:** Figma styles and documentation still use the old 10–190 values. Regenerate them from section 3, and create Figma variables (`Color Primitives` collection; `Color Semantic` collection with Light and Dark modes).
-- **New Token files:** `tokens/primitives/color.json` and both semantic files need to be recreated from section 3. Semantic files will involve a complete remap and new tokens (e.g., `surface.input` and the 12 `dataviz.*` tokens). Ensure old color names (`jet` to `gray` and `xanthous` to `yellow`) are not being used in primitives, and fix the `soild` typo (`feedback.*.solid.foreground`).
 - **Figma’s native export omits `$description`.** Semantic descriptions (purpose and pairing) would be lost on a round trip through Figma’s export, so the JSON files stay the source of truth.
 - **No machine-readable pairing list, status or deprecation fields.** Pairings and rules exist only in descriptions and in this document.
 - **Build tool not chosen.** No CSS, Tailwind theme, Swift or Kotlin outputs are generated yet.

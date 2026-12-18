@@ -1,0 +1,339 @@
+{
+  "color": {
+    "$type": "color",
+    "surface": {
+      "default": {
+        "$value": "{color.gray.950}",
+        "$description": "Page and app background."
+      },
+      "raised": {
+        "$value": "{color.gray.800}",
+        "$description": "Cards, popovers and panels that sit above the page. Pair with a border.default edge in both modes, and with the shadow in elevation-tokens.md."
+      },
+      "subtle": {
+        "$value": "{color.gray.900}",
+        "$description": "Quiet panels, cards and table stripes on the default surface."
+      },
+      "muted": {
+        "$value": "{color.gray.800}",
+        "$description": "Pressed or selected neutral areas, chips, dividers with fill."
+      },
+      "input": {
+        "$value": "{color.gray.950}",
+        "$description": "Fill of text inputs, textareas and selects. Use on any surface, including surface.muted and surface.raised. Always draw a border.strong outline; the fill alone does not separate the field from its container."
+      },
+      "inverse": {
+        "$value": "{color.gray.100}",
+        "$description": "High-contrast surface (toasts, tooltips). Use text.inverse on it."
+      },
+      "brand-subtle": {
+        "$value": "{color.green.950}",
+        "$description": "Alternate brand-tinted page and app background."
+      },
+      "scrim": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.1059, 0.1059, 0.1059],
+          "alpha": 0.7,
+          "hex": "#1b1b1b"
+        },
+        "$description": "Overlay behind modals and drawers. Source: color.gray.950"
+      },
+      "interactive": {
+        "hover": {
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [1.0, 1.0, 1.0],
+            "alpha": 0.06,
+            "hex": "#ffffff"
+          },
+          "$description": "Hover fill for list rows, menu items and cards. Overlay composited on the surface below. Source (light/dark): color.gray.950/White"
+        },
+        "selected": {
+          "$value": "{color.green.900}",
+          "$description": "Selected row or item."
+        }
+      }
+    },
+    "text": {
+      "primary": {
+        "$value": "{color.gray.100}",
+        "$description": "Default body and heading text."
+      },
+      "secondary": {
+        "$value": "{color.gray.300}",
+        "$description": "Supporting text, captions, helper text."
+      },
+      "placeholder": {
+        "$value": "{color.gray.400}",
+        "$description": "Placeholder text in inputs. Use only on surface.input."
+      },
+      "disabled": {
+        "$value": "{color.gray.700}",
+        "$description": "Disabled text. Exempt from contrast requirements; do not use for readable content."
+      },
+      "inverse": {
+        "$value": "{color.gray.950}",
+        "$description": "Text on surface.inverse."
+      },
+      "brand": {
+        "$value": "{color.green.300}",
+        "$description": "Brand-colored text such as eyebrows and emphasized labels."
+      },
+      "link": {
+        "$value": "{color.green.300}",
+        "$description": "Inline links. Always pair with an underline or another non-color cue."
+      },
+      "selection": {
+        "background": {
+          "$value": "{color.yellow.700}",
+          "$description": "Highlighted text. Pair with text.selection.foreground."
+        },
+        "foreground": {
+          "$value": "{color.gray.100}",
+          "$description": "Text inside a selection."
+        }
+      }
+    },
+    "icon": {
+      "default": {
+        "$value": "{color.gray.100}",
+        "$description": "Default icon color."
+      },
+      "subtle": {
+        "$value": "{color.gray.400}",
+        "$description": "De-emphasized icons."
+      },
+      "brand": {
+        "$value": "{color.green.400}",
+        "$description": "Brand-colored icons."
+      },
+      "inverse": {
+        "$value": "{color.gray.950}",
+        "$description": "Icons on surface.inverse."
+      }
+    },
+    "border": {
+      "default": {
+        "$value": "{color.green.900}",
+        "$description": "Dividers and decorative borders. Not sufficient alone to identify an input."
+      },
+      "strong": {
+        "$value": "{color.gray.400}",
+        "$description": "Input, checkbox and control outlines. Needs 3:1 non-text contrast."
+      },
+      "disabled": {
+        "$value": "{color.gray.800}",
+        "$description": "Border on disabled controls."
+      },
+      "brand": {
+        "$value": "{color.green.400}",
+        "$description": "Selected or brand-emphasized borders."
+      },
+      "focus": {
+        "$value": "{color.yellow.300}",
+        "$description": "Keyboard focus ring. Draw with a 2px gap between ring and component so it is measured against the surface, not the component fill."
+      }
+    },
+    "action": {
+      "primary": {
+        "default": {
+          "$value": "{color.green.400}",
+          "$description": "Primary button fill. Pair with action.primary.on."
+        },
+        "hover": {
+          "$value": "{color.green.300}",
+          "$description": "Primary button hover. Pair with action.primary.on."
+        },
+        "pressed": {
+          "$value": "{color.green.200}",
+          "$description": "Primary button pressed. Pair with action.primary.on."
+        },
+        "on": {
+          "$value": "{color.green.900}",
+          "$description": "Text and icons on any action.primary state."
+        }
+      },
+      "secondary": {
+        "default": {
+          "$value": "{color.green.900}",
+          "$description": "Accent button fill. Pair with action.secondary.on."
+        },
+        "hover": {
+          "$value": "{color.green.800}",
+          "$description": "Accent button hover. Pair with action.secondary.on."
+        },
+        "pressed": {
+          "$value": "{color.green.700}",
+          "$description": "Accent button pressed. Pair with action.secondary.on."
+        },
+        "on": {
+          "$value": "{color.green.100}",
+          "$description": "Text and icons on any action.secondary state."
+        }
+      },
+      "disabled": {
+        "background": {
+          "$value": "{color.gray.900}",
+          "$description": "Disabled control fill."
+        },
+        "foreground": {
+          "$value": "{color.gray.700}",
+          "$description": "Disabled control text and icons."
+        }
+      }
+    },
+    "feedback": {
+      "info": {
+        "background": {
+          "$value": "{color.blue.950}",
+          "$description": "Info banner fill. Pair with feedback.info.foreground."
+        },
+        "foreground": {
+          "$value": "{color.blue.400}",
+          "$description": "Info text and icons on feedback.info.background."
+        },
+        "border": {
+          "$value": "{color.blue.400}",
+          "$description": "Info banner border."
+        },
+        "solid": {
+          "background": {
+            "$value": "{color.blue.500}",
+            "$description": "Info badges and filled alerts. Pair with feedback.info.solid.foreground."
+          },
+          "foreground": {
+            "$value": "{color.gray.950}",
+            "$description": "Info badges and filled alerts. Use on feedback.info.solid.background."
+          }
+        }
+      },
+      "success": {
+        "background": {
+          "$value": "{color.green.950}",
+          "$description": "Success banner fill. Pair with feedback.success.foreground."
+        },
+        "foreground": {
+          "$value": "{color.green.300}",
+          "$description": "Success text and icons on feedback.success.background."
+        },
+        "border": {
+          "$value": "{color.green.500}",
+          "$description": "Success banner border."
+        },
+        "solid": {
+          "background": {
+            "$value": "{color.green.400}",
+            "$description": "Success badges and filled alerts. Pair with feedback.success.solid.foreground."
+          },
+          "foreground": {
+            "$value": "{color.green.950}",
+            "$description": "Success badges and filled alerts. Use on feedback.success.solid.background."
+          }
+        }
+      },
+      "warning": {
+        "background": {
+          "$value": "{color.yellow.950}",
+          "$description": "Warning banner fill. Pair with feedback.warning.foreground."
+        },
+        "foreground": {
+          "$value": "{color.yellow.200}",
+          "$description": "Warning text and icons on feedback.warning.background."
+        },
+        "border": {
+          "$value": "{color.yellow.400}",
+          "$description": "Warning banner border."
+        },
+        "solid": {
+          "background": {
+            "$value": "{color.yellow.300}",
+            "$description": "Warning badges and filled alerts. Pair with feedback.warning.solid.foreground."
+          },
+          "foreground": {
+            "$value": "{color.gray.950}",
+            "$description": "Warning badges and filled alerts. Use on feedback.warning.solid.background."
+          }
+        }
+      },
+      "error": {
+        "background": {
+          "$value": "{color.red.950}",
+          "$description": "Error banner fill. Pair with feedback.error.foreground."
+        },
+        "foreground": {
+          "$value": "{color.red.400}",
+          "$description": "Error text and icons on feedback.error.background."
+        },
+        "border": {
+          "$value": "{color.red.400}",
+          "$description": "Error banner border."
+        },
+        "solid": {
+          "background": {
+            "$value": "{color.red.500}",
+            "$description": "Error badges and filled alerts. Pair with feedback.error.solid.foreground."
+          },
+          "foreground": {
+            "$value": "{color.gray.950}",
+            "$description": "Error badges and filled alerts. Use on feedback.error.solid.background."
+          }
+        }
+      }
+    },
+    "dataviz": {
+      "single": {
+        "$value": "{color.green.500}",
+        "$description": "Charts with exactly one series or category. Brand color. Never combine with dataviz.categorical.*."
+      },
+      "categorical": {
+        "1": {
+          "$value": "{color.blue.300}",
+          "$description": "Series A. First series, primary hue."
+        },
+        "2": {
+          "$value": "{color.yellow.300}",
+          "$description": "Series B. Pairs with series A as the safest hue pair for color-vision deficiency."
+        },
+        "3": {
+          "$value": "{color.blue.500}",
+          "$description": "Series C. Darker blue; always pair with a distinct marker, dash or pattern from series A."
+        },
+        "4": {
+          "$value": "{color.gray.400}",
+          "$description": "Series D. Neutral; use for \"Other\" or \"Total\"."
+        },
+        "5": {
+          "$value": "{color.red.500}",
+          "$description": "Series E."
+        }
+      },
+      "sequential": {
+        "1": {
+          "$value": "{color.green.500}",
+          "$description": "Lowest magnitude."
+        },
+        "2": {
+          "$value": "{color.green.400}",
+          "$description": "Low-mid magnitude."
+        },
+        "3": {
+          "$value": "{color.green.300}",
+          "$description": "Mid magnitude."
+        },
+        "4": {
+          "$value": "{color.green.200}",
+          "$description": "High-mid magnitude."
+        },
+        "5": {
+          "$value": "{color.green.100}",
+          "$description": "Highest magnitude."
+        }
+      },
+      "gridline": {
+        "$value": "{color.gray.800}",
+        "$description": "Chart gridlines and tick rules. Decorative; values must also be labeled."
+      }
+    }
+  }
+}
