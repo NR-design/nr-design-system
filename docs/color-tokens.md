@@ -135,7 +135,7 @@ Role-based aliases. **Components and agents reference only these tokens.** Each 
 | --- | --- | --- | --- | --- |
 | `feedback.info.background` | `blue.100` (#e6f0f9) | `blue.950` (#001c35) | Info banner fill. | n/a |
 | `feedback.info.foreground` | `blue.950` (#001c35) | `blue.400` (#90afcd) | Info text and icons on feedback.info.background. | 14.9 / 7.6 on feedback.info.background |
-| `feedback.info.border` | `blue.700` (#275d8c) | `blue.400` (#90afcd) | Info banner border. | 6.5 / 7.6 on surface.default; 5.8 on surface.subtle; 4.2 on surface.muted and surface.raised (dark) |
+| `feedback.info.border` | `blue.700` (#275d8c) | `blue.400` (#90afcd) | Info banner border. | 6.5 / 7.5 on surface.default; 5.8 on surface.subtle; 4.2 on surface.muted and surface.raised (dark) |
 | `feedback.success.background` | `green.100` (#e6f2ef) | `green.950` (#00201c) | Success banner fill. | n/a |
 | `feedback.success.foreground` | `green.800` (#1a4f47) | `green.300` (#b1cfc9) | Success text and icons on feedback.success.background. | 8.1 / 10.3 on feedback.success.background |
 | `feedback.success.border` | `green.600` (#3f7f75) | `green.500` (#689b92) | Success banner border. | 4.4 / 5.5 on surface.default |
