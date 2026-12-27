@@ -1,1 +1,517 @@
-{}
+{
+  "color": {
+    "$type": "color",
+    "green": {
+      "$description": "Brand primary ramp. Base step 600.",
+      "50": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9451, 0.9765, 0.9686],
+          "hex": "#f1f9f7"
+        }
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.902, 0.949, 0.9373],
+          "hex": "#e6f2ef"
+        }
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8118, 0.8902, 0.8745],
+          "hex": "#cfe3df"
+        }
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.6941, 0.8118, 0.7882],
+          "hex": "#b1cfc9"
+        }
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.549, 0.7098, 0.6784],
+          "hex": "#8cb5ad"
+        }
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4078, 0.6078, 0.5725],
+          "hex": "#689b92"
+        }
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2471, 0.498, 0.4588],
+          "hex": "#3f7f75"
+        }
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.1804, 0.4118, 0.3765],
+          "hex": "#2e6960"
+        }
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.102, 0.3098, 0.2784],
+          "hex": "#1a4f47"
+        }
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0196, 0.2118, 0.1882],
+          "hex": "#053630"
+        }
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0, 0.1255, 0.1098],
+          "hex": "#00201c"
+        }
+      },
+      "base": {
+        "$value": "{color.green.600}",
+        "$description": "Brand base (#3f7f75); Figma Green/Base."
+      }
+    },
+    "yellow": {
+      "$description": "Brand primary accent ramp. Base step 300.",
+      "50": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1.0, 0.9608, 0.9059],
+          "hex": "#fff5e7"
+        }
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1.0, 0.9255, 0.8078],
+          "hex": "#ffecce"
+        }
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1.0, 0.8431, 0.6],
+          "hex": "#ffd799"
+        }
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1.0, 0.7373, 0.2588],
+          "hex": "#ffbc42"
+        }
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8588, 0.6196, 0.1529],
+          "hex": "#db9e27"
+        }
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.7333, 0.5137, 0.0235],
+          "hex": "#bb8306"
+        }
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.6, 0.4157, 0.0],
+          "hex": "#996a00"
+        }
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4863, 0.3333, 0.0],
+          "hex": "#7c5500"
+        }
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.3608, 0.2471, 0.0],
+          "hex": "#5c3f00"
+        }
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2471, 0.1608, 0.0],
+          "hex": "#3f2900"
+        }
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.149, 0.0902, 0.0],
+          "hex": "#261700"
+        }
+      },
+      "base": {
+        "$value": "{color.yellow.300}",
+        "$description": "Brand base (#ffbc42); Figma Yellow/Base."
+      }
+    },
+    "gray": {
+      "$description": "Neutral ramp ramp. Base step 900.",
+      "50": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9686, 0.9686, 0.9686],
+          "hex": "#f7f7f7"
+        }
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9333, 0.9333, 0.9333],
+          "hex": "#eeeeee"
+        }
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8706, 0.8706, 0.8706],
+          "hex": "#dedede"
+        }
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.7804, 0.7804, 0.7804],
+          "hex": "#c7c7c7"
+        }
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.6706, 0.6706, 0.6706],
+          "hex": "#ababab"
+        }
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.5608, 0.5608, 0.5608],
+          "hex": "#8f8f8f"
+        }
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4549, 0.4549, 0.4549],
+          "hex": "#747474"
+        }
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.3647, 0.3647, 0.3647],
+          "hex": "#5d5d5d"
+        }
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2706, 0.2706, 0.2706],
+          "hex": "#454545"
+        }
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.1882, 0.1882, 0.1882],
+          "hex": "#303030"
+        }
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.1059, 0.1059, 0.1059],
+          "hex": "#1b1b1b"
+        }
+      },
+      "base": {
+        "$value": "{color.gray.900}",
+        "$description": "Brand base (#303030); Figma Gray/Base."
+      }
+    },
+    "blue": {
+      "$description": "Info hue ramp. Base step 700.",
+      "50": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.949, 0.9725, 0.9922],
+          "hex": "#f2f8fd"
+        }
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.902, 0.9412, 0.9765],
+          "hex": "#e6f0f9"
+        }
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8157, 0.8784, 0.9412],
+          "hex": "#d0e0f0"
+        }
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.702, 0.7922, 0.8824],
+          "hex": "#b3cae1"
+        }
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.5647, 0.6863, 0.8039],
+          "hex": "#90afcd"
+        }
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4275, 0.5765, 0.7216],
+          "hex": "#6d93b8"
+        }
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2941, 0.4745, 0.6392],
+          "hex": "#4b79a3"
+        }
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.1529, 0.3647, 0.549],
+          "hex": "#275d8c"
+        }
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0863, 0.2824, 0.4431],
+          "hex": "#164871"
+        }
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0118, 0.1882, 0.3216],
+          "hex": "#033052"
+        }
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0, 0.1098, 0.2078],
+          "hex": "#001c35"
+        }
+      },
+      "base": {
+        "$value": "{color.blue.700}",
+        "$description": "Brand base (#275d8c); Figma Blue/Base."
+      }
+    },
+    "red": {
+      "$description": "Error hue ramp. Base step 700.",
+      "50": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1.0, 0.9569, 0.949],
+          "hex": "#fff4f2"
+        }
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [1.0, 0.9137, 0.898],
+          "hex": "#ffe9e5"
+        }
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9804, 0.8314, 0.8078],
+          "hex": "#fad4ce"
+        }
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9373, 0.7216, 0.6902],
+          "hex": "#efb8b0"
+        }
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8667, 0.5843, 0.5451],
+          "hex": "#dd958b"
+        }
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.7922, 0.451, 0.4078],
+          "hex": "#ca7368"
+        }
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.7098, 0.3176, 0.2745],
+          "hex": "#b55146"
+        }
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.6392, 0.2039, 0.1686],
+          "hex": "#a3342b"
+        }
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4902, 0.1098, 0.0863],
+          "hex": "#7d1c16"
+        }
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.3569, 0.0235, 0.0196],
+          "hex": "#5b0605"
+        }
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.2314, 0.0, 0.0],
+          "hex": "#3b0000"
+        }
+      },
+      "base": {
+        "$value": "{color.red.700}",
+        "$description": "Brand base (#a3342b); Figma Red/Base."
+      }
+    },
+    "purple": {
+      "$description": "Brand secondary accent ramp. Base step 700.",
+      "50": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9608, 0.9647, 1.0],
+          "hex": "#f5f6ff"
+        }
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.9255, 0.9294, 1.0],
+          "hex": "#ecedff"
+        }
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.8549, 0.8588, 0.9804],
+          "hex": "#dadbfa"
+        }
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.7608, 0.7608, 0.9412],
+          "hex": "#c2c2f0"
+        }
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.6431, 0.6431, 0.8784],
+          "hex": "#a4a4e0"
+        }
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.5333, 0.5216, 0.8118],
+          "hex": "#8885cf"
+        }
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.4275, 0.4078, 0.7373],
+          "hex": "#6d68bc"
+        }
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.3176, 0.2706, 0.651],
+          "hex": "#5145a6"
+        }
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.251, 0.2039, 0.5451],
+          "hex": "#40348b"
+        }
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.1647, 0.1176, 0.4039],
+          "hex": "#2a1e67"
+        }
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.098, 0.0431, 0.2824],
+          "hex": "#190b48"
+        }
+      },
+      "base": {
+        "$value": "{color.purple.700}",
+        "$description": "Brand base (#5145a6); Figma Purple/Base."
+      }
+    },
+    "white": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1.0, 1.0, 1.0],
+        "hex": "#ffffff"
+      },
+      "$description": "Pure white."
+    }
+  }
+}
