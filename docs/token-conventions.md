@@ -2,7 +2,7 @@
 
 Goal: This document holds the rules every token doc shares: tiers, primitive sources, format, naming, modes, Tailwind integration and the doc template. It is written for both people and AI agents. Read it before any `*-tokens.md`. Category docs repeat only the rules they rely on and add what is specific to their category. Where a category doc and this document disagree, fix the category doc.
 
-Status (2026-12-11): **written.** Conventions only; no token values live here.
+Status (2026-12-28): **written.** Conventions only; no token values live here.
 
 ## 1. Token docs
 
@@ -56,9 +56,9 @@ Update this table when a doc is added or its status changes.
 - **Aliases:** reference form is `{path}`, for example `{color.green.600}`.
 - **`$type`:** set once on the top-level group of a file and inherited. Set it on a child only where it differs.
 - **`$description`:** required on every semantic token. State its purpose and where it is used. For color, also state the required pairing. Optional on primitives.
-- **`$extensions`:** Figma metadata sits under the `com.figma` key, in the shape Figma's own export uses (`variableId`, `scopes`). They are added once the Figma variables exist. Tools that don't recognize the key ignore it.
+- **`$extensions`:** Figma metadata sits under the `com.figma` key, in the shape Figma's own export uses (`variableId`, `scopes`). They are added once the Figma variables exist (color has them). A token with modes repeats the same `variableId` in each mode file. Tools that don't recognize the key ignore it.
 - **Figma variable names are not stored.** They are derived: the path below the root group, with `/` as separator (`color.surface.default` is `surface/default`). Color primitive family names are title-cased in Figma (`Green/600`, `Gray/Base`), as already used in the library.
-- **Figma collections:** one per category and tier, named `<Category> Primitives` and `<Category> Semantic` (for example `Color Semantic`). Modes are set only on a semantic collection whose category has modes. **Shadows are the exception:** Figma variables cannot hold them, so elevation is a set of Effect styles named by path (`elevation/raised`), not a variable collection.
+- **Figma collections:** one per category and tier, named `<Category> Primitives` and `<Category> Semantic` (for example `Color Semantic`). Modes are set only on a semantic collection whose category has modes. A collection without modes has one, named `Value`. Primitive variables have empty scopes, so Figma’s pickers show only semantic variables. **Shadows are the exception:** Figma variables cannot hold them, so elevation is a set of Effect styles named by path (`elevation/raised`), not a variable collection.
 
 ## 5. Naming
 
@@ -147,6 +147,6 @@ Every token doc uses this order. Headings: `# <Category> tokens: context and usa
 
 - **No build tool chosen.** No CSS, Tailwind theme, Swift or Kotlin outputs are generated, and `tokens/dist` is empty.
 - **No lint.** Nothing blocks primitives, numeric utilities or arbitrary values in components.
-- **No Figma sync.** Figma variables are created by hand and not synced with the JSON files.
+- **No automatic Figma sync.** Color variables and styles match the JSON files as of 2026-12-28, but later changes must be repeated in Figma. No other category has Figma variables yet.
 - **`$description` is lost on Figma export.** Figma's native export omits it, so the JSON files stay the source of truth.
 - **Empty primitive placeholder.** `tokens/primitives/typography.json` exists but holds `{}`. It will hold only the two font families.

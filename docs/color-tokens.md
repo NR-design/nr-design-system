@@ -2,9 +2,9 @@
 
 Goal: This document describes the color token files and the rules for using them. It is written for both people and AI agents. Read `token-conventions.md` first for the shared format, naming and Tailwind rules.
 
-Status (2026-12-18): **target state.** This version follows `claude/color-ramp-decisions.md` (Tailwind 50–950 scale, OKLCH ramps). `tokens/primitives/color.json` and both semantic files were generated from sections 3 and 4 on 2026-12-18. The Figma styles **have not been regenerated yet** and still hold the old 10–190 values. Where code or Figma disagree with this document, this document is the target.
+Status (2026-12-28): **target state.** This version follows `claude/color-ramp-decisions.md` (Tailwind 50–950 scale, OKLCH ramps). `tokens/primitives/color.json` and both semantic files were generated from sections 3 and 4 on 2026-12-18. The Figma color styles and variables were synced to these files on 2026-12-28 (section 7). Where code or Figma disagree with this document, this document is the target.
 
-Figma Documentation: *Nick’s Design Library 2.0*, frame **Colors** (node `524:673`).
+Figma Documentation: [*NR Design System*](https://www.figma.com/design/hyG6OmMcDyRWbeym33wVrF/NR-Design-System?node-id=524-673), page **Colors**, frame **Colors** (node `524:673`).
 
 ## 1. Files
 
@@ -22,7 +22,10 @@ Read `token-conventions.md` first. It defines the format, naming and Tailwind in
 
 - **Naming:** path example `color.action.primary.default`. Reference form `{color.action.primary.default}`.
 - **Modes:** mode is carried by the file name (`tokens/semantic/color.{mode}.json`). Light and dark files expose identical paths, so code references one name and the theme decides the value.
-- **`$extensions`:** primitives carry Figma metadata under the `com.figma` key, in the shape Figma’s own export uses (`variableId`, `scopes`). `variableId` and `scopes` are added once the Figma variables exist. The Figma variable name is not stored: it is the token path (for example `Green/600` is `color.green.600`). Tools that don’t recognize the key should ignore it.
+- **`$extensions`:** every primitive and semantic token carries Figma metadata under the `com.figma` key, in the shape Figma’s own export uses (`variableId`, `scopes`). Both semantic files hold the same `variableId`, because light and dark are modes of one variable. The Figma variable name is not stored: it is the token path (for example `Green/600` is `color.green.600`). Tools that don’t recognize the key should ignore it.
+- **Figma variables:** `Color Primitives` holds the 73 primitives in one mode, `Value`. `Color Semantic` holds the 70 semantic tokens, with **Light** and **Dark** modes that alias `Color Primitives`. `surface.scrim` and `surface.interactive.hover` are literals with alpha, as in the token files.
+- **Figma scopes:** primitives have empty scopes, so color pickers show only semantic variables. Semantic scopes follow the role: fills for surfaces, text fill for text, strokes for borders.
+- **Figma color styles:** one per primitive, with the same name (`Green/600`, `Gray/Base`, `White`), bound to the matching `Color Primitives` variable. Change the variable, not the style. There are no semantic color styles.
 
 ## 3. Primitive tier
 
@@ -250,12 +253,15 @@ Checked 2026-11-21 with the WCAG 2.x relative-luminance formula against the valu
 | Dark | `surface.brand-subtle` (#00201c) | #0f2d2a | 12.7 | 8.7 | 6.4 |
 
 - **Token files (2026-12-18):** every semantic token in `color.light.json` and `color.dark.json` resolves to the hex shown in section 4; the two files have identical path sets (70 each); `color.json` holds 73 primitives matching section 3; `components` match `hex`. No old names (`jet`, `xanthous`, `soild`) remain.
+- **Figma (2026-12-28):** all 73 primitive variables, 70 semantic variables (both modes) and 73 color styles were compared with the token files. Names, values, aliases, alpha, `variableId` and `scopes` match. The one description that differs is listed in section 8.
 - **Disabled (exempt, for reference):** `border.disabled` 1.3 light on default / 1.8 dark on default, 1.4 dark on subtle; `action.disabled.foreground` on `action.disabled.background` 2.0 light / 2.0 dark.
 
 ## 8. Known gaps
 
 ## Library
-- **Figma out of date:** Figma styles and documentation still use the old 10–190 values. Regenerate them from section 3, and create Figma variables (`Color Primitives` collection; `Color Semantic` collection with Light and Dark modes).
+- **Figma sync is one-off.** Nothing updates Figma when the token files change. Repeat the section 7 comparison after every change.
+- **Figma combination frames are out of date.** *Light mode combinations* and *Dark mode combinations* still label the older Green, Jet and Xanthous palette, and their contrast ratios were measured on it. The `Swatch panel` and `Swatch` components also hold old placeholder labels.
+- **One Figma description differs.** `dataviz/categorical/4` stores its quotation marks as `&quot;`.
 - **Figma’s native export omits `$description`.** Semantic descriptions (purpose and pairing) would be lost on a round trip through Figma’s export, so the JSON files stay the source of truth.
 - **No machine-readable pairing list, status or deprecation fields.** Pairings and rules exist only in descriptions and in this document.
 - **Build tool not chosen.** No CSS, Tailwind theme, Swift or Kotlin outputs are generated yet.
@@ -264,7 +270,7 @@ Checked 2026-11-21 with the WCAG 2.x relative-luminance formula against the valu
 ## Colors & Mappings
 - **Light surfaces are close together.** With `surface.default` at Gray 50, `surface.subtle` (Gray 100) is only 1.08:1 against the page and `surface.raised` (white) is 1.07:1. Cards and panels need a `border.default` edge to separate reliably.
 - **`surface.raised` and `surface.muted` are identical in dark mode** (Gray 800). A raised card can't be told apart from a muted area, such as a selected chip. Decide whether that's acceptable, or add a separate dark raised step. See `elevation-tokens.md`, sections 6 and 8.
-- **Purple has no semantic tokens yet** and no ramp panel in the Figma Colors frame.
+- **Purple has no semantic tokens yet**, and its swatch is hidden in the Base Colors panel of the Figma Colors frame.
 - **Open ramp tuning:** Yellow dark steps turn brown (optional slight hue shift toward orange); tint chroma on 50 and 100 (optional reduction).
 - **Light hover overlay fails on `surface.muted`.** The composite (`#cecece`) gives `text.secondary` 4.2:1 and `icon.subtle` 2.97:1 (see the section 7 hover table). It passes on `surface.default`, `surface.subtle` and `surface.raised`.
 - **No chart colors for dark cards.** Charts cannot sit on dark `surface.raised` or `surface.muted` (see rule 20 and section 7). Decide whether charts in dark cards need their own tokens or a different card surface.
