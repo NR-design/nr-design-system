@@ -4,31 +4,73 @@
     "surface": {
       "default": {
         "$value": "{color.gray.950}",
-        "$description": "Page and app background."
+        "$description": "Page and app background.",
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:8226:1464",
+            "scopes": ["FRAME_FILL", "SHAPE_FILL"]
+          }
+        }
       },
       "raised": {
         "$value": "{color.gray.800}",
-        "$description": "Cards, popovers and panels that sit above the page. Pair with a border.default edge in both modes, and with the shadow in elevation-tokens.md."
+        "$description": "Cards, popovers and panels that sit above the page. Pair with a border.default edge in both modes, and with the shadow in elevation-tokens.md.",
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:8226:1465",
+            "scopes": ["FRAME_FILL", "SHAPE_FILL"]
+          }
+        }
       },
       "subtle": {
         "$value": "{color.gray.900}",
-        "$description": "Quiet panels, cards and table stripes on the default surface."
+        "$description": "Quiet panels, cards and table stripes on the default surface.",
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:8226:1466",
+            "scopes": ["FRAME_FILL", "SHAPE_FILL"]
+          }
+        }
       },
       "muted": {
         "$value": "{color.gray.800}",
-        "$description": "Pressed or selected neutral areas, chips, dividers with fill."
+        "$description": "Pressed or selected neutral areas, chips, dividers with fill.",
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:8226:1467",
+            "scopes": ["FRAME_FILL", "SHAPE_FILL"]
+          }
+        }
       },
       "input": {
         "$value": "{color.gray.950}",
-        "$description": "Fill of text inputs, textareas and selects. Use on any surface, including surface.muted and surface.raised. Always draw a border.strong outline; the fill alone does not separate the field from its container."
+        "$description": "Fill of text inputs, textareas and selects. Use on any surface, including surface.muted and surface.raised. Always draw a border.strong outline; the fill alone does not separate the field from its container.",
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:8226:1468",
+            "scopes": ["FRAME_FILL", "SHAPE_FILL"]
+          }
+        }
       },
       "inverse": {
         "$value": "{color.gray.100}",
-        "$description": "High-contrast surface (toasts, tooltips). Use text.inverse on it."
+        "$description": "High-contrast surface (toasts, tooltips). Use text.inverse on it.",
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:8226:1469",
+            "scopes": ["FRAME_FILL", "SHAPE_FILL"]
+          }
+        }
       },
       "brand-subtle": {
         "$value": "{color.green.950}",
-        "$description": "Alternate brand-tinted page and app background."
+        "$description": "Alternate brand-tinted page and app background.",
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:8226:1470",
+            "scopes": ["FRAME_FILL", "SHAPE_FILL"]
+          }
+        }
       },
       "scrim": {
         "$value": {
@@ -37,7 +79,13 @@
           "alpha": 0.7,
           "hex": "#1b1b1b"
         },
-        "$description": "Overlay behind modals and drawers. Source: color.gray.950"
+        "$description": "Overlay behind modals and drawers. Source: color.gray.950",
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:8226:1471",
+            "scopes": ["FRAME_FILL", "SHAPE_FILL"]
+          }
+        }
       },
       "interactive": {
         "hover": {
@@ -47,139 +95,319 @@
             "alpha": 0.06,
             "hex": "#ffffff"
           },
-          "$description": "Hover fill for list rows, menu items and cards. Overlay composited on the surface below. Source (light/dark): color.gray.950/White"
+          "$description": "Hover fill for list rows, menu items and cards. Overlay composited on the surface below. Source (light/dark): color.gray.950/White",
+          "$extensions": {
+            "com.figma": {
+              "variableId": "VariableID:8226:1472",
+              "scopes": ["FRAME_FILL", "SHAPE_FILL"]
+            }
+          }
         },
         "selected": {
           "$value": "{color.green.900}",
-          "$description": "Selected row or item."
+          "$description": "Selected row or item.",
+          "$extensions": {
+            "com.figma": {
+              "variableId": "VariableID:8226:1473",
+              "scopes": ["FRAME_FILL", "SHAPE_FILL"]
+            }
+          }
         }
       }
     },
     "text": {
       "primary": {
         "$value": "{color.gray.100}",
-        "$description": "Default body and heading text."
+        "$description": "Default body and heading text.",
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:8226:1474",
+            "scopes": ["TEXT_FILL"]
+          }
+        }
       },
       "secondary": {
         "$value": "{color.gray.300}",
-        "$description": "Supporting text, captions, helper text."
+        "$description": "Supporting text, captions, helper text.",
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:8226:1475",
+            "scopes": ["TEXT_FILL"]
+          }
+        }
       },
       "placeholder": {
         "$value": "{color.gray.400}",
-        "$description": "Placeholder text in inputs. Use only on surface.input."
+        "$description": "Placeholder text in inputs. Use only on surface.input.",
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:8226:1476",
+            "scopes": ["TEXT_FILL"]
+          }
+        }
       },
       "disabled": {
         "$value": "{color.gray.700}",
-        "$description": "Disabled text. Exempt from contrast requirements; do not use for readable content."
+        "$description": "Disabled text. Exempt from contrast requirements; do not use for readable content.",
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:8226:1477",
+            "scopes": ["TEXT_FILL"]
+          }
+        }
       },
       "inverse": {
         "$value": "{color.gray.950}",
-        "$description": "Text on surface.inverse."
+        "$description": "Text on surface.inverse.",
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:8226:1478",
+            "scopes": ["TEXT_FILL"]
+          }
+        }
       },
       "brand": {
         "$value": "{color.green.300}",
-        "$description": "Brand-colored text such as eyebrows and emphasized labels."
+        "$description": "Brand-colored text such as eyebrows and emphasized labels.",
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:8226:1479",
+            "scopes": ["TEXT_FILL"]
+          }
+        }
       },
       "link": {
         "$value": "{color.green.300}",
-        "$description": "Inline links. Always pair with an underline or another non-color cue."
+        "$description": "Inline links. Always pair with an underline or another non-color cue.",
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:8226:1480",
+            "scopes": ["TEXT_FILL"]
+          }
+        }
       },
       "selection": {
         "background": {
           "$value": "{color.yellow.700}",
-          "$description": "Highlighted text. Pair with text.selection.foreground."
+          "$description": "Highlighted text. Pair with text.selection.foreground.",
+          "$extensions": {
+            "com.figma": {
+              "variableId": "VariableID:8226:1481",
+              "scopes": ["FRAME_FILL", "SHAPE_FILL"]
+            }
+          }
         },
         "foreground": {
           "$value": "{color.gray.100}",
-          "$description": "Text inside a selection."
+          "$description": "Text inside a selection.",
+          "$extensions": {
+            "com.figma": {
+              "variableId": "VariableID:8226:1482",
+              "scopes": ["TEXT_FILL"]
+            }
+          }
         }
       }
     },
     "icon": {
       "default": {
         "$value": "{color.gray.100}",
-        "$description": "Default icon color."
+        "$description": "Default icon color.",
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:8226:1483",
+            "scopes": ["SHAPE_FILL", "STROKE_COLOR"]
+          }
+        }
       },
       "subtle": {
         "$value": "{color.gray.400}",
-        "$description": "De-emphasized icons."
+        "$description": "De-emphasized icons.",
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:8226:1484",
+            "scopes": ["SHAPE_FILL", "STROKE_COLOR"]
+          }
+        }
       },
       "brand": {
         "$value": "{color.green.400}",
-        "$description": "Brand-colored icons."
+        "$description": "Brand-colored icons.",
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:8226:1485",
+            "scopes": ["SHAPE_FILL", "STROKE_COLOR"]
+          }
+        }
       },
       "inverse": {
         "$value": "{color.gray.950}",
-        "$description": "Icons on surface.inverse."
+        "$description": "Icons on surface.inverse.",
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:8226:1486",
+            "scopes": ["SHAPE_FILL", "STROKE_COLOR"]
+          }
+        }
       }
     },
     "border": {
       "default": {
         "$value": "{color.green.900}",
-        "$description": "Dividers and decorative borders. Not sufficient alone to identify an input."
+        "$description": "Dividers and decorative borders. Not sufficient alone to identify an input.",
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:8226:1487",
+            "scopes": ["STROKE_COLOR"]
+          }
+        }
       },
       "strong": {
         "$value": "{color.gray.400}",
-        "$description": "Input, checkbox and control outlines. Needs 3:1 non-text contrast."
+        "$description": "Input, checkbox and control outlines. Needs 3:1 non-text contrast.",
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:8226:1488",
+            "scopes": ["STROKE_COLOR"]
+          }
+        }
       },
       "disabled": {
         "$value": "{color.gray.800}",
-        "$description": "Border on disabled controls."
+        "$description": "Border on disabled controls.",
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:8226:1489",
+            "scopes": ["STROKE_COLOR"]
+          }
+        }
       },
       "brand": {
         "$value": "{color.green.400}",
-        "$description": "Selected or brand-emphasized borders."
+        "$description": "Selected or brand-emphasized borders.",
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:8226:1490",
+            "scopes": ["STROKE_COLOR"]
+          }
+        }
       },
       "focus": {
         "$value": "{color.yellow.300}",
-        "$description": "Keyboard focus ring. Draw with a 2px gap between ring and component so it is measured against the surface, not the component fill."
+        "$description": "Keyboard focus ring. Draw with a 2px gap between ring and component so it is measured against the surface, not the component fill.",
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:8226:1491",
+            "scopes": ["STROKE_COLOR", "EFFECT_COLOR"]
+          }
+        }
       }
     },
     "action": {
       "primary": {
         "default": {
           "$value": "{color.green.400}",
-          "$description": "Primary button fill. Pair with action.primary.on."
+          "$description": "Primary button fill. Pair with action.primary.on.",
+          "$extensions": {
+            "com.figma": {
+              "variableId": "VariableID:8226:1492",
+              "scopes": ["FRAME_FILL", "SHAPE_FILL"]
+            }
+          }
         },
         "hover": {
           "$value": "{color.green.300}",
-          "$description": "Primary button hover. Pair with action.primary.on."
+          "$description": "Primary button hover. Pair with action.primary.on.",
+          "$extensions": {
+            "com.figma": {
+              "variableId": "VariableID:8226:1493",
+              "scopes": ["FRAME_FILL", "SHAPE_FILL"]
+            }
+          }
         },
         "pressed": {
           "$value": "{color.green.200}",
-          "$description": "Primary button pressed. Pair with action.primary.on."
+          "$description": "Primary button pressed. Pair with action.primary.on.",
+          "$extensions": {
+            "com.figma": {
+              "variableId": "VariableID:8226:1494",
+              "scopes": ["FRAME_FILL", "SHAPE_FILL"]
+            }
+          }
         },
         "on": {
           "$value": "{color.green.900}",
-          "$description": "Text and icons on any action.primary state."
+          "$description": "Text and icons on any action.primary state.",
+          "$extensions": {
+            "com.figma": {
+              "variableId": "VariableID:8226:1495",
+              "scopes": ["TEXT_FILL", "SHAPE_FILL", "STROKE_COLOR"]
+            }
+          }
         }
       },
       "secondary": {
         "default": {
           "$value": "{color.green.900}",
-          "$description": "Accent button fill. Pair with action.secondary.on."
+          "$description": "Accent button fill. Pair with action.secondary.on.",
+          "$extensions": {
+            "com.figma": {
+              "variableId": "VariableID:8226:1496",
+              "scopes": ["FRAME_FILL", "SHAPE_FILL"]
+            }
+          }
         },
         "hover": {
           "$value": "{color.green.800}",
-          "$description": "Accent button hover. Pair with action.secondary.on."
+          "$description": "Accent button hover. Pair with action.secondary.on.",
+          "$extensions": {
+            "com.figma": {
+              "variableId": "VariableID:8226:1497",
+              "scopes": ["FRAME_FILL", "SHAPE_FILL"]
+            }
+          }
         },
         "pressed": {
           "$value": "{color.green.700}",
-          "$description": "Accent button pressed. Pair with action.secondary.on."
+          "$description": "Accent button pressed. Pair with action.secondary.on.",
+          "$extensions": {
+            "com.figma": {
+              "variableId": "VariableID:8226:1498",
+              "scopes": ["FRAME_FILL", "SHAPE_FILL"]
+            }
+          }
         },
         "on": {
           "$value": "{color.green.100}",
-          "$description": "Text and icons on any action.secondary state."
+          "$description": "Text and icons on any action.secondary state.",
+          "$extensions": {
+            "com.figma": {
+              "variableId": "VariableID:8226:1499",
+              "scopes": ["TEXT_FILL", "SHAPE_FILL", "STROKE_COLOR"]
+            }
+          }
         }
       },
       "disabled": {
         "background": {
           "$value": "{color.gray.900}",
-          "$description": "Disabled control fill."
+          "$description": "Disabled control fill.",
+          "$extensions": {
+            "com.figma": {
+              "variableId": "VariableID:8226:1500",
+              "scopes": ["FRAME_FILL", "SHAPE_FILL"]
+            }
+          }
         },
         "foreground": {
           "$value": "{color.gray.700}",
-          "$description": "Disabled control text and icons."
+          "$description": "Disabled control text and icons.",
+          "$extensions": {
+            "com.figma": {
+              "variableId": "VariableID:8226:1501",
+              "scopes": ["TEXT_FILL", "SHAPE_FILL", "STROKE_COLOR"]
+            }
+          }
         }
       }
     },
@@ -187,96 +415,216 @@
       "info": {
         "background": {
           "$value": "{color.blue.950}",
-          "$description": "Info banner fill. Pair with feedback.info.foreground."
+          "$description": "Info banner fill. Pair with feedback.info.foreground.",
+          "$extensions": {
+            "com.figma": {
+              "variableId": "VariableID:8226:1502",
+              "scopes": ["FRAME_FILL", "SHAPE_FILL"]
+            }
+          }
         },
         "foreground": {
           "$value": "{color.blue.400}",
-          "$description": "Info text and icons on feedback.info.background."
+          "$description": "Info text and icons on feedback.info.background.",
+          "$extensions": {
+            "com.figma": {
+              "variableId": "VariableID:8226:1503",
+              "scopes": ["TEXT_FILL", "SHAPE_FILL", "STROKE_COLOR"]
+            }
+          }
         },
         "border": {
           "$value": "{color.blue.400}",
-          "$description": "Info banner border."
+          "$description": "Info banner border.",
+          "$extensions": {
+            "com.figma": {
+              "variableId": "VariableID:8226:1504",
+              "scopes": ["STROKE_COLOR"]
+            }
+          }
         },
         "solid": {
           "background": {
             "$value": "{color.blue.500}",
-            "$description": "Info badges and filled alerts. Pair with feedback.info.solid.foreground."
+            "$description": "Info badges and filled alerts. Pair with feedback.info.solid.foreground.",
+            "$extensions": {
+              "com.figma": {
+                "variableId": "VariableID:8226:1505",
+                "scopes": ["FRAME_FILL", "SHAPE_FILL"]
+              }
+            }
           },
           "foreground": {
             "$value": "{color.gray.950}",
-            "$description": "Info badges and filled alerts. Use on feedback.info.solid.background."
+            "$description": "Info badges and filled alerts. Use on feedback.info.solid.background.",
+            "$extensions": {
+              "com.figma": {
+                "variableId": "VariableID:8226:1506",
+                "scopes": ["TEXT_FILL", "SHAPE_FILL", "STROKE_COLOR"]
+              }
+            }
           }
         }
       },
       "success": {
         "background": {
           "$value": "{color.green.950}",
-          "$description": "Success banner fill. Pair with feedback.success.foreground."
+          "$description": "Success banner fill. Pair with feedback.success.foreground.",
+          "$extensions": {
+            "com.figma": {
+              "variableId": "VariableID:8226:1507",
+              "scopes": ["FRAME_FILL", "SHAPE_FILL"]
+            }
+          }
         },
         "foreground": {
           "$value": "{color.green.300}",
-          "$description": "Success text and icons on feedback.success.background."
+          "$description": "Success text and icons on feedback.success.background.",
+          "$extensions": {
+            "com.figma": {
+              "variableId": "VariableID:8226:1508",
+              "scopes": ["TEXT_FILL", "SHAPE_FILL", "STROKE_COLOR"]
+            }
+          }
         },
         "border": {
           "$value": "{color.green.500}",
-          "$description": "Success banner border."
+          "$description": "Success banner border.",
+          "$extensions": {
+            "com.figma": {
+              "variableId": "VariableID:8226:1509",
+              "scopes": ["STROKE_COLOR"]
+            }
+          }
         },
         "solid": {
           "background": {
             "$value": "{color.green.400}",
-            "$description": "Success badges and filled alerts. Pair with feedback.success.solid.foreground."
+            "$description": "Success badges and filled alerts. Pair with feedback.success.solid.foreground.",
+            "$extensions": {
+              "com.figma": {
+                "variableId": "VariableID:8226:1510",
+                "scopes": ["FRAME_FILL", "SHAPE_FILL"]
+              }
+            }
           },
           "foreground": {
             "$value": "{color.green.950}",
-            "$description": "Success badges and filled alerts. Use on feedback.success.solid.background."
+            "$description": "Success badges and filled alerts. Use on feedback.success.solid.background.",
+            "$extensions": {
+              "com.figma": {
+                "variableId": "VariableID:8226:1511",
+                "scopes": ["TEXT_FILL", "SHAPE_FILL", "STROKE_COLOR"]
+              }
+            }
           }
         }
       },
       "warning": {
         "background": {
           "$value": "{color.yellow.950}",
-          "$description": "Warning banner fill. Pair with feedback.warning.foreground."
+          "$description": "Warning banner fill. Pair with feedback.warning.foreground.",
+          "$extensions": {
+            "com.figma": {
+              "variableId": "VariableID:8226:1512",
+              "scopes": ["FRAME_FILL", "SHAPE_FILL"]
+            }
+          }
         },
         "foreground": {
           "$value": "{color.yellow.200}",
-          "$description": "Warning text and icons on feedback.warning.background."
+          "$description": "Warning text and icons on feedback.warning.background.",
+          "$extensions": {
+            "com.figma": {
+              "variableId": "VariableID:8226:1513",
+              "scopes": ["TEXT_FILL", "SHAPE_FILL", "STROKE_COLOR"]
+            }
+          }
         },
         "border": {
           "$value": "{color.yellow.400}",
-          "$description": "Warning banner border."
+          "$description": "Warning banner border.",
+          "$extensions": {
+            "com.figma": {
+              "variableId": "VariableID:8226:1514",
+              "scopes": ["STROKE_COLOR"]
+            }
+          }
         },
         "solid": {
           "background": {
             "$value": "{color.yellow.300}",
-            "$description": "Warning badges and filled alerts. Pair with feedback.warning.solid.foreground."
+            "$description": "Warning badges and filled alerts. Pair with feedback.warning.solid.foreground.",
+            "$extensions": {
+              "com.figma": {
+                "variableId": "VariableID:8226:1515",
+                "scopes": ["FRAME_FILL", "SHAPE_FILL"]
+              }
+            }
           },
           "foreground": {
             "$value": "{color.gray.950}",
-            "$description": "Warning badges and filled alerts. Use on feedback.warning.solid.background."
+            "$description": "Warning badges and filled alerts. Use on feedback.warning.solid.background.",
+            "$extensions": {
+              "com.figma": {
+                "variableId": "VariableID:8226:1516",
+                "scopes": ["TEXT_FILL", "SHAPE_FILL", "STROKE_COLOR"]
+              }
+            }
           }
         }
       },
       "error": {
         "background": {
           "$value": "{color.red.950}",
-          "$description": "Error banner fill. Pair with feedback.error.foreground."
+          "$description": "Error banner fill. Pair with feedback.error.foreground.",
+          "$extensions": {
+            "com.figma": {
+              "variableId": "VariableID:8226:1517",
+              "scopes": ["FRAME_FILL", "SHAPE_FILL"]
+            }
+          }
         },
         "foreground": {
           "$value": "{color.red.400}",
-          "$description": "Error text and icons on feedback.error.background."
+          "$description": "Error text and icons on feedback.error.background.",
+          "$extensions": {
+            "com.figma": {
+              "variableId": "VariableID:8226:1518",
+              "scopes": ["TEXT_FILL", "SHAPE_FILL", "STROKE_COLOR"]
+            }
+          }
         },
         "border": {
           "$value": "{color.red.400}",
-          "$description": "Error banner border."
+          "$description": "Error banner border.",
+          "$extensions": {
+            "com.figma": {
+              "variableId": "VariableID:8226:1519",
+              "scopes": ["STROKE_COLOR"]
+            }
+          }
         },
         "solid": {
           "background": {
             "$value": "{color.red.500}",
-            "$description": "Error badges and filled alerts. Pair with feedback.error.solid.foreground."
+            "$description": "Error badges and filled alerts. Pair with feedback.error.solid.foreground.",
+            "$extensions": {
+              "com.figma": {
+                "variableId": "VariableID:8226:1520",
+                "scopes": ["FRAME_FILL", "SHAPE_FILL"]
+              }
+            }
           },
           "foreground": {
             "$value": "{color.gray.950}",
-            "$description": "Error badges and filled alerts. Use on feedback.error.solid.background."
+            "$description": "Error badges and filled alerts. Use on feedback.error.solid.background.",
+            "$extensions": {
+              "com.figma": {
+                "variableId": "VariableID:8226:1521",
+                "scopes": ["TEXT_FILL", "SHAPE_FILL", "STROKE_COLOR"]
+              }
+            }
           }
         }
       }
@@ -284,55 +632,127 @@
     "dataviz": {
       "single": {
         "$value": "{color.green.500}",
-        "$description": "Charts with exactly one series or category. Brand color. Never combine with dataviz.categorical.*."
+        "$description": "Charts with exactly one series or category. Brand color. Never combine with dataviz.categorical.*.",
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:8226:1522",
+            "scopes": ["FRAME_FILL", "SHAPE_FILL", "STROKE_COLOR"]
+          }
+        }
       },
       "categorical": {
         "1": {
           "$value": "{color.blue.300}",
-          "$description": "Series A. First series, primary hue."
+          "$description": "Series A. First series, primary hue.",
+          "$extensions": {
+            "com.figma": {
+              "variableId": "VariableID:8226:1523",
+              "scopes": ["FRAME_FILL", "SHAPE_FILL", "STROKE_COLOR"]
+            }
+          }
         },
         "2": {
           "$value": "{color.yellow.300}",
-          "$description": "Series B. Pairs with series A as the safest hue pair for color-vision deficiency."
+          "$description": "Series B. Pairs with series A as the safest hue pair for color-vision deficiency.",
+          "$extensions": {
+            "com.figma": {
+              "variableId": "VariableID:8226:1524",
+              "scopes": ["FRAME_FILL", "SHAPE_FILL", "STROKE_COLOR"]
+            }
+          }
         },
         "3": {
           "$value": "{color.blue.500}",
-          "$description": "Series C. Darker blue; always pair with a distinct marker, dash or pattern from series A."
+          "$description": "Series C. Darker blue; always pair with a distinct marker, dash or pattern from series A.",
+          "$extensions": {
+            "com.figma": {
+              "variableId": "VariableID:8226:1525",
+              "scopes": ["FRAME_FILL", "SHAPE_FILL", "STROKE_COLOR"]
+            }
+          }
         },
         "4": {
           "$value": "{color.gray.400}",
-          "$description": "Series D. Neutral; use for \"Other\" or \"Total\"."
+          "$description": "Series D. Neutral; use for \"Other\" or \"Total\".",
+          "$extensions": {
+            "com.figma": {
+              "variableId": "VariableID:8226:1526",
+              "scopes": ["FRAME_FILL", "SHAPE_FILL", "STROKE_COLOR"]
+            }
+          }
         },
         "5": {
           "$value": "{color.red.500}",
-          "$description": "Series E."
+          "$description": "Series E.",
+          "$extensions": {
+            "com.figma": {
+              "variableId": "VariableID:8226:1527",
+              "scopes": ["FRAME_FILL", "SHAPE_FILL", "STROKE_COLOR"]
+            }
+          }
         }
       },
       "sequential": {
         "1": {
           "$value": "{color.green.500}",
-          "$description": "Lowest magnitude."
+          "$description": "Lowest magnitude.",
+          "$extensions": {
+            "com.figma": {
+              "variableId": "VariableID:8226:1528",
+              "scopes": ["FRAME_FILL", "SHAPE_FILL", "STROKE_COLOR"]
+            }
+          }
         },
         "2": {
           "$value": "{color.green.400}",
-          "$description": "Low-mid magnitude."
+          "$description": "Low-mid magnitude.",
+          "$extensions": {
+            "com.figma": {
+              "variableId": "VariableID:8226:1529",
+              "scopes": ["FRAME_FILL", "SHAPE_FILL", "STROKE_COLOR"]
+            }
+          }
         },
         "3": {
           "$value": "{color.green.300}",
-          "$description": "Mid magnitude."
+          "$description": "Mid magnitude.",
+          "$extensions": {
+            "com.figma": {
+              "variableId": "VariableID:8226:1530",
+              "scopes": ["FRAME_FILL", "SHAPE_FILL", "STROKE_COLOR"]
+            }
+          }
         },
         "4": {
           "$value": "{color.green.200}",
-          "$description": "High-mid magnitude."
+          "$description": "High-mid magnitude.",
+          "$extensions": {
+            "com.figma": {
+              "variableId": "VariableID:8226:1531",
+              "scopes": ["FRAME_FILL", "SHAPE_FILL", "STROKE_COLOR"]
+            }
+          }
         },
         "5": {
           "$value": "{color.green.100}",
-          "$description": "Highest magnitude."
+          "$description": "Highest magnitude.",
+          "$extensions": {
+            "com.figma": {
+              "variableId": "VariableID:8226:1532",
+              "scopes": ["FRAME_FILL", "SHAPE_FILL", "STROKE_COLOR"]
+            }
+          }
         }
       },
       "gridline": {
         "$value": "{color.gray.800}",
-        "$description": "Chart gridlines and tick rules. Decorative; values must also be labeled."
+        "$description": "Chart gridlines and tick rules. Decorative; values must also be labeled.",
+        "$extensions": {
+          "com.figma": {
+            "variableId": "VariableID:8226:1533",
+            "scopes": ["FRAME_FILL", "SHAPE_FILL", "STROKE_COLOR"]
+          }
+        }
       }
     }
   }
