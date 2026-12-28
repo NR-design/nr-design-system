@@ -139,23 +139,23 @@ Role-based aliases. **Components and agents reference only these tokens.** Each 
 | `feedback.info.background` | `blue.100` (#e6f0f9) | `blue.950` (#001c35) | Info banner fill. | n/a |
 | `feedback.info.foreground` | `blue.950` (#001c35) | `blue.400` (#90afcd) | Info text and icons on feedback.info.background. | 14.9 / 7.6 on feedback.info.background |
 | `feedback.info.border` | `blue.700` (#275d8c) | `blue.400` (#90afcd) | Info banner border. | 6.5 / 7.5 on surface.default; 5.8 on surface.subtle; 4.2 on surface.muted and surface.raised (dark) |
+| `feedback.info.solid.background` | `blue.700` (#275d8c) | `blue.500` (#6d93b8) | Info badges and filled alerts. | n/a |
+| `feedback.info.solid.foreground` | `white` (#ffffff) | `gray.950` (#1b1b1b) | Info badges and filled alerts. | 6.9 / 5.3 on feedback.info.solid.background |
 | `feedback.success.background` | `green.100` (#e6f2ef) | `green.950` (#00201c) | Success banner fill. | n/a |
 | `feedback.success.foreground` | `green.800` (#1a4f47) | `green.300` (#b1cfc9) | Success text and icons on feedback.success.background. | 8.1 / 10.3 on feedback.success.background |
 | `feedback.success.border` | `green.600` (#3f7f75) | `green.500` (#689b92) | Success banner border. | 4.4 / 5.5 on surface.default |
+| `feedback.success.solid.background` | `green.700` (#2e6960) | `green.400` (#8cb5ad) | Success badges and filled alerts. | n/a |
+| `feedback.success.solid.foreground` | `white` (#ffffff) | `green.950` (#00201c) | Success badges and filled alerts. | 6.4 / 7.6 on feedback.success.solid.background |
 | `feedback.warning.background` | `yellow.50` (#fff5e7) | `yellow.950` (#261700) | Warning banner fill. | n/a |
 | `feedback.warning.foreground` | `yellow.800` (#5c3f00) | `yellow.200` (#ffd799) | Warning text and icons on feedback.warning.background. | 9.0 / 12.8 on feedback.warning.background |
 | `feedback.warning.border` | `yellow.600` (#996a00) | `yellow.400` (#db9e27) | Warning banner border. | 4.4 / 7.3 on surface.default; 4.1 / 5.6 on surface.subtle; 3.5 / 4.1 on surface.muted |
+| `feedback.warning.solid.background` | `yellow.300` (#ffbc42) | `yellow.300` (#ffbc42) | Warning badges and filled alerts. | n/a |
+| `feedback.warning.solid.foreground` | `gray.950` (#1b1b1b) | `gray.950` (#1b1b1b) | Warning badges and filled alerts. | 10.3 / 10.3 on feedback.warning.solid.background |
 | `feedback.error.background` | `red.100` (#ffe9e5) | `red.950` (#3b0000) | Error banner fill. | n/a |
 | `feedback.error.foreground` | `red.950` (#3b0000) | `red.400` (#dd958b) | Error text and icons on feedback.error.background. | 15.2 / 7.4 on feedback.error.background |
 | `feedback.error.border` | `red.700` (#a3342b) | `red.400` (#dd958b) | Error banner border. | 6.4 / 7.2 on surface.default; 5.5 on surface.subtle; 4.0 on surface.muted and surface.raised (dark) |
-| `feedback.success.solid.background` | `green.700` (#2e6960) | `green.400` (#8cb5ad) | Success badges and filled alerts. | n/a |
-| `feedback.success.solid.foreground` | `white` (#ffffff) | `green.950` (#00201c) | Success badges and filled alerts. | 6.4 / 7.6 on feedback.success.solid.background |
-| `feedback.warning.solid.background` | `yellow.300` (#ffbc42) | `yellow.300` (#ffbc42) | Warning badges and filled alerts. | n/a |
-| `feedback.warning.solid.foreground` | `gray.950` (#1b1b1b) | `gray.950` (#1b1b1b) | Warning badges and filled alerts. | 10.3 / 10.3 on feedback.warning.solid.background |
 | `feedback.error.solid.background` | `red.700` (#a3342b) | `red.500` (#ca7368) | Error badges and filled alerts. | n/a |
 | `feedback.error.solid.foreground` | `white` (#ffffff) | `gray.950` (#1b1b1b) | Error badges and filled alerts. | 6.8 / 5.1 on feedback.error.solid.background |
-| `feedback.info.solid.background` | `blue.700` (#275d8c) | `blue.500` (#6d93b8) | Info badges and filled alerts. | n/a |
-| `feedback.info.solid.foreground` | `white` (#ffffff) | `gray.950` (#1b1b1b) | Info badges and filled alerts. | 6.9 / 5.3 on feedback.info.solid.background |
 
 ### Data visualization
 
