@@ -11,6 +11,7 @@ driven by W3C DTCG design tokens.
 ├── tokens/
 │   ├── primitives/        # Authored raw DTCG values (color; typography font families only). Other categories reference Tailwind
 │   ├── semantic/          # Purpose-named aliases that reference primitives
+│   ├── pairings/          # Valid foreground/background pairs with contrast targets (not token files)
 │   └── dist/              # GENERATED CSS vars + TS constants — never hand-edit
 ├── src/
 │   ├── components/

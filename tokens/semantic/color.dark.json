@@ -95,7 +95,7 @@
             "alpha": 0.06,
             "hex": "#ffffff"
           },
-          "$description": "Hover fill for list rows, menu items and cards. Overlay composited on the surface below. Source (light/dark): color.gray.950/White",
+          "$description": "Hover fill for list rows, menu items and cards. Overlay composited on the surface below. Source (light/dark): color.gray.950/White. Do not use over surface.muted with text.secondary or icon.subtle.",
           "$extensions": {
             "com.figma": {
               "variableId": "VariableID:8226:1472",
@@ -222,7 +222,7 @@
       },
       "subtle": {
         "$value": "{color.gray.400}",
-        "$description": "De-emphasized icons.",
+        "$description": "De-emphasized icons. Do not use for text; use text.secondary.",
         "$extensions": {
           "com.figma": {
             "variableId": "VariableID:8226:1484",
@@ -232,7 +232,7 @@
       },
       "brand": {
         "$value": "{color.green.400}",
-        "$description": "Brand-colored icons.",
+        "$description": "Brand-colored icons. Do not use for text; use text.brand.",
         "$extensions": {
           "com.figma": {
             "variableId": "VariableID:8226:1485",
@@ -254,7 +254,7 @@
     "border": {
       "default": {
         "$value": "{color.green.900}",
-        "$description": "Dividers and decorative borders. Not sufficient alone to identify an input.",
+        "$description": "Dividers and decorative borders. Not sufficient alone to identify an input. Do not use for control outlines or chart gridlines; use border.strong or dataviz.gridline.",
         "$extensions": {
           "com.figma": {
             "variableId": "VariableID:8226:1487",
@@ -307,7 +307,7 @@
       "primary": {
         "default": {
           "$value": "{color.green.400}",
-          "$description": "Primary button fill. Pair with action.primary.on.",
+          "$description": "Primary button fill. Pair with action.primary.on. Do not use for text; use text.brand.",
           "$extensions": {
             "com.figma": {
               "variableId": "VariableID:8226:1492",
@@ -401,7 +401,7 @@
         },
         "foreground": {
           "$value": "{color.gray.700}",
-          "$description": "Disabled control text and icons.",
+          "$description": "Disabled control text and icons. Do not use for readable content.",
           "$extensions": {
             "com.figma": {
               "variableId": "VariableID:8226:1501",
@@ -425,7 +425,7 @@
         },
         "foreground": {
           "$value": "{color.blue.400}",
-          "$description": "Info text and icons on feedback.info.background.",
+          "$description": "Info text and icons on feedback.info.background. Do not use on surface.muted or surface.raised.",
           "$extensions": {
             "com.figma": {
               "variableId": "VariableID:8226:1503",
@@ -435,7 +435,7 @@
         },
         "border": {
           "$value": "{color.blue.400}",
-          "$description": "Info banner border.",
+          "$description": "Info banner border. Do not use for text; use feedback.info.foreground.",
           "$extensions": {
             "com.figma": {
               "variableId": "VariableID:8226:1504",
@@ -489,7 +489,7 @@
         },
         "border": {
           "$value": "{color.green.500}",
-          "$description": "Success banner border.",
+          "$description": "Success banner border. Do not use for text; use feedback.success.foreground.",
           "$extensions": {
             "com.figma": {
               "variableId": "VariableID:8226:1509",
@@ -543,7 +543,7 @@
         },
         "border": {
           "$value": "{color.yellow.400}",
-          "$description": "Warning banner border.",
+          "$description": "Warning banner border. Do not use for text; use feedback.warning.foreground.",
           "$extensions": {
             "com.figma": {
               "variableId": "VariableID:8226:1514",
@@ -587,7 +587,7 @@
         },
         "foreground": {
           "$value": "{color.red.400}",
-          "$description": "Error text and icons on feedback.error.background.",
+          "$description": "Error text and icons on feedback.error.background. Do not use on surface.muted or surface.raised.",
           "$extensions": {
             "com.figma": {
               "variableId": "VariableID:8226:1518",
@@ -597,7 +597,7 @@
         },
         "border": {
           "$value": "{color.red.400}",
-          "$description": "Error banner border.",
+          "$description": "Error banner border. Do not use for text; use feedback.error.foreground.",
           "$extensions": {
             "com.figma": {
               "variableId": "VariableID:8226:1519",
@@ -608,7 +608,7 @@
         "solid": {
           "background": {
             "$value": "{color.red.500}",
-            "$description": "Error badges and filled alerts. Pair with feedback.error.solid.foreground.",
+            "$description": "Error badges and filled alerts. Pair with feedback.error.solid.foreground. Do not use for buttons.",
             "$extensions": {
               "com.figma": {
                 "variableId": "VariableID:8226:1520",
@@ -632,7 +632,7 @@
     "dataviz": {
       "single": {
         "$value": "{color.green.500}",
-        "$description": "Charts with exactly one series or category. Brand color. Never combine with dataviz.categorical.*.",
+        "$description": "Charts with exactly one series or category. Brand color. Never combine with dataviz.categorical.*. Do not use for chart text; use text.primary or text.secondary.",
         "$extensions": {
           "com.figma": {
             "variableId": "VariableID:8226:1522",
@@ -653,7 +653,7 @@
         },
         "2": {
           "$value": "{color.yellow.300}",
-          "$description": "Series B. Pairs with series A as the safest hue pair for color-vision deficiency.",
+          "$description": "Series B. Pairs with series A as the safest hue pair for color-vision deficiency. Do not use for chart text; use text.primary or text.secondary.",
           "$extensions": {
             "com.figma": {
               "variableId": "VariableID:8226:1524",
@@ -663,7 +663,7 @@
         },
         "3": {
           "$value": "{color.blue.500}",
-          "$description": "Series C. Darker blue; always pair with a distinct marker, dash or pattern from series A.",
+          "$description": "Series C. Darker blue; always pair with a distinct marker, dash or pattern from series A. Do not use on surface.muted or surface.raised.",
           "$extensions": {
             "com.figma": {
               "variableId": "VariableID:8226:1525",
@@ -673,7 +673,7 @@
         },
         "4": {
           "$value": "{color.gray.400}",
-          "$description": "Series D. Neutral; use for \"Other\" or \"Total\".",
+          "$description": "Series D. Neutral; use for \"Other\" or \"Total\". Do not use for chart text; use text.primary or text.secondary.",
           "$extensions": {
             "com.figma": {
               "variableId": "VariableID:8226:1526",
@@ -683,7 +683,7 @@
         },
         "5": {
           "$value": "{color.red.500}",
-          "$description": "Series E.",
+          "$description": "Series E. Do not use on surface.muted or surface.raised.",
           "$extensions": {
             "com.figma": {
               "variableId": "VariableID:8226:1527",
@@ -695,7 +695,7 @@
       "sequential": {
         "1": {
           "$value": "{color.green.500}",
-          "$description": "Lowest magnitude.",
+          "$description": "Lowest magnitude. Do not use for chart text; use text.primary or text.secondary.",
           "$extensions": {
             "com.figma": {
               "variableId": "VariableID:8226:1528",
