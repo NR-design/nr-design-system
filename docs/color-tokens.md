@@ -89,13 +89,13 @@ Role-based aliases. **Components and agents reference only these tokens.** Each 
 
 | Token | Light | Dark | Use | Contrast (light / dark) |
 | --- | --- | --- | --- | --- |
-| `text.primary` | `gray.950` (#1b1b1b) | `gray.100` (#eeeeee) | Default body and heading text. | 16.1 / 14.8 on surface.default; 14.8 / 11.4 on surface.subtle; 12.8 / 8.3 on surface.muted |
-| `text.secondary` | `gray.700` (#5d5d5d) | `gray.300` (#c7c7c7) | Supporting text, captions, helper text. | 6.1 / 10.2 on surface.default; 5.7 / 7.8 on surface.subtle; 4.9 / 5.7 on surface.muted |
+| `text.primary` | `gray.950` (#1b1b1b) | `gray.100` (#eeeeee) | Default body and heading text. | 16.1 / 14.8 on surface.default; 14.8 / 11.4 on surface.subtle; 12.8 / 8.3 on surface.muted; 15.0 / 14.8 on surface.brand-subtle |
+| `text.secondary` | `gray.700` (#5d5d5d) | `gray.300` (#c7c7c7) | Supporting text, captions, helper text. | 6.1 / 10.2 on surface.default; 5.7 / 7.8 on surface.subtle; 4.9 / 5.7 on surface.muted; 5.7 / 10.2 on surface.brand-subtle; 4.9 / 7.9 on surface.interactive.selected |
 | `text.placeholder` | `gray.700` (#5d5d5d) | `gray.400` (#ababab) | Placeholder text in inputs. Use only on `surface.input`. | 6.6 / 7.5 on surface.input |
 | `text.disabled` | `gray.400` (#ababab) | `gray.700` (#5d5d5d) | Disabled text. Exempt from contrast requirements; do not use for readable content. | exempt |
 | `text.inverse` | `gray.100` (#eeeeee) | `gray.950` (#1b1b1b) | Text on surface.inverse. | 14.8 / 14.8 on surface.inverse |
 | `text.brand` | `green.700` (#2e6960) | `green.300` (#b1cfc9) | Brand-colored text such as eyebrows and emphasized labels. | 5.9 / 10.4 on surface.default; 5.5 / 7.9 on surface.subtle; 4.7 / 5.8 on surface.muted; 6.4 / 5.8 on surface.raised; 5.5 / 10.3 on surface.brand-subtle |
-| `text.link` | `green.900` (#053630) | `green.300` (#b1cfc9) | Inline links. Always pair with an underline or another non-color cue. | 12.4 / 10.4 on surface.default; 11.5 / 7.9 on surface.subtle |
+| `text.link` | `green.900` (#053630) | `green.300` (#b1cfc9) | Inline links. Always pair with an underline or another non-color cue. | 12.4 / 10.4 on surface.default; 11.5 / 7.9 on surface.subtle; 9.9 / 5.8 on surface.muted; 13.3 / 5.8 on surface.raised; 11.6 / 10.3 on surface.brand-subtle |
 | `text.selection.background` | `yellow.200` (#ffd799) | `yellow.700` (#7c5500) | Highlighted text. | n/a |
 | `text.selection.foreground` | `gray.950` (#1b1b1b) | `gray.100` (#eeeeee) | Text inside a selection. | 12.7 / 5.7 on text.selection.background |
 
@@ -103,9 +103,9 @@ Role-based aliases. **Components and agents reference only these tokens.** Each 
 
 | Token | Light | Dark | Use | Contrast (light / dark) |
 | --- | --- | --- | --- | --- |
-| `icon.default` | `gray.950` (#1b1b1b) | `gray.100` (#eeeeee) | Default icon color. | n/a |
-| `icon.subtle` | `gray.600` (#747474) | `gray.400` (#ababab) | De-emphasized icons. Do not use for text; use `text.secondary`. | 4.4 / 7.5 on surface.default; 4.0 / 5.7 on surface.subtle; 3.5 / 4.2 on surface.muted |
-| `icon.brand` | `green.600` (#3f7f75) | `green.400` (#8cb5ad) | Brand-colored icons. Do not use for text; use `text.brand`. | 4.4 / 7.7 on surface.default |
+| `icon.default` | `gray.950` (#1b1b1b) | `gray.100` (#eeeeee) | Default icon color. | 16.1 / 14.8 on surface.default; 14.8 / 11.4 on surface.subtle; 12.8 / 8.3 on surface.muted; 17.2 / 8.3 on surface.raised; 15.0 / 14.8 on surface.brand-subtle; 17.2 / 14.8 on surface.input; 12.9 / 11.5 on surface.interactive.selected |
+| `icon.subtle` | `gray.600` (#747474) | `gray.400` (#ababab) | De-emphasized icons. Do not use for text; use `text.secondary`. | 4.4 / 7.5 on surface.default; 4.0 / 5.7 on surface.subtle; 3.5 / 4.2 on surface.muted; 4.7 / 4.2 on surface.raised; 4.1 / 7.5 on surface.brand-subtle; 4.7 / 7.5 on surface.input; 3.5 / 5.8 on surface.interactive.selected |
+| `icon.brand` | `green.600` (#3f7f75) | `green.400` (#8cb5ad) | Brand-colored icons. Do not use for text; use `text.brand`. | 4.4 / 7.7 on surface.default; 4.0 / 5.9 on surface.subtle; 3.5 / 4.3 on surface.muted; 4.7 / 4.3 on surface.raised; 4.1 / 7.6 on surface.brand-subtle; 3.5 / 5.9 on surface.interactive.selected |
 | `icon.inverse` | `gray.100` (#eeeeee) | `gray.950` (#1b1b1b) | Icons on surface.inverse. | 14.8 / 14.8 on surface.inverse |
 
 ### Border
@@ -113,10 +113,10 @@ Role-based aliases. **Components and agents reference only these tokens.** Each 
 | Token | Light | Dark | Use | Contrast (light / dark) |
 | --- | --- | --- | --- | --- |
 | `border.default` | `green.200` (#cfe3df) | `green.900` (#053630) | Dividers and decorative borders. Not sufficient alone to identify an input. Do not use for control outlines or chart gridlines; use `border.strong` or `dataviz.gridline`. | n/a |
-| `border.strong` | `gray.600` (#747474) | `gray.400` (#ababab) | Input, checkbox and control outlines. Needs 3:1 non-text contrast. | 4.4 / 7.5 on surface.default; 4.0 / 5.7 on surface.subtle; 3.5 / 4.2 on surface.muted |
+| `border.strong` | `gray.600` (#747474) | `gray.400` (#ababab) | Input, checkbox and control outlines. Needs 3:1 non-text contrast. | 4.4 / 7.5 on surface.default; 4.0 / 5.7 on surface.subtle; 3.5 / 4.2 on surface.muted; 4.1 / 7.5 on surface.brand-subtle |
 | `border.disabled` | `gray.200` (#dedede) | `gray.800` (#454545) | Border on disabled controls. | exempt |
-| `border.brand` | `green.600` (#3f7f75) | `green.400` (#8cb5ad) | Selected or brand-emphasized borders. | 4.4 / 7.7 on surface.default |
-| `border.focus` | `green.800` (#1a4f47) | `yellow.300` (#ffbc42) | Keyboard focus ring. Draw with a 2px gap between ring and component so it is measured against the surface, not the component fill. | 8.7 / 10.3 on surface.default; 8.0 / 7.9 on surface.subtle; 6.9 / 5.7 on surface.muted |
+| `border.brand` | `green.600` (#3f7f75) | `green.400` (#8cb5ad) | Selected or brand-emphasized borders. | 4.4 / 7.7 on surface.default; 4.0 / 5.9 on surface.subtle; 3.5 / 4.3 on surface.muted; 4.7 / 4.3 on surface.raised; 4.1 / 7.6 on surface.brand-subtle; 4.7 / 7.7 on surface.input |
+| `border.focus` | `green.800` (#1a4f47) | `yellow.300` (#ffbc42) | Keyboard focus ring. Draw with a 2px gap between ring and component so it is measured against the surface, not the component fill. | 8.7 / 10.3 on surface.default; 8.0 / 7.9 on surface.subtle; 6.9 / 5.7 on surface.muted; 9.3 / 5.7 on surface.raised; 8.1 / 10.2 on surface.brand-subtle; 9.3 / 10.3 on surface.input |
 
 ### Action (buttons and controls)
 
@@ -139,22 +139,22 @@ Role-based aliases. **Components and agents reference only these tokens.** Each 
 | --- | --- | --- | --- | --- |
 | `feedback.info.background` | `blue.100` (#e6f0f9) | `blue.950` (#001c35) | Info banner fill. | n/a |
 | `feedback.info.foreground` | `blue.950` (#001c35) | `blue.400` (#90afcd) | Info text and icons on feedback.info.background. Do not use on `surface.muted` or `surface.raised`. | 14.9 / 7.6 on feedback.info.background |
-| `feedback.info.border` | `blue.700` (#275d8c) | `blue.400` (#90afcd) | Info banner border. Do not use for text; use `feedback.info.foreground`. | 6.5 / 7.5 on surface.default; 5.8 on surface.subtle; 4.2 on surface.muted and surface.raised (dark) |
+| `feedback.info.border` | `blue.700` (#275d8c) | `blue.400` (#90afcd) | Info banner border. Do not use for text; use `feedback.info.foreground`. | 6.5 / 7.5 on surface.default; 6.0 / 5.8 on surface.subtle; 5.2 / 4.2 on surface.muted; 6.9 / 4.2 on surface.raised |
 | `feedback.info.solid.background` | `blue.700` (#275d8c) | `blue.500` (#6d93b8) | Info badges and filled alerts. | n/a |
 | `feedback.info.solid.foreground` | `white` (#ffffff) | `gray.950` (#1b1b1b) | Info badges and filled alerts. | 6.9 / 5.3 on feedback.info.solid.background |
 | `feedback.success.background` | `green.100` (#e6f2ef) | `green.950` (#00201c) | Success banner fill. | n/a |
 | `feedback.success.foreground` | `green.800` (#1a4f47) | `green.300` (#b1cfc9) | Success text and icons on feedback.success.background. | 8.1 / 10.3 on feedback.success.background |
-| `feedback.success.border` | `green.600` (#3f7f75) | `green.500` (#689b92) | Success banner border. Do not use for text; use `feedback.success.foreground`. | 4.4 / 5.5 on surface.default |
+| `feedback.success.border` | `green.600` (#3f7f75) | `green.500` (#689b92) | Success banner border. Do not use for text; use `feedback.success.foreground`. | 4.4 / 5.5 on surface.default; 4.0 / 4.2 on surface.subtle; 3.5 / 3.1 on surface.muted; 4.7 / 3.1 on surface.raised |
 | `feedback.success.solid.background` | `green.700` (#2e6960) | `green.400` (#8cb5ad) | Success badges and filled alerts. | n/a |
 | `feedback.success.solid.foreground` | `white` (#ffffff) | `green.950` (#00201c) | Success badges and filled alerts. | 6.4 / 7.6 on feedback.success.solid.background |
 | `feedback.warning.background` | `yellow.50` (#fff5e7) | `yellow.950` (#261700) | Warning banner fill. | n/a |
 | `feedback.warning.foreground` | `yellow.800` (#5c3f00) | `yellow.200` (#ffd799) | Warning text and icons on feedback.warning.background. | 9.0 / 12.8 on feedback.warning.background |
-| `feedback.warning.border` | `yellow.600` (#996a00) | `yellow.400` (#db9e27) | Warning banner border. Do not use for text; use `feedback.warning.foreground`. | 4.4 / 7.3 on surface.default; 4.1 / 5.6 on surface.subtle; 3.5 / 4.1 on surface.muted |
+| `feedback.warning.border` | `yellow.600` (#996a00) | `yellow.400` (#db9e27) | Warning banner border. Do not use for text; use `feedback.warning.foreground`. | 4.4 / 7.3 on surface.default; 4.1 / 5.6 on surface.subtle; 3.5 / 4.1 on surface.muted; 4.8 / 4.1 on surface.raised |
 | `feedback.warning.solid.background` | `yellow.300` (#ffbc42) | `yellow.300` (#ffbc42) | Warning badges and filled alerts. | n/a |
 | `feedback.warning.solid.foreground` | `gray.950` (#1b1b1b) | `gray.950` (#1b1b1b) | Warning badges and filled alerts. | 10.3 / 10.3 on feedback.warning.solid.background |
 | `feedback.error.background` | `red.100` (#ffe9e5) | `red.950` (#3b0000) | Error banner fill. | n/a |
 | `feedback.error.foreground` | `red.950` (#3b0000) | `red.400` (#dd958b) | Error text and icons on feedback.error.background. Do not use on `surface.muted` or `surface.raised`. | 15.2 / 7.4 on feedback.error.background |
-| `feedback.error.border` | `red.700` (#a3342b) | `red.400` (#dd958b) | Error banner border. Do not use for text; use `feedback.error.foreground`. | 6.4 / 7.2 on surface.default; 5.5 on surface.subtle; 4.0 on surface.muted and surface.raised (dark) |
+| `feedback.error.border` | `red.700` (#a3342b) | `red.400` (#dd958b) | Error banner border. Do not use for text; use `feedback.error.foreground`. | 6.4 / 7.2 on surface.default; 5.9 / 5.5 on surface.subtle; 5.1 / 4.0 on surface.muted; 6.8 / 4.0 on surface.raised |
 | `feedback.error.solid.background` | `red.700` (#a3342b) | `red.500` (#ca7368) | Error badges and filled alerts. Do not use for buttons. | n/a |
 | `feedback.error.solid.foreground` | `white` (#ffffff) | `gray.950` (#1b1b1b) | Error badges and filled alerts. | 6.8 / 5.1 on feedback.error.solid.background |
 
