@@ -1,0 +1,444 @@
+{
+  "description": "Valid color pairings. Every pair meets minRatio in both light and dark mode. A pairing that is not listed is not approved. Format: docs/token-conventions.md, section 4.",
+  "pairs": [
+    {
+      "foreground": "color.text.primary",
+      "use": "text",
+      "minRatio": 4.5,
+      "backgrounds": [
+        "color.surface.default",
+        "color.surface.subtle",
+        "color.surface.muted",
+        "color.surface.raised",
+        "color.surface.brand-subtle",
+        "color.surface.input",
+        "color.surface.interactive.selected"
+      ],
+      "hoverBackgrounds": [
+        "color.surface.default",
+        "color.surface.subtle",
+        "color.surface.muted",
+        "color.surface.raised",
+        "color.surface.brand-subtle"
+      ]
+    },
+    {
+      "foreground": "color.text.secondary",
+      "use": "text",
+      "minRatio": 4.5,
+      "backgrounds": [
+        "color.surface.default",
+        "color.surface.subtle",
+        "color.surface.muted",
+        "color.surface.raised",
+        "color.surface.brand-subtle",
+        "color.surface.input",
+        "color.surface.interactive.selected"
+      ],
+      "hoverBackgrounds": [
+        "color.surface.default",
+        "color.surface.subtle",
+        "color.surface.raised",
+        "color.surface.brand-subtle"
+      ]
+    },
+    {
+      "foreground": "color.text.placeholder",
+      "use": "text",
+      "minRatio": 4.5,
+      "backgrounds": [
+        "color.surface.input"
+      ]
+    },
+    {
+      "foreground": "color.text.inverse",
+      "use": "text",
+      "minRatio": 4.5,
+      "backgrounds": [
+        "color.surface.inverse"
+      ]
+    },
+    {
+      "foreground": "color.text.brand",
+      "use": "text",
+      "minRatio": 4.5,
+      "backgrounds": [
+        "color.surface.default",
+        "color.surface.subtle",
+        "color.surface.muted",
+        "color.surface.raised",
+        "color.surface.brand-subtle"
+      ]
+    },
+    {
+      "foreground": "color.text.link",
+      "use": "text",
+      "minRatio": 4.5,
+      "backgrounds": [
+        "color.surface.default",
+        "color.surface.subtle",
+        "color.surface.muted",
+        "color.surface.raised",
+        "color.surface.brand-subtle"
+      ]
+    },
+    {
+      "foreground": "color.text.selection.foreground",
+      "use": "text",
+      "minRatio": 4.5,
+      "backgrounds": [
+        "color.text.selection.background"
+      ]
+    },
+    {
+      "foreground": "color.icon.default",
+      "use": "non-text",
+      "minRatio": 3,
+      "backgrounds": [
+        "color.surface.default",
+        "color.surface.subtle",
+        "color.surface.muted",
+        "color.surface.raised",
+        "color.surface.brand-subtle",
+        "color.surface.input",
+        "color.surface.interactive.selected"
+      ],
+      "hoverBackgrounds": [
+        "color.surface.default",
+        "color.surface.subtle",
+        "color.surface.muted",
+        "color.surface.raised",
+        "color.surface.brand-subtle"
+      ]
+    },
+    {
+      "foreground": "color.icon.subtle",
+      "use": "non-text",
+      "minRatio": 3,
+      "backgrounds": [
+        "color.surface.default",
+        "color.surface.subtle",
+        "color.surface.muted",
+        "color.surface.raised",
+        "color.surface.brand-subtle",
+        "color.surface.input",
+        "color.surface.interactive.selected"
+      ],
+      "hoverBackgrounds": [
+        "color.surface.default",
+        "color.surface.subtle",
+        "color.surface.raised",
+        "color.surface.brand-subtle"
+      ]
+    },
+    {
+      "foreground": "color.icon.brand",
+      "use": "non-text",
+      "minRatio": 3,
+      "backgrounds": [
+        "color.surface.default",
+        "color.surface.subtle",
+        "color.surface.muted",
+        "color.surface.raised",
+        "color.surface.brand-subtle",
+        "color.surface.interactive.selected"
+      ]
+    },
+    {
+      "foreground": "color.icon.inverse",
+      "use": "non-text",
+      "minRatio": 3,
+      "backgrounds": [
+        "color.surface.inverse"
+      ]
+    },
+    {
+      "foreground": "color.border.strong",
+      "use": "non-text",
+      "minRatio": 3,
+      "backgrounds": [
+        "color.surface.default",
+        "color.surface.subtle",
+        "color.surface.muted",
+        "color.surface.raised",
+        "color.surface.brand-subtle",
+        "color.surface.input"
+      ]
+    },
+    {
+      "foreground": "color.border.brand",
+      "use": "non-text",
+      "minRatio": 3,
+      "backgrounds": [
+        "color.surface.default",
+        "color.surface.subtle",
+        "color.surface.muted",
+        "color.surface.raised",
+        "color.surface.brand-subtle",
+        "color.surface.input"
+      ]
+    },
+    {
+      "foreground": "color.border.focus",
+      "use": "non-text",
+      "minRatio": 3,
+      "backgrounds": [
+        "color.surface.default",
+        "color.surface.subtle",
+        "color.surface.muted",
+        "color.surface.raised",
+        "color.surface.brand-subtle",
+        "color.surface.input"
+      ]
+    },
+    {
+      "foreground": "color.action.primary.on",
+      "use": "text",
+      "minRatio": 4.5,
+      "backgrounds": [
+        "color.action.primary.default",
+        "color.action.primary.hover",
+        "color.action.primary.pressed"
+      ]
+    },
+    {
+      "foreground": "color.action.secondary.on",
+      "use": "text",
+      "minRatio": 4.5,
+      "backgrounds": [
+        "color.action.secondary.default",
+        "color.action.secondary.hover",
+        "color.action.secondary.pressed"
+      ]
+    },
+    {
+      "foreground": "color.feedback.info.foreground",
+      "use": "text",
+      "minRatio": 4.5,
+      "backgrounds": [
+        "color.feedback.info.background"
+      ]
+    },
+    {
+      "foreground": "color.feedback.info.border",
+      "use": "non-text",
+      "minRatio": 3,
+      "backgrounds": [
+        "color.surface.default",
+        "color.surface.subtle",
+        "color.surface.muted",
+        "color.surface.raised"
+      ]
+    },
+    {
+      "foreground": "color.feedback.info.solid.foreground",
+      "use": "text",
+      "minRatio": 4.5,
+      "backgrounds": [
+        "color.feedback.info.solid.background"
+      ]
+    },
+    {
+      "foreground": "color.feedback.success.foreground",
+      "use": "text",
+      "minRatio": 4.5,
+      "backgrounds": [
+        "color.feedback.success.background"
+      ]
+    },
+    {
+      "foreground": "color.feedback.success.border",
+      "use": "non-text",
+      "minRatio": 3,
+      "backgrounds": [
+        "color.surface.default",
+        "color.surface.subtle",
+        "color.surface.muted",
+        "color.surface.raised"
+      ]
+    },
+    {
+      "foreground": "color.feedback.success.solid.foreground",
+      "use": "text",
+      "minRatio": 4.5,
+      "backgrounds": [
+        "color.feedback.success.solid.background"
+      ]
+    },
+    {
+      "foreground": "color.feedback.warning.foreground",
+      "use": "text",
+      "minRatio": 4.5,
+      "backgrounds": [
+        "color.feedback.warning.background"
+      ]
+    },
+    {
+      "foreground": "color.feedback.warning.border",
+      "use": "non-text",
+      "minRatio": 3,
+      "backgrounds": [
+        "color.surface.default",
+        "color.surface.subtle",
+        "color.surface.muted",
+        "color.surface.raised"
+      ]
+    },
+    {
+      "foreground": "color.feedback.warning.solid.foreground",
+      "use": "text",
+      "minRatio": 4.5,
+      "backgrounds": [
+        "color.feedback.warning.solid.background"
+      ]
+    },
+    {
+      "foreground": "color.feedback.error.foreground",
+      "use": "text",
+      "minRatio": 4.5,
+      "backgrounds": [
+        "color.feedback.error.background"
+      ]
+    },
+    {
+      "foreground": "color.feedback.error.border",
+      "use": "non-text",
+      "minRatio": 3,
+      "backgrounds": [
+        "color.surface.default",
+        "color.surface.subtle",
+        "color.surface.muted",
+        "color.surface.raised"
+      ]
+    },
+    {
+      "foreground": "color.feedback.error.solid.foreground",
+      "use": "text",
+      "minRatio": 4.5,
+      "backgrounds": [
+        "color.feedback.error.solid.background"
+      ]
+    },
+    {
+      "foreground": "color.dataviz.single",
+      "use": "non-text",
+      "minRatio": 3,
+      "backgrounds": [
+        "color.surface.default",
+        "color.surface.subtle"
+      ]
+    },
+    {
+      "foreground": "color.dataviz.categorical.1",
+      "use": "non-text",
+      "minRatio": 3,
+      "backgrounds": [
+        "color.surface.default",
+        "color.surface.subtle"
+      ]
+    },
+    {
+      "foreground": "color.dataviz.categorical.2",
+      "use": "non-text",
+      "minRatio": 3,
+      "backgrounds": [
+        "color.surface.default",
+        "color.surface.subtle"
+      ]
+    },
+    {
+      "foreground": "color.dataviz.categorical.3",
+      "use": "non-text",
+      "minRatio": 3,
+      "backgrounds": [
+        "color.surface.default",
+        "color.surface.subtle"
+      ]
+    },
+    {
+      "foreground": "color.dataviz.categorical.4",
+      "use": "non-text",
+      "minRatio": 3,
+      "backgrounds": [
+        "color.surface.default",
+        "color.surface.subtle"
+      ]
+    },
+    {
+      "foreground": "color.dataviz.categorical.5",
+      "use": "non-text",
+      "minRatio": 3,
+      "backgrounds": [
+        "color.surface.default",
+        "color.surface.subtle"
+      ]
+    },
+    {
+      "foreground": "color.dataviz.sequential.1",
+      "use": "non-text",
+      "minRatio": 3,
+      "backgrounds": [
+        "color.surface.default",
+        "color.surface.subtle"
+      ]
+    },
+    {
+      "foreground": "color.dataviz.sequential.2",
+      "use": "non-text",
+      "minRatio": 3,
+      "backgrounds": [
+        "color.surface.default",
+        "color.surface.subtle"
+      ]
+    },
+    {
+      "foreground": "color.dataviz.sequential.3",
+      "use": "non-text",
+      "minRatio": 3,
+      "backgrounds": [
+        "color.surface.default",
+        "color.surface.subtle"
+      ]
+    },
+    {
+      "foreground": "color.dataviz.sequential.4",
+      "use": "non-text",
+      "minRatio": 3,
+      "backgrounds": [
+        "color.surface.default",
+        "color.surface.subtle"
+      ]
+    },
+    {
+      "foreground": "color.dataviz.sequential.5",
+      "use": "non-text",
+      "minRatio": 3,
+      "backgrounds": [
+        "color.surface.default",
+        "color.surface.subtle"
+      ]
+    }
+  ],
+  "exempt": [
+    {
+      "foreground": "color.text.disabled",
+      "reason": "disabled"
+    },
+    {
+      "foreground": "color.border.disabled",
+      "reason": "disabled"
+    },
+    {
+      "foreground": "color.action.disabled.foreground",
+      "reason": "disabled"
+    },
+    {
+      "foreground": "color.border.default",
+      "reason": "decorative"
+    },
+    {
+      "foreground": "color.dataviz.gridline",
+      "reason": "decorative"
+    }
+  ]
+}

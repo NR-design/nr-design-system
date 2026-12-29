@@ -2,7 +2,7 @@
 
 Goal: This document describes the color token files and the rules for using them. It is written for both people and AI agents. Read `token-conventions.md` first for the shared format, naming and Tailwind rules.
 
-Status (2026-12-28): **target state.** This version follows `claude/color-ramp-decisions.md` (Tailwind 50–950 scale, OKLCH ramps). `tokens/primitives/color.json` and both semantic files were generated from sections 3 and 4 on 2026-12-18. The Figma color styles and variables were synced to these files on 2026-12-28 (section 7). Where code or Figma disagree with this document, this document is the target.
+Status (2026-12-29): **target state.** This version follows `claude/color-ramp-decisions.md` (Tailwind 50–950 scale, OKLCH ramps). `tokens/primitives/color.json` and both semantic files were generated from sections 3 and 4 on 2026-12-18. The Figma color styles and variables were synced to these files on 2026-12-28 (section 7). Where code or Figma disagree with this document, this document is the target.
 
 Figma Documentation: [*NR Design System*](https://www.figma.com/design/hyG6OmMcDyRWbeym33wVrF/NR-Design-System?node-id=524-673), page **Colors**, frame **Colors** (node `524:673`).
 
@@ -13,6 +13,7 @@ Figma Documentation: [*NR Design System*](https://www.figma.com/design/hyG6OmMcD
 | `tokens/primitives/color.json` | Primitive | 73 tokens: Green, Yellow, Gray, Blue, Red and Purple ramps (11 steps each), one `base` alias per ramp, and white |
 | `tokens/semantic/color.light.json` | Semantic | 70 role-based tokens for light mode. All are aliases to primitives except `surface.scrim` and `surface.interactive.hover` |
 | `tokens/semantic/color.dark.json` | Semantic | 70 role-based tokens for dark mode. Same exceptions as light |
+| `tokens/pairings/color.json` | Pairing list | Valid foreground and background pairs with the required ratio. Not a token file; do not load it as one |
 
 Load `tokens/primitives/color.json` together with one semantic file. A semantic file on its own has unresolved aliases.
 
@@ -81,7 +82,7 @@ Role-based aliases. **Components and agents reference only these tokens.** Each 
 | `surface.inverse` | `gray.950` (#1b1b1b) | `gray.100` (#eeeeee) | High-contrast surface (toasts, tooltips). Use text.inverse on it. | n/a |
 | `surface.brand-subtle` | `green.100` (#e6f2ef) | `green.950` (#00201c) | Alternate brand-tinted page and app background. | n/a |
 | `surface.scrim` | `#1b1b1b` @ 50% alpha | `#1b1b1b` @ 70% alpha | Overlay behind modals and drawers. Source: color.gray.950 | n/a |
-| `surface.interactive.hover` | `#1b1b1b` @ 8% alpha | `#ffffff` @ 6% alpha | Hover fill for list rows, menu items and cards. Overlay composited on the surface below. Source (light/dark): color.gray.950/White | see section 7 |
+| `surface.interactive.hover` | `#1b1b1b` @ 8% alpha | `#ffffff` @ 6% alpha | Hover fill for list rows, menu items and cards. Overlay composited on the surface below. Source (light/dark): color.gray.950/White. Do not use over `surface.muted` with `text.secondary` or `icon.subtle`. | see section 7 |
 | `surface.interactive.selected` | `green.200` (#cfe3df) | `green.900` (#053630) | Selected row or item. | text.primary 12.9 / 11.5 |
 
 ### Text
@@ -103,15 +104,15 @@ Role-based aliases. **Components and agents reference only these tokens.** Each 
 | Token | Light | Dark | Use | Contrast (light / dark) |
 | --- | --- | --- | --- | --- |
 | `icon.default` | `gray.950` (#1b1b1b) | `gray.100` (#eeeeee) | Default icon color. | n/a |
-| `icon.subtle` | `gray.600` (#747474) | `gray.400` (#ababab) | De-emphasized icons. | 4.4 / 7.5 on surface.default; 4.0 / 5.7 on surface.subtle; 3.5 / 4.2 on surface.muted |
-| `icon.brand` | `green.600` (#3f7f75) | `green.400` (#8cb5ad) | Brand-colored icons. | 4.4 / 7.7 on surface.default |
+| `icon.subtle` | `gray.600` (#747474) | `gray.400` (#ababab) | De-emphasized icons. Do not use for text; use `text.secondary`. | 4.4 / 7.5 on surface.default; 4.0 / 5.7 on surface.subtle; 3.5 / 4.2 on surface.muted |
+| `icon.brand` | `green.600` (#3f7f75) | `green.400` (#8cb5ad) | Brand-colored icons. Do not use for text; use `text.brand`. | 4.4 / 7.7 on surface.default |
 | `icon.inverse` | `gray.100` (#eeeeee) | `gray.950` (#1b1b1b) | Icons on surface.inverse. | 14.8 / 14.8 on surface.inverse |
 
 ### Border
 
 | Token | Light | Dark | Use | Contrast (light / dark) |
 | --- | --- | --- | --- | --- |
-| `border.default` | `green.200` (#cfe3df) | `green.900` (#053630) | Dividers and decorative borders. Not sufficient alone to identify an input. | n/a |
+| `border.default` | `green.200` (#cfe3df) | `green.900` (#053630) | Dividers and decorative borders. Not sufficient alone to identify an input. Do not use for control outlines or chart gridlines; use `border.strong` or `dataviz.gridline`. | n/a |
 | `border.strong` | `gray.600` (#747474) | `gray.400` (#ababab) | Input, checkbox and control outlines. Needs 3:1 non-text contrast. | 4.4 / 7.5 on surface.default; 4.0 / 5.7 on surface.subtle; 3.5 / 4.2 on surface.muted |
 | `border.disabled` | `gray.200` (#dedede) | `gray.800` (#454545) | Border on disabled controls. | exempt |
 | `border.brand` | `green.600` (#3f7f75) | `green.400` (#8cb5ad) | Selected or brand-emphasized borders. | 4.4 / 7.7 on surface.default |
@@ -121,7 +122,7 @@ Role-based aliases. **Components and agents reference only these tokens.** Each 
 
 | Token | Light | Dark | Use | Contrast (light / dark) |
 | --- | --- | --- | --- | --- |
-| `action.primary.default` | `green.600` (#3f7f75) | `green.400` (#8cb5ad) | Primary button fill. Pair with action.primary.on. | 4.4 / 7.7 on surface.default |
+| `action.primary.default` | `green.600` (#3f7f75) | `green.400` (#8cb5ad) | Primary button fill. Pair with action.primary.on. Do not use for text; use `text.brand`. | 4.4 / 7.7 on surface.default |
 | `action.primary.hover` | `green.700` (#2e6960) | `green.300` (#b1cfc9) | Primary button hover. | n/a |
 | `action.primary.pressed` | `green.800` (#1a4f47) | `green.200` (#cfe3df) | Primary button pressed. | n/a |
 | `action.primary.on` | `white` (#ffffff) | `green.900` (#053630) | Text and icons on any action.primary state. | 4.7 / 5.9 on action.primary.default; 6.4 / 8.0 on action.primary.hover; 9.3 / 10.0 on action.primary.pressed |
@@ -130,31 +131,31 @@ Role-based aliases. **Components and agents reference only these tokens.** Each 
 | `action.secondary.pressed` | `green.500` (#689b92) | `green.700` (#2e6960) | Accent button pressed. | n/a |
 | `action.secondary.on` | `green.950` (#00201c) | `green.100` (#e6f2ef) | Text and icons on any action.secondary state. | 10.3 / 11.6 on action.secondary.default; 7.6 / 8.1 on action.secondary.hover; 5.5 / 5.5 on action.secondary.pressed |
 | `action.disabled.background` | `gray.100` (#eeeeee) | `gray.900` (#303030) | Disabled control fill. | exempt |
-| `action.disabled.foreground` | `gray.400` (#ababab) | `gray.700` (#5d5d5d) | Disabled control text and icons. | exempt |
+| `action.disabled.foreground` | `gray.400` (#ababab) | `gray.700` (#5d5d5d) | Disabled control text and icons. Do not use for readable content. | exempt |
 
 ### Feedback (status messages)
 
 | Token | Light | Dark | Use | Contrast (light / dark) |
 | --- | --- | --- | --- | --- |
 | `feedback.info.background` | `blue.100` (#e6f0f9) | `blue.950` (#001c35) | Info banner fill. | n/a |
-| `feedback.info.foreground` | `blue.950` (#001c35) | `blue.400` (#90afcd) | Info text and icons on feedback.info.background. | 14.9 / 7.6 on feedback.info.background |
-| `feedback.info.border` | `blue.700` (#275d8c) | `blue.400` (#90afcd) | Info banner border. | 6.5 / 7.5 on surface.default; 5.8 on surface.subtle; 4.2 on surface.muted and surface.raised (dark) |
+| `feedback.info.foreground` | `blue.950` (#001c35) | `blue.400` (#90afcd) | Info text and icons on feedback.info.background. Do not use on `surface.muted` or `surface.raised`. | 14.9 / 7.6 on feedback.info.background |
+| `feedback.info.border` | `blue.700` (#275d8c) | `blue.400` (#90afcd) | Info banner border. Do not use for text; use `feedback.info.foreground`. | 6.5 / 7.5 on surface.default; 5.8 on surface.subtle; 4.2 on surface.muted and surface.raised (dark) |
 | `feedback.info.solid.background` | `blue.700` (#275d8c) | `blue.500` (#6d93b8) | Info badges and filled alerts. | n/a |
 | `feedback.info.solid.foreground` | `white` (#ffffff) | `gray.950` (#1b1b1b) | Info badges and filled alerts. | 6.9 / 5.3 on feedback.info.solid.background |
 | `feedback.success.background` | `green.100` (#e6f2ef) | `green.950` (#00201c) | Success banner fill. | n/a |
 | `feedback.success.foreground` | `green.800` (#1a4f47) | `green.300` (#b1cfc9) | Success text and icons on feedback.success.background. | 8.1 / 10.3 on feedback.success.background |
-| `feedback.success.border` | `green.600` (#3f7f75) | `green.500` (#689b92) | Success banner border. | 4.4 / 5.5 on surface.default |
+| `feedback.success.border` | `green.600` (#3f7f75) | `green.500` (#689b92) | Success banner border. Do not use for text; use `feedback.success.foreground`. | 4.4 / 5.5 on surface.default |
 | `feedback.success.solid.background` | `green.700` (#2e6960) | `green.400` (#8cb5ad) | Success badges and filled alerts. | n/a |
 | `feedback.success.solid.foreground` | `white` (#ffffff) | `green.950` (#00201c) | Success badges and filled alerts. | 6.4 / 7.6 on feedback.success.solid.background |
 | `feedback.warning.background` | `yellow.50` (#fff5e7) | `yellow.950` (#261700) | Warning banner fill. | n/a |
 | `feedback.warning.foreground` | `yellow.800` (#5c3f00) | `yellow.200` (#ffd799) | Warning text and icons on feedback.warning.background. | 9.0 / 12.8 on feedback.warning.background |
-| `feedback.warning.border` | `yellow.600` (#996a00) | `yellow.400` (#db9e27) | Warning banner border. | 4.4 / 7.3 on surface.default; 4.1 / 5.6 on surface.subtle; 3.5 / 4.1 on surface.muted |
+| `feedback.warning.border` | `yellow.600` (#996a00) | `yellow.400` (#db9e27) | Warning banner border. Do not use for text; use `feedback.warning.foreground`. | 4.4 / 7.3 on surface.default; 4.1 / 5.6 on surface.subtle; 3.5 / 4.1 on surface.muted |
 | `feedback.warning.solid.background` | `yellow.300` (#ffbc42) | `yellow.300` (#ffbc42) | Warning badges and filled alerts. | n/a |
 | `feedback.warning.solid.foreground` | `gray.950` (#1b1b1b) | `gray.950` (#1b1b1b) | Warning badges and filled alerts. | 10.3 / 10.3 on feedback.warning.solid.background |
 | `feedback.error.background` | `red.100` (#ffe9e5) | `red.950` (#3b0000) | Error banner fill. | n/a |
-| `feedback.error.foreground` | `red.950` (#3b0000) | `red.400` (#dd958b) | Error text and icons on feedback.error.background. | 15.2 / 7.4 on feedback.error.background |
-| `feedback.error.border` | `red.700` (#a3342b) | `red.400` (#dd958b) | Error banner border. | 6.4 / 7.2 on surface.default; 5.5 on surface.subtle; 4.0 on surface.muted and surface.raised (dark) |
-| `feedback.error.solid.background` | `red.700` (#a3342b) | `red.500` (#ca7368) | Error badges and filled alerts. | n/a |
+| `feedback.error.foreground` | `red.950` (#3b0000) | `red.400` (#dd958b) | Error text and icons on feedback.error.background. Do not use on `surface.muted` or `surface.raised`. | 15.2 / 7.4 on feedback.error.background |
+| `feedback.error.border` | `red.700` (#a3342b) | `red.400` (#dd958b) | Error banner border. Do not use for text; use `feedback.error.foreground`. | 6.4 / 7.2 on surface.default; 5.5 on surface.subtle; 4.0 on surface.muted and surface.raised (dark) |
+| `feedback.error.solid.background` | `red.700` (#a3342b) | `red.500` (#ca7368) | Error badges and filled alerts. Do not use for buttons. | n/a |
 | `feedback.error.solid.foreground` | `white` (#ffffff) | `gray.950` (#1b1b1b) | Error badges and filled alerts. | 6.8 / 5.1 on feedback.error.solid.background |
 
 ### Data visualization
@@ -165,23 +166,23 @@ Chart colors. Every token is ≥3:1 on both `surface.default` and `surface.subtl
 
 | Token | Light | Dark | Use | Contrast (light) | Contrast (dark) |
 | --- | --- | --- | --- | --- | --- |
-| `dataviz.single` | `green.600` (#3f7f75) | `green.500` (#689b92) | Charts with exactly one series or category. Brand color. Never combine with `dataviz.categorical.*`. | 4.4 / 4.0 | 5.5 / 4.2 |
+| `dataviz.single` | `green.600` (#3f7f75) | `green.500` (#689b92) | Charts with exactly one series or category. Brand color. Never combine with `dataviz.categorical.*`. Do not use for chart text; use `text.primary` or `text.secondary`. | 4.4 / 4.0 | 5.5 / 4.2 |
 
 #### Categorical (2 to 5 series)
 
 | Token | Light | Dark | Use | Contrast (light) | Contrast (dark) |
 | --- | --- | --- | --- | --- | --- |
 | `dataviz.categorical.1` | `blue.700` (#275d8c) | `blue.300` (#b3cae1) | Series A. First series, primary hue. | 6.5 / 6.0 | 10.2 / 7.8 |
-| `dataviz.categorical.2` | `yellow.600` (#996a00) | `yellow.300` (#ffbc42) | Series B. Pairs with series A as the safest hue pair for color-vision deficiency. | 4.4 / 4.1 | 10.3 / 7.9 |
-| `dataviz.categorical.3` | `blue.900` (#033052) | `blue.500` (#6d93b8) | Series C. Darker blue; always pair with a distinct marker, dash or pattern from series A. | 12.7 / 11.7 | 5.3 / 4.1 |
-| `dataviz.categorical.4` | `gray.600` (#747474) | `gray.400` (#ababab) | Series D. Neutral; use for "Other" or "Total". | 4.4 / 4.0 | 7.5 / 5.7 |
-| `dataviz.categorical.5` | `red.700` (#a3342b) | `red.500` (#ca7368) | Series E. | 6.4 / 5.9 | 5.1 / 3.9 |
+| `dataviz.categorical.2` | `yellow.600` (#996a00) | `yellow.300` (#ffbc42) | Series B. Pairs with series A as the safest hue pair for color-vision deficiency. Do not use for chart text; use `text.primary` or `text.secondary`. | 4.4 / 4.1 | 10.3 / 7.9 |
+| `dataviz.categorical.3` | `blue.900` (#033052) | `blue.500` (#6d93b8) | Series C. Darker blue; always pair with a distinct marker, dash or pattern from series A. Do not use on `surface.muted` or `surface.raised`. | 12.7 / 11.7 | 5.3 / 4.1 |
+| `dataviz.categorical.4` | `gray.600` (#747474) | `gray.400` (#ababab) | Series D. Neutral; use for "Other" or "Total". Do not use for chart text; use `text.primary` or `text.secondary`. | 4.4 / 4.0 | 7.5 / 5.7 |
+| `dataviz.categorical.5` | `red.700` (#a3342b) | `red.500` (#ca7368) | Series E. Do not use on `surface.muted` or `surface.raised`. | 6.4 / 5.9 | 5.1 / 3.9 |
 
 #### Sequential (single hue, low to high magnitude)
 
 | Token | Light | Dark | Use | Contrast (light) | Contrast (dark) |
 | --- | --- | --- | --- | --- | --- |
-| `dataviz.sequential.1` | `green.600` (#3f7f75) | `green.500` (#689b92) | Lowest magnitude. | 4.4 / 4.0 | 5.5 / 4.2 |
+| `dataviz.sequential.1` | `green.600` (#3f7f75) | `green.500` (#689b92) | Lowest magnitude. Do not use for chart text; use `text.primary` or `text.secondary`. | 4.4 / 4.0 | 5.5 / 4.2 |
 | `dataviz.sequential.2` | `green.700` (#2e6960) | `green.400` (#8cb5ad) | Low-mid magnitude. | 5.9 / 5.5 | 7.7 / 5.9 |
 | `dataviz.sequential.3` | `green.800` (#1a4f47) | `green.300` (#b1cfc9) | Mid magnitude. | 8.7 / 8.0 | 10.4 / 7.9 |
 | `dataviz.sequential.4` | `green.900` (#053630) | `green.200` (#cfe3df) | High-mid magnitude. | 12.4 / 11.5 | 12.9 / 9.9 |
@@ -196,7 +197,7 @@ Chart colors. Every token is ≥3:1 on both `surface.default` and `surface.subtl
 ## 5. Usage rules
 
 1. **Semantic tokens only.** Never use a primitive, a raw hex value or an arbitrary color in a component.
-2. **Always pair.** Put text and icons on a background using the matching foreground token: `action.primary.on` on `action.primary.*`, `action.secondary.on` on `action.secondary.*`, `text.inverse` and `icon.inverse` on `surface.inverse`, `feedback.*.foreground` on `feedback.*.background`, `feedback.*.solid.foreground` on `feedback.*.solid.background`.
+2. **Always pair.** `tokens/pairings/color.json` lists every approved pair and its required ratio; do not use a pair that is not listed. Put text and icons on a background using the matching foreground token: `action.primary.on` on `action.primary.*`, `action.secondary.on` on `action.secondary.*`, `text.inverse` and `icon.inverse` on `surface.inverse`, `feedback.*.foreground` on `feedback.*.background`, `feedback.*.solid.foreground` on `feedback.*.solid.background`.
 3. **Contrast targets.** Text needs 4.5:1. Icons and control borders need 3:1. Disabled content is exempt, but must not carry readable information.
 4. **Never rely on color alone.** Pair status colors with an icon and a text label. Links need an underline or other non-color cue.
 5. **Borders.** `border.default` is for dividers and decoration only. Use `border.strong` for input, checkbox and other control outlines. Text inputs use `surface.input` as their fill, with a `border.strong` outline, on any surface.
@@ -253,7 +254,8 @@ Checked 2026-11-21 with the WCAG 2.x relative-luminance formula against the valu
 | Dark | `surface.brand-subtle` (#00201c) | #0f2d2a | 12.7 | 8.7 | 6.4 |
 
 - **Token files (2026-12-18):** every semantic token in `color.light.json` and `color.dark.json` resolves to the hex shown in section 4; the two files have identical path sets (70 each); `color.json` holds 73 primitives matching section 3; `components` match `hex`. No old names (`jet`, `xanthous`, `soild`) remain.
-- **Figma (2026-12-28):** all 73 primitive variables, 70 semantic variables (both modes) and 73 color styles were compared with the token files. Names, values, aliases, alpha, `variableId` and `scopes` match. The one description that differs is listed in section 8.
+- **Figma (2026-12-28):** all 73 primitive variables, 70 semantic variables (both modes) and 73 color styles were compared with the token files. Names, values, aliases, alpha, `variableId` and `scopes` match. Descriptions differ as listed in section 8.
+- **Pairing list (2026-12-29):** all 118 listed pairs and 18 hover pairs in `tokens/pairings/color.json` meet their `minRatio` in both modes. Narrowest: text, light `action.primary.on` on `action.primary.default` (4.66:1 against 4.5); non-text, dark `feedback.success.border` on `surface.muted` and `surface.raised` (3.05:1 against 3). The check was a one-off script; nothing repeats it automatically.
 - **Disabled (exempt, for reference):** `border.disabled` 1.3 light on default / 1.8 dark on default, 1.4 dark on subtle; `action.disabled.foreground` on `action.disabled.background` 2.0 light / 2.0 dark.
 
 ## 8. Known gaps
@@ -263,7 +265,8 @@ Checked 2026-11-21 with the WCAG 2.x relative-luminance formula against the valu
 - **Figma combination frames are out of date.** *Light mode combinations* and *Dark mode combinations* still label the older Green, Jet and Xanthous palette, and their contrast ratios were measured on it. The `Swatch panel` and `Swatch` components also hold old placeholder labels.
 - **One Figma description differs.** `dataviz/categorical/4` stores its quotation marks as `&quot;`.
 - **Figma’s native export omits `$description`.** Semantic descriptions (purpose and pairing) would be lost on a round trip through Figma’s export, so the JSON files stay the source of truth.
-- **No machine-readable pairing list, status or deprecation fields.** Pairings and rules exist only in descriptions and in this document.
+- **No status field.** Nothing is deprecated yet. When a token is, use DTCG `$deprecated` with a note naming the replacement.
+- **Figma descriptions lag the token files.** The "Do not use" notes added on 2026-12-29 (19 tokens) are not in the Figma variable descriptions yet.
 - **Build tool not chosen.** No CSS, Tailwind theme, Swift or Kotlin outputs are generated yet.
 - **No component tier, high-contrast mode, extra native surface levels or CI validation.**
 

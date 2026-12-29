@@ -2,7 +2,7 @@
 
 Goal: This document holds the rules every token doc shares: tiers, primitive sources, format, naming, modes, Tailwind integration and the doc template. It is written for both people and AI agents. Read it before any `*-tokens.md`. Category docs repeat only the rules they rely on and add what is specific to their category. Where a category doc and this document disagree, fix the category doc.
 
-Status (2026-12-28): **written.** Conventions only; no token values live here.
+Status (2026-12-29): **written.** Conventions only; no token values live here.
 
 ## 1. Token docs
 
@@ -55,8 +55,12 @@ Update this table when a doc is added or its status changes.
 - **Value shapes:** dimension `{ "value": 16, "unit": "px" }`. Color `{ "colorSpace": "srgb", "components": [r, g, b], "hex": "#rrggbb" }`, with optional `alpha`.
 - **Aliases:** reference form is `{path}`, for example `{color.green.600}`.
 - **`$type`:** set once on the top-level group of a file and inherited. Set it on a child only where it differs.
-- **`$description`:** required on every semantic token. State its purpose and where it is used. For color, also state the required pairing. Optional on primitives.
+- **`$description`:** required on every semantic token. State its purpose and where it is used. For color, also state the required pairing. Where misuse is likely, end with "Do not use …" and name the token to use instead, if there is one. Optional on primitives.
 - **`$extensions`:** Figma metadata sits under the `com.figma` key, in the shape Figma's own export uses (`variableId`, `scopes`). They are added once the Figma variables exist. A token with modes repeats the same `variableId` in each mode file (e.g., colors). Tools that don't recognize the key ignore it.
+- **Pairing lists:** `tokens/pairings/<category>.json` lists which foreground tokens (text, icons, borders, chart marks) are valid on which backgrounds. Fills placed on other surfaces are not covered. It is plain JSON, not DTCG, so token tools must not load it as tokens. Only color has one.
+  - `pairs`: each entry has a `foreground`, a `use` (`text` or `non-text`), a `minRatio` (WCAG contrast) and its `backgrounds`. Optional `hoverBackgrounds` are the surfaces where the pair also holds under the `color.surface.interactive.hover` overlay.
+  - `exempt`: foregrounds with no contrast requirement, and the `reason` (`disabled` or `decorative`).
+  - Tokens are full paths. A pair is listed only if it passes in every mode. Recheck the list whenever a value changes.
 - **Figma variable names are not stored.** They are derived: the path below the root group, with `/` as separator (`color.surface.default` is `surface/default`). Color primitive family names are title-cased in Figma (`Green/600`, `Gray/Base`), as already used in the library.
 - **Figma collections:** one per category and tier, named `<Category> Primitives` and `<Category> Semantic` (for example `Color Semantic`). Modes are set only on a semantic collection whose category has modes. A collection without modes has one, named `Value`. Primitive variables have empty scopes, so Figma’s pickers show only semantic variables. **Shadows are the exception:** Figma variables cannot hold them, so elevation is a set of Effect styles named by path (`elevation/raised`), not a variable collection.
 
